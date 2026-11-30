@@ -6,35 +6,41 @@
 CAPS[2] = ["Abertura", "Consequência", "Lição", "Desafio", "Virada", "Se vazar", "Desfecho", "Quiz"];
 
 /* ===================== Personagem e insígnia ===================== */
-/* Chave-Mestra: recortes da folha de modelo (referencias/personagens/chave_mestra_folha_modelo_v1.jpg → assets/img/chave_*.png).
-   No escritório fica à esquerda da mesa (o monitor está à direita); na Central e no celular, à direita, como a Lupa. */
+/* Chave-Mestra v2 (29/nov/2026): recortes em referencias/personagens/recortes_v2/ → assets/img/chave_*.png (scripts/recortar-folha.py).
+   Frente e três-quartos: folha de modelo chave_mestra_folha_modelo_v2.jpg (espelhada: token no pulso esquerdo); chave_tresquartos olha
+   para a esquerda e chave_tresquartos_d (espelho) para a direita. No escritório fica à esquerda da mesa, olhando para o monitor;
+   na Central e no celular, à direita, como a Lupa. */
 HEROIS.chave = {
   nome: "Chave-Mestra", sub: "comunicador · canal seguro", voz: H,
   poses: {
-    office: ["chave_tresquartos.png", [17, 0, 90], "left"],
+    office: ["chave_tresquartos_d.png", [17, 0, 90], "left"],
     central: ["chave_frente.png", [80.8, 35, 50], "right"],   // em pé na plataforma do nicho iluminado, à direita (bg_central_m2, v2)
     phone: ["chave_tresquartos.png", [83, 0, 84], "right"]
   },
-  /* Folha de poses e expressões (referencias/personagens/chave_mestra_poses_expressoes_v1.jpg): st.heroiPose na fala troca a pose */
+  /* Poses: aponta, escudo, comemora e pensa da folha chave_mestra_poses_v2b.jpg; cruzado e token da chave_mestra_completa_v2c.jpg, com as
+     pernas esticadas para a cabeça ter o mesmo tamanho (o token também com a cabeça do "aponta" e um token só). st.heroiPose troca a pose. */
   arquivoPose: pose => `chave_${pose}.png`,
   virar: ["aponta"],
-  ancora: { aponta: [.32, 278 / 440], escudo: [.39, 219 / 442], comemora: [.42, 208 / 443] },
+  /* [centro dos pés na largura do recorte, largura/altura] e altura do recorte em relação à pose de pé (agachado no escudo, punho erguido) */
+  ancora: { aponta: [.395, .598], cruzado: [.635, .291], escudo: [.476, .509], token: [.549, .356], comemora: [.565, .396], pensa: [.521, .360] },
+  escala: { escudo: .881, comemora: 1.019 },
   /* Comunicador: com st.cara mostra a expressão; sem ela, a boca mexe (3 bocas alternando) enquanto ele fala */
   avatar: st => st.cara
     ? `<img class="r-cara" src="${IMG(`chave_cara_${st.cara}.png`)}" alt="">`
     : `<span class="r-bocas">${[1, 2, 3].map(n => `<img src="${IMG(`chave_boca${n}.png`)}" alt="">`).join("")}</span>`
 };
-/* Força Bruta: recortes das folhas referencias/personagens/forca_bruta_poses_a_v1.jpg (aquece, soco, insiste, comemora) e
-   forca_bruta_folha_v1.jpg (le, reverencia, furiosa, ameaca; rostos forca_cara_*; efeitos forca_fx_*). Fica no centro da sala escura
+/* Força Bruta v2 (29/nov/2026): poses das folhas referencias/personagens/forca_bruta_poses_a_v2.jpg (aquece, soco, insiste, comemora) e
+   forca_bruta_poses_b_v2.jpg (le, reverencia, furiosa, ameaca), recortadas em recortes_v2_forca/ (scripts/recortar-folha.py --compactar).
+   Rostos do close (forca_cara_*): forca_bruta_rostos_v2.jpg. Efeitos (forca_fx_*) ainda são os da forca_bruta_folha_v1.jpg. Fica no centro da sala escura
    (fundo: referencias/cenarios/cenario_sala_m2_v2.jpg, com o centro vazio para ela). st.vilao = "forca", st.vilaoPose troca a pose (atuação .act-forca-<pose>). */
 const FB_BOCAS = ["neutra", "falando", "gritando"];
 HEROIS.forca = {
   nome: "Força Bruta", sub: "sinal interceptado", voz: F,
   poses: { dark: ["forca_aquece.png", [50, 1, 76], "up"] },
   arquivoPose: pose => `forca_${pose}.png`,
-  /* [centro da cabeça na largura do recorte, largura/altura] e altura do recorte em relação à pose de pé da mesma folha */
-  ancora: { aquece: [.491, .563], soco: [.526, .781], insiste: [.445, .543], comemora: [.507, .805], le: [.457, .954], reverencia: [.527, .572], furiosa: [.485, .675], ameaca: [.373, .712] },
-  escala: { insiste: 1.157, comemora: 1.058, le: 1.044, reverencia: .974, furiosa: .989 },
+  /* [centro dos pés na largura do recorte, largura/altura] e altura do recorte em relação à pose aquece (as duas folhas têm a mesma escala) */
+  ancora: { aquece: [.506, .587], soco: [.559, .805], insiste: [.448, .574], comemora: [.536, .850], le: [.33, .954], reverencia: [.387, .559], furiosa: [.518, .674], ameaca: [.352, .698] },
+  escala: { insiste: 1.152, comemora: 1.052, le: 1.064, reverencia: .994, furiosa: .968, ameaca: 1.035 },   // a folha B saiu ~8% menor: compensado aqui
   /* Close de quadrinho enquanto ela fala (aparece com data-voz="forca-bruta"): st.caraVilao fixa a expressão; sem ela, a boca mexe.
      st.fxVilao: "soco" (estouro e teclas voando do punho) ou "racha" (o monitor dela trinca) */
   extra: st => {
@@ -56,7 +62,7 @@ HEROIS.forca = {
 INSIGNIAS.chave =`<svg viewBox="0 0 200 230" aria-hidden="true"><defs><clipPath id="badgeClip2"><path d="M100 8 L186 40 L178 130 Q160 190 100 222 Q40 190 22 130 L14 40 Z"/></clipPath><linearGradient id="badgeShine2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M100 8 L186 40 L178 130 Q160 190 100 222 Q40 190 22 130 L14 40 Z" fill="#6fb6ff" stroke="#e6f3ff" stroke-width="6"/><circle cx="100" cy="72" r="24" fill="none" stroke="#0d1a33" stroke-width="12"/><path d="M100 96v62m0-18h20m-20-18h14" stroke="#0d1a33" stroke-width="12" stroke-linecap="round" fill="none"/><text x="100" y="198" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-size="21" font-weight="800" fill="#0d1a33">CHAVE</text><g clip-path="url(#badgeClip2)"><g transform="rotate(20 100 115)"><rect class="shine" x="-90" y="-20" width="70" height="280" fill="url(#badgeShine2)"/></g></g></svg>`;
 
 /* Fluidez: imagens pré-carregadas (a troca de pose não espera a rede) e corte digital, rápido, para entrar e sair da sala escura da Força Bruta */
-const IMAGENS_MISSAO = ["chave_frente", "chave_tresquartos", "chave_aponta", "chave_cruzado", "chave_escudo", "chave_token", "chave_comemora", "chave_pensa",
+const IMAGENS_MISSAO = ["chave_frente", "chave_tresquartos", "chave_tresquartos_d", "chave_aponta", "chave_cruzado", "chave_escudo", "chave_token", "chave_comemora", "chave_pensa",
   "chave_boca1", "chave_boca2", "chave_boca3", ...["serio", "preocupado", "rindo", "piscando"].map(c => "chave_cara_" + c)].map(n => n + ".png")
   .concat("bg_escritorio_m2.jpg", "bg_central_m2.jpg", "bg_sala_m2.jpg",
     ["aquece", "soco", "insiste", "comemora", "le", "reverencia", "furiosa", "ameaca"].map(p => `forca_${p}.png`),
