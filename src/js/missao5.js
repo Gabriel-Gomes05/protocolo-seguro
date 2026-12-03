@@ -53,10 +53,13 @@ HEROIS.papagaio = {
     return `<div class="pp-close" data-k="pp-close"><span class="pp-rosto"><img src="${IMG(`papagaio_cara_${c}.png`)}" alt=""><img class="b" src="${IMG(`papagaio_cara_${c}_b.png`)}" alt=""></span><b>${esc(st.caraNome || "O Papagaio")}</b></div>`;
   }
 };
-/* O esquadrão reunido no fim (st.vilao = "time"): heróis das outras missões ao lado do Capitão, no salão da Central */
+/* O esquadrão reunido no fim (st.vilao = "time"): heróis das outras missões ao lado do Capitão, no salão da Central,
+   na ordem das missões (Lupa 1, Chave-Mestra 2, Guardião 3, Capitão 5 no centro, Eco e Contraprova 4).
+   guardiao_frente.png: recorte da 1ª figura de referencias/missao3/imagens/fichas_personagens/guardiao_folha_modelo_07.jpg
+   (a bolha na mão esquerda deixa os pés um pouco à esquerda do centro do recorte: ancora [.412, .436]) */
 HEROIS.time = {
   nome: "Esquadrão Sentinela", poses: {},
-  extra: st => st.bg !== "comando" ? "" : [["lupa_frente.png", [19, 11, 50]], ["chave_frente.png", [33, 11, 57]], ["eco_frente.png", [67, 11, 56]], ["contraprova_frente.png", [81, 11, 54]]]
+  extra: st => st.bg !== "comando" ? "" : [["lupa_frente.png", [10, 11, 50]], ["chave_frente.png", [23, 11, 57]], ["guardiao_frente.png", [37.5, 11, 56]], ["eco_frente.png", [64, 11, 56]], ["contraprova_frente.png", [78.5, 11, 54]]]
     .map(([f, pos], i) => charHTML("time-" + i, f, pos, { cls: "heroi time", side: "up" })).join("")
 };
 
@@ -79,7 +82,8 @@ const POSES_PP = ["frente", "convida", "engole", "fofoca", "pro", "faminto", "co
 const CARAS_PP = ["contente", "falando", "encantado", "empolgado", "esperto", "surpreso", "emburrado", "tonto"];
 IMAGENS_MISSAO.push("bg_mesa_m5.jpg", "bg_escritorio_m5.jpg", "bg_ninho_m5.jpg", "bg_central_m2.jpg", "bg_comando.jpg",
   ...POSES_CAP.map(p => `capitao_${p}.png`), ...POSES_PP.map(p => `papagaio_${p}.png`),
-  ...CARAS_PP.flatMap(c => [`papagaio_cara_${c}.png`, `papagaio_cara_${c}_b.png`]));
+  ...CARAS_PP.flatMap(c => [`papagaio_cara_${c}.png`, `papagaio_cara_${c}_b.png`]),
+  "lupa_frente.png", "chave_frente.png", "guardiao_frente.png", "eco_frente.png", "contraprova_frente.png");
 
 /* ===================== Conquistas ===================== */
 ICONES.chat = `<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>`;
