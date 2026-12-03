@@ -1,0 +1,9 @@
+ESQUADRÃO SENTINELA · MISSÃO 3 · CAMALEÃO · 1 falas · formato ElevenLabs Multilingual v2 / Flash / Turbo
+Voz: Voz do Comandante, como na Missão 0. Aplique o efeito metálico depois, no editor de áudio, pois a ElevenLabs não gera o efeito.
+Ajustes sugeridos: v3: Stability Creative. v2: Stability 35, Similarity 75, Style 35, Speed 1.0.
+Como usar: cole cada bloco (só a linha de texto, sem a linha === ) numa geração separada e salve como m3_fNN.mp3, com o número da linha ===.
+Pausas com <break time="0.5s" /> (curta) e <break time="1.0s" /> (longa), 1 s de silêncio no início e no fim. As emoções não entram no texto no v2: veja o 'Tom' em cada cabeçalho e ajuste Stability/Style.
+
+=== F33 | Trecho 8 | Tom: Simpático demais, voz com efeito metálico ===
+<break time="1.0s" /> Oi, tudo bem? <break time="0.5s" /> Aqui é do suporte de TI. <break time="0.5s" /> Preciso só da sua senha rapidinho. <break time="1.0s" /> É urgente. <break time="1.0s" />
+

@@ -1,0 +1,108 @@
+ESQUADRÃO SENTINELA · MISSÃO 3 · GUARDIÃO · 34 falas · formato ElevenLabs Multilingual v2 / Flash / Turbo
+Voz: Voz masculina adulta, calorosa e didática (a mesma voz para as 34 falas, para o DPO ou ElevenLabs).
+Ajustes sugeridos: v3: Stability Natural (use Creative nas falas F06, F07, F22, F30). v2: Stability 40, Similarity 75, Style 25, Speed 1.0.
+Como usar: cole cada bloco (só a linha de texto, sem a linha === ) numa geração separada e salve como m3_fNN.mp3, com o número da linha ===.
+Pausas com <break time="0.5s" /> (curta) e <break time="1.0s" /> (longa), 1 s de silêncio no início e no fim. As emoções não entram no texto no v2: veja o 'Tom' em cada cabeçalho e ajuste Stability/Style.
+
+=== F02 | Trecho 1 | Tom: Curioso, depois sério ===
+<break time="1.0s" /> Opa. <break time="0.5s" /> Antes de sair, olha isso. <break time="0.5s" /> Uma lista de clientes esquecida na impressora: <break time="0.5s" /> nome, CPF, endereço, telefone. <break time="1.0s" /> Isso não é só papel. <break time="0.5s" /> É gente de verdade. <break time="1.0s" />
+
+=== F03 | Trecho 1 | Tom: Simpático, sorriso na voz ===
+<break time="1.0s" /> Prazer, sou o Guardião, do Esquadrão Sentinela. <break time="0.5s" /> Aqui, quem cuida de dado pessoal é o encarregado de dados, <break time="0.5s" /> o DPO. <break time="0.5s" /> No esquadrão, eu sou a versão com capa. <break time="1.0s" />
+
+=== F04 | Trecho 1 | Tom: Desafiador, amigável ===
+<break time="1.0s" /> Você tem a planilha inteira aí. <break time="0.5s" /> O parceiro pediu pouco. <break time="1.0s" /> O que você faz? <break time="1.0s" />
+
+=== F05 | Trecho 2A | Tom: Calmo, sem bronca ===
+<break time="1.0s" /> Acontece com gente muito experiente. <break time="0.5s" /> Mas olha o que rolou: <break time="0.5s" /> você mandou muito mais do que o parceiro precisava, <break time="0.5s" /> e o autopreenchimento trocou o destinatário por outra pessoa. <break time="1.0s" /> Vamos voltar a fita. <break time="1.0s" />
+
+=== F06 | Trecho 2B | Tom: Encorajador, com um mas firme ===
+<break time="1.0s" /> Tirar o CPF foi uma boa intuição. <break time="0.5s" /> Mas sobraram telefone, endereço e data de nascimento, <break time="0.5s" /> e o parceiro só pediu nome e e-mail. <break time="0.5s" /> Dado a mais é gosma a mais. <break time="1.0s" /> Vem comigo que eu mostro por quê. <break time="1.0s" />
+
+=== F07 | Trecho 2C | Tom: Orgulhoso, animado ===
+<break time="1.0s" /> Jogada de mestre, recruta. <break time="0.5s" /> Só o necessário, só pra quem precisa, <break time="0.5s" /> e você ainda leu o endereço do destinatário até o fim. <break time="1.0s" /> Agora deixa eu te mostrar as regras que você acabou de usar. <break time="1.0s" />
+
+=== F08 | Trecho 3 | Tom: Didático, claro, pausado ===
+<break time="1.0s" /> Dado pessoal é qualquer informação que identifica uma pessoa: <break time="0.5s" /> nome, CPF, e-mail, telefone, endereço, foto. <break time="1.0s" /> Alguns pedem ainda mais cuidado, <break time="0.5s" /> como saúde, religião e biometria. <break time="0.5s" /> E o Vazamento adora um descuido. <break time="1.0s" /> São quatro regras: <break time="1.0s" />
+
+=== F09 | Trecho 3 | Tom: Didático, destaque no título ===
+<break time="1.0s" /> Só o necessário. <break time="1.0s" /> Antes de pedir, guardar ou enviar um dado, pergunte: <break time="0.5s" /> eu preciso mesmo disso? <break time="0.5s" /> Para quê? <break time="1.0s" /> Se não souber responder, <break time="0.5s" /> não leve. <break time="1.0s" />
+
+=== F10 | Trecho 3 | Tom: Didático ===
+<break time="1.0s" /> Só para quem precisa. <break time="1.0s" /> Compartilhe com quem tem motivo de trabalho, <break time="0.5s" /> pelo canal aprovado. <break time="0.5s" /> E leia o endereço do destinatário inteiro antes de enviar: <break time="0.5s" /> o autopreenchimento erra. <break time="1.0s" />
+
+=== F11 | Trecho 3 | Tom: Didático, toque de humor ===
+<break time="1.0s" /> Nada à vista. <break time="1.0s" /> Papel esquecido na impressora, <break time="0.5s" /> tela aberta com planilha de clientes, <break time="0.5s" /> post-it com dado: <break time="0.5s" /> tudo isso é gosma esperando para escorrer. <break time="1.0s" /> Saiu da mesa, <break time="0.5s" /> bloqueou a tela e recolheu o papel, <break time="0.5s" /> protegeu. <break time="1.0s" />
+
+=== F12 | Trecho 3 | Tom: Didático, firme no nunca ===
+<break time="1.0s" /> Guardar e descartar direito. <break time="1.0s" /> Documento com dado pessoal vai para a pasta certa ou para o triturador. <break time="0.5s" /> Nunca para a lixeira comum, <break time="0.5s" /> nem para o pen drive ou o WhatsApp pessoal. <break time="1.0s" />
+
+=== F13 | Trecho 3 | Tom: Caloroso, depois desafiador ===
+<break time="1.0s" /> Quatro regras, <break time="0.5s" /> uma ideia: <break time="0.5s" /> dado de alguém é confiança de alguém. <break time="1.0s" /> Agora me mostra que você enxerga o que eu enxergo. <break time="1.0s" />
+
+=== F14 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+<break time="1.0s" /> Papel na impressora é papel à vista de todo mundo. <break time="1.0s" />
+
+=== F15 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+<break time="1.0s" /> Saiu da mesa? <break time="0.5s" /> Bloqueia a tela. <break time="1.0s" />
+
+=== F16 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+<break time="1.0s" /> Dado em post-it é dado que qualquer um lê. <break time="1.0s" />
+
+=== F17 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+<break time="1.0s" /> Reunião acabou? <break time="0.5s" /> Leve os papéis com você. <break time="1.0s" />
+
+=== F18 | Trecho 4 | Tom: Reflexivo, pausa antes de Foram esquecidos ===
+<break time="1.0s" /> Repara: <break time="0.5s" /> nenhum desses dados foi roubado. <break time="1.0s" /> Foram esquecidos. <break time="1.0s" /> O Vazamento quase nunca arromba a porta. <break time="0.5s" /> Ele espera alguém deixar aberta. <break time="1.0s" />
+
+=== F20 | Trecho 5 | Tom: Sério, ritmo rápido (cronômetro de 10 s) ===
+<break time="1.0s" /> O Vazamento mudou de endereço: <break time="0.5s" /> agora ele escorre até a sala da sua casa. <break time="1.0s" /> E aí, recruta? <break time="1.0s" />
+
+=== F21 | Trecho 6A | Tom: Calmo, explicativo, sem bronca ===
+<break time="1.0s" /> Era a colega, <break time="0.5s" /> era para o trabalho, <break time="0.5s" /> e mesmo assim a lista saiu do controle da empresa. <break time="1.0s" /> Num app pessoal ela vai parar em backup de nuvem, <break time="0.5s" /> em celular emprestado, <break time="0.5s" /> em grupo errado. <break time="1.0s" /> Depois, <break time="0.5s" /> ninguém consegue rastrear nem apagar. <break time="1.0s" />
+
+=== F22 | Trecho 6B | Tom: Aprovador, animado ===
+<break time="1.0s" /> Isso! <break time="0.5s" /> A pressa dela não vira urgência sua. <break time="1.0s" /> Mesmo dado, <break time="0.5s" /> canal certo: <break time="0.5s" /> com registro, <break time="0.5s" /> com controle de acesso <break time="0.5s" /> e com jeito de recolher se precisar. <break time="1.0s" /> E se ela só precisa de um pedaço, <break time="0.5s" /> manda só o pedaço. <break time="1.0s" />
+
+=== F23 | Trecho 7 | Tom: Sério, solidário, devagar ===
+<break time="1.0s" /> Agora a parte mais importante. <break time="1.0s" /> Um dia, com pressa, <break time="0.5s" /> você vai mandar um arquivo para a pessoa errada. <break time="0.5s" /> Acontece com todo mundo. <break time="1.0s" /> O que separa um susto de um desastre <break time="0.5s" /> é o que você faz nos minutos seguintes: <break time="1.0s" />
+
+=== F24 | Trecho 7 | Tom: Tranquilizador ===
+<break time="1.0s" /> Avise na hora, <break time="0.5s" /> pelo canal oficial, <break time="0.5s" /> o TI ou o encarregado de dados. <break time="1.0s" /> Sem vergonha: <break time="0.5s" /> ninguém vai te crucificar. <break time="1.0s" />
+
+=== F25 | Trecho 7 | Tom: Claro, objetivo ===
+<break time="1.0s" /> Conte o essencial: <break time="0.5s" /> que dados eram, <break time="0.5s" /> de quantas pessoas, <break time="0.5s" /> para quem foram <break time="0.5s" /> e quando. <break time="1.0s" />
+
+=== F26 | Trecho 7 | Tom: Firme, cuidadoso ===
+<break time="1.0s" /> Não tente consertar sozinho. <break time="1.0s" /> Não apague provas <break time="0.5s" /> e não peça para a pessoa "esquecer" <break time="0.5s" /> sem combinar com o time. <break time="1.0s" /> Se der para recolher a mensagem, <break time="0.5s" /> tente, <break time="0.5s" /> mas avise de qualquer jeito. <break time="1.0s" />
+
+=== F27 | Trecho 7 | Tom: Claro, tranquilizador ===
+<break time="1.0s" /> Deixe a equipe avaliar. <break time="1.0s" /> É a empresa que decide se precisa comunicar os titulares e a autoridade. <break time="1.0s" /> O seu trabalho é avisar rápido. <break time="1.0s" />
+
+=== F28 | Trecho 7 | Tom: Forte, frase de fecho ===
+<break time="1.0s" /> Incidente avisado cedo é incidente pequeno. <break time="1.0s" /> O Vazamento conta com o silêncio. <break time="1.0s" />
+
+=== F30 | Trecho 8 | Tom: Urgente, determinado ===
+<break time="1.0s" /> Recruta, a válvula! <break time="0.5s" /> Eu seguro a gosma, <break time="0.5s" /> você fecha. <break time="1.0s" />
+
+=== F31 | Trecho 8 | Tom: Aliviado, depois didático ===
+<break time="1.0s" /> Contido. <break time="1.0s" /> Lembra das quatro: <break time="0.5s" /> só o necessário, <break time="0.5s" /> só para quem precisa, <break time="0.5s" /> nada à vista, <break time="0.5s" /> e avisar cedo. <break time="1.0s" />
+
+=== F32 | Trecho 8 | Tom: Caloroso, orgulhoso ===
+<break time="1.0s" /> Dado de alguém é confiança de alguém, <break time="0.5s" /> e nesse prédio quem cuida dessa confiança é você. <break time="1.0s" /> Terceira insígnia conquistada. <break time="1.0s" />
+
+=== F35 | Trecho Quiz 1 | Tom: Didático, curto ===
+<break time="1.0s" /> Dado a mais é gosma a mais; <break time="0.5s" /> leve só o necessário para a finalidade. <break time="1.0s" />
+
+=== F36 | Trecho Quiz 2 | Tom: Didático, curto ===
+<break time="1.0s" /> O autopreenchimento sugere, <break time="0.5s" /> quem confirma é você. <break time="1.0s" />
+
+=== F37 | Trecho Quiz 3 | Tom: Didático, curto ===
+<break time="1.0s" /> Fora do canal oficial <break time="0.5s" /> a empresa perde o controle do dado. <break time="1.0s" />
+
+=== F38 | Trecho Quiz 4 | Tom: Didático, curto ===
+<break time="1.0s" /> Saúde, religião e biometria <break time="0.5s" /> pedem mais cuidado do que um simples nome. <break time="1.0s" />
+
+=== F39 | Trecho Quiz 5 | Tom: Didático, curto ===
+<break time="1.0s" /> Incidente avisado cedo é incidente pequeno. <break time="1.0s" />
+

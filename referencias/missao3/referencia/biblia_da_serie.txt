@@ -1,0 +1,302 @@
+Esquadrão Sentinela — Bíblia do Projeto e Roteiro Piloto
+ · 
+Visão geral do produto
+Esquadrão Sentinela é uma série de treinamentos interativos de segurança da informação, com heróis, vilões e decisões que o próprio colaborador toma. Cada módulo dura de 6 a 8 minutos e termina com um quiz registrado.
+Item
+ | Definição
+ | 
+Público
+ | Colaboradores de qualquer área, sem conhecimento técnico
+ | 
+Temas
+ | Phishing, senhas, LGPD, engenharia social
+ | 
+Formato
+ | Vídeo animado em trechos curtos + player interativo (decisões, desafios, quiz)
+ | 
+Entrega
+ | Pacote SCORM para LMS ou intranet; versão web para quem não tem LMS
+ | 
+White label
+ | Nome, logo e cores do cliente entram pelo player, nunca dentro do vídeo
+ | 
+Diferencial
+ | O colaborador é o recruta do esquadrão: as escolhas dele mudam a história
+ | 
+O cliente é a "cidade" protegida: toda menção a [EMPRESA] no roteiro é preenchida automaticamente pelo player. Narração e legendas nunca dizem o nome do cliente em áudio, para que um único vídeo sirva a todos.
+Tom e regras do universo
+O tom é ação com humor leve: animação para todas as idades, que adultos assistem sem se sentir tratados como crianças. O humor vem dos vilões e das situações, nunca de ridicularizar quem cai num golpe.
+Errar faz parte. Quando o recruta escolhe errado, a história mostra a consequência e oferece a correção. Ninguém é humilhado; o herói sempre diz "acontece, o importante é avisar rápido".
+Os vilões são táticas, não pessoas. Isca, Força Bruta, Vazamento e Camaleão representam técnicas reais de ataque. Cada poder corresponde a um golpe verdadeiro.
+Os heróis não têm superpoderes mágicos. O "poder" de cada um é um hábito que qualquer colaborador pode ter: desconfiar, verificar, proteger, avisar.
+O TI é aliado. O canal de reporte da empresa aparece como a "Central Sentinela", a base do esquadrão. Reportar é sempre a jogada vencedora.
+Situações do dia a dia. As cenas se passam em escritório, home office, celular e corredor, nunca em ambientes fantásticos demais.
+Linguagem simples. Termos técnicos aparecem uma vez, explicados, e depois viram vocabulário do esquadrão.
+Fecho de cada módulo. O recruta ganha a insígnia do herói daquele tema; com as quatro, vira Sentinela completo (gancho para certificado).
+Personagens
+O elenco tem um protagonista sem rosto definido (o recruta), quatro heróis e quatro vilões, um par por tema.
+O recruta
+É o próprio colaborador. Aparece em primeira pessoa (vemos a tela, as mãos, a mesa) ou como silhueta neutra, para que qualquer pessoa se identifique. Não fala em áudio; suas escolhas são os botões do player.
+Heróis
+Herói
+ | Tema
+ | Personalidade
+ | Visual
+ | Bordão
+ | 
+Lupa
+ | Phishing
+ | Detetive curiosa, desconfiada no bom sentido, fala rápido quando acha uma pista
+ | Capa curta, óculos com lente de aumento que acende ao achar um sinal
+ | "Antes de clicar… olha de novo."
+ | 
+Trava
+ | Senhas e autenticação
+ | Grandona, calma, paciente, quase nunca levanta a voz
+ | Armadura com fechaduras, escudo em forma de cadeado
+ | "Uma chave só não basta."
+ | 
+Íris
+ | LGPD e dados pessoais
+ | Guardiã organizada e gentil, sabe a regra de cor mas explica com exemplos
+ | Olhos que brilham ao ver um dado pessoal, cofre flutuante nas costas
+ | "Dado de alguém é confiança de alguém."
+ | 
+Eco
+ | Engenharia social
+ | Empático, ouve mais do que fala, percebe pressão no tom de voz
+ | Fones com ondas visíveis, capa que muda de cor com as emoções da cena
+ | "Pressa e segredo? Hora de checar."
+ | 
+Vilões
+Vilão
+ | Tática real
+ | Personalidade
+ | Visual
+ | Fraqueza
+ | 
+Isca
+ | Phishing, smishing, links e anexos falsos
+ | Pescador vaidoso e teatral, adora disfarces de e-mail
+ | Chapéu de pescador, vara que lança anzóis em forma de envelope
+ | Ninguém morder: um reporte ao TI corta a linha
+ | 
+Força Bruta
+ | Ataques de senha, vazamento de credenciais reaproveitadas
+ | Brutamontes impaciente, comemora cada "123456"
+ | Corpo feito de teclados, punhos que digitam sozinhos
+ | Frase-senha longa + segundo fator
+ | 
+Vazamento
+ | Exposição de dados pessoais por descuido
+ | Criatura líquida, sorrateira, quase sem falas, só ri
+ | Gosma brilhante que escorre por planilhas, impressoras e e-mails
+ | Coletar só o necessário, compartilhar com quem pode
+ | 
+Camaleão
+ | Engenharia social: pretexto, falso suporte, falso diretor, "carteirada"
+ | Charmoso e convincente, muda de voz e rosto a cada cena
+ | Pele que imita o crachá e o uniforme de quem ele finge ser
+ | Confirmar por outro canal, com calma
+ | 
+Guia visual para animação
+O estilo é flat 2D com contorno suave, fácil de produzir em Vyond, Canva ou por um animador freelancer. Cada herói tem uma cor própria, que também marca os elementos do seu tema na tela.
+Personagem
+ | Cor principal
+ | Uso da cor na tela
+ | 
+Lupa
+ | Âmbar
+ | Destaque dos sinais de golpe encontrados
+ | 
+Trava
+ | Azul-aço
+ | Barras de força de senha, ícones de segundo fator
+ | 
+Íris
+ | Verde-água
+ | Dados pessoais protegidos
+ | 
+Eco
+ | Violeta
+ | Ondas de fala, alertas de manipulação
+ | 
+Vilões
+ | Tons escuros com um detalhe vermelho
+ | O vermelho marca sempre o perigo
+ | 
+Formato: 16:9, 1920×1080, trechos de 20 a 90 segundos, sem logo do cliente no vídeo.
+Espaço livre: deixar o terço inferior e o canto superior direito livres de elementos importantes; é ali que o player põe legendas, logo e botões.
+Telas dentro da cena (e-mails, SMS, WhatsApp): animar com texto genérico e nomes fictícios; o player sobrepõe a versão com o nome do cliente quando necessário.
+Narração: voz do herói do módulo + um narrador neutro. Pode ser locução por IA ou locutor; gravar em trechos separados por cena.
+Legendas: sempre ativas por padrão, para acessibilidade e para quem assiste sem som no escritório.
+Nomes fictícios: remetentes, domínios e números de telefone usados nos golpes devem ser inventados e claramente falsos, sem imitar marcas reais.
+Estrutura padrão e catálogo de módulos
+Todo módulo segue o mesmo esqueleto de oito blocos, o que barateia a produção e cria hábito no colaborador.
+Abertura: situação cotidiana na [EMPRESA] e entrada do vilão.
+Decisão 1 (ramificada): três escolhas, cada uma com seu trecho de consequência.
+Lição do herói: os sinais ou regras do tema, em até 90 segundos.
+Desafio interativo: hotspots, arrastar e soltar ou classificar.
+Virada: o vilão muda de tática; decisão rápida.
+"E se eu errar?": o que fazer depois do erro.
+Desfecho: vilão derrotado, insígnia, gancho do próximo módulo.
+Quiz final: 5 perguntas de cenário; aprovação com 4 acertos.
+Ordem
+ | Módulo
+ | Herói × vilão
+ | Foco
+ | 
+1
+ | A Isca
+ | Lupa × Isca
+ | Phishing por e-mail, SMS e WhatsApp; reportar
+ | 
+2
+ | A Força Bruta
+ | Trava × Força Bruta
+ | Frase-senha, não reutilizar, gerenciador de senhas, segundo fator
+ | 
+3
+ | O Vazamento
+ | Íris × Vazamento
+ | LGPD no dia a dia: dados pessoais, necessidade, compartilhamento, incidente
+ | 
+4
+ | O Camaleão
+ | Eco × Camaleão
+ | Engenharia social: falso suporte, falso diretor, pretexto, visita sem crachá
+ | 
+5 (bônus)
+ | Esquadrão Reunido
+ | Todos × todos
+ | Revisão geral e certificado de Sentinela
+ | 
+Roteiro do piloto: "A Isca"
+Duração estimada: 7 a 8 minutos no caminho mais curto. São 11 trechos de vídeo; o colaborador assiste a 8 ou 9, conforme as escolhas. Rubricas: VISUAL = o que se vê; PLAYER = o que a camada interativa faz.
+As três respostas da Decisão 1 e as duas da Decisão 2 voltam ao mesmo trilho, então a animação só precisa de 5 trechos extras de consequência.
+Trecho 1 — Abertura (≈ 45 s)
+VISUAL: segunda-feira, 8h. Escritório da [EMPRESA] visto de cima, café na mesa do recruta. Corte para a tela do computador: caixa de entrada cheia. No telhado do prédio vizinho, a silhueta de um pescador lança uma linha em direção às janelas.
+NARRADOR: Segunda-feira, 8 da manhã. Quarenta e dois e-mails não lidos. O dia mal começou… e alguém já está pescando.
+VISUAL: novo e-mail chega com destaque.
+De: RH Comunicados rh@atualiza-cadastro.net Assunto: URGENTE — Atualização cadastral obrigatória até hoje às 12h Prezado colaborador, identificamos pendências no seu cadastro. Caso não atualize até as 12h, o pagamento deste mês poderá ser suspenso. Clique aqui para regularizar.
+VISUAL: a lente de uma lupa gigante surge no canto da tela e brilha em âmbar. Lupa aparece, apoiada na borda do monitor.
+LUPA: Opa, opa. Antes de clicar… olha de novo. Prazer, Lupa, do Esquadrão Sentinela. Você é o recruta novo, né? Então vamos ver do que você é capaz. O que você faz com esse e-mail?
+PLAYER: pausa. Três botões.
+Decisão 1
+Botão
+ | Vai para
+ | 
+A) Clicar no link e atualizar o cadastro
+ | Trecho 2A
+ | 
+B) Responder perguntando se é verdade
+ | Trecho 2B
+ | 
+C) Reportar ao TI pelo canal oficial
+ | Trecho 2C
+ | 
+Trecho 2A — Fisgado (≈ 40 s)
+VISUAL: a página abre: uma tela de login idêntica à da empresa. O recruta digita usuário e senha. No telhado, a Isca puxa a vara e um anzol atravessa a janela, fisgando um crachá digital.
+ISCA: (gargalhando) Fisgado! Que peixão! Com essa senha eu entro no e-mail, no sistema, quem sabe até na folha de pagamento…
+LUPA: (calma, sem bronca) Acontece com gente muito experiente. Mas olha só o que eu teria visto antes. Vamos voltar a fita.
+PLAYER: efeito de rebobinar. Segue para o Trecho 3. A escolha fica registrada (sem penalidade na nota).
+Trecho 2B — Conversando com o pescador (≈ 30 s)
+VISUAL: o recruta responde "Isso é verdade?". Segundos depois, chega a resposta: "Sim, é oficial. Faltam 2 horas, regularize agora."
+ISCA: (feliz) Ele respondeu! Agora eu sei que esse e-mail existe e que tem alguém lendo. Vou caprichar no próximo.
+LUPA: Quase. Perguntar foi uma boa intuição, mas pro lugar errado: quem responde é o próprio golpista. Desconfiou? Pergunte por outro canal. Bora aprender a enxergar os sinais.
+PLAYER: segue para o Trecho 3.
+Trecho 2C — Linha cortada (≈ 30 s)
+VISUAL: o recruta clica em "Reportar". Na base do esquadrão, a Central Sentinela, uma luz acende. A linha da Isca é cortada; ela cai sentada no telhado.
+ISCA: Ei! Quem cortou minha linha?!
+LUPA: (sorrindo) Jogada de mestre, recruta. E sabe o melhor? Esse mesmo e-mail chegou pra outras 300 pessoas. Seu reporte avisou a equipe pra apagar todos. Agora deixa eu te mostrar como eu soube na hora.
+PLAYER: segue para o Trecho 3. Ganha o selo "Olho Vivo".
+Trecho 3 — A lição da Lupa (≈ 90 s)
+VISUAL: o e-mail falso volta à tela, ampliado. A cada sinal, a lupa passa por cima e o trecho acende em âmbar.
+LUPA: Phishing é isso: uma mensagem que finge ser de alguém de confiança pra você entregar senha, dados ou dinheiro. A Isca joga milhares de anzóis por dia. Mas todo anzol deixa pistas. Cinco delas:
+Remetente. Olha o endereço, não só o nome. "RH Comunicados" é só um apelido; o endereço é atualiza-cadastro.net, que não é o domínio da empresa.
+Urgência e ameaça. "Até hoje às 12h", "pagamento suspenso". Golpe adora pressa, porque pressa desliga o pensamento.
+Link disfarçado. Passe o mouse em cima, sem clicar: o endereço real aparece. No celular, segure o dedo no link.
+Pedido de senha ou dados. O RH, o TI e o banco não pedem sua senha por e-mail. Nunca.
+Saudação genérica e detalhes estranhos. "Prezado colaborador", logo esticado, erro de português, anexo que você não esperava.
+LUPA: Viu um sinal? Já vale desconfiar. Viu dois? Não clica, reporta.
+Trecho 4 — Desafio: caça às pistas (interativo, ≈ 60 s)
+PLAYER: mostra um novo e-mail falso, estático, em tela cheia (sem vídeo):
+De: Suporte TI <suporte@[empresa]-ti-helpdesk.com> Assunto: Sua caixa de e-mail atingiu 99% — ação necessária Olá, sua caixa será bloqueada em 24 horas. Valide sua conta para continuar recebendo mensagens. [VALIDAR AGORA] Anexo: validacao_conta.html
+PLAYER: "Encontre os 4 sinais de golpe nesta mensagem." Áreas clicáveis: domínio falso que imita o nome da empresa; ameaça de bloqueio em 24 horas; botão que pede validação de conta; anexo .html inesperado. Cada acerto acende em âmbar com uma frase curta da Lupa. Após 3 cliques errados, os sinais restantes piscam como dica.
+LUPA (áudio ao concluir): Repara no truque do domínio: ele colocou o nome da [EMPRESA] no endereço pra parecer de casa. Nome conhecido no meio do endereço não é garantia de nada.
+Trecho 5 — A Isca muda de tática (≈ 40 s)
+VISUAL: a Isca, irritada, troca a vara por uma rede de mão em forma de celular. Corte para o celular do recruta: SMS de número desconhecido.
+Sua encomenda está retida. Pague a taxa de R$ 4,90 para liberar a entrega: entrega-rapida-br.info/taxa
+ISCA: E-mail não deu? Tudo bem. Todo mundo tá esperando alguma entrega…
+LUPA: Mesma isca, outro lago. SMS e WhatsApp também têm phishing. E aí, recruta?
+PLAYER: decisão rápida, com cronômetro de 10 segundos (sem penalidade se o tempo acabar; só mostra a resposta):
+Botão
+ | Vai para
+ | 
+A) Pagar, é pouco dinheiro
+ | Trecho 6A
+ | 
+B) Não clicar; conferir no app ou site da loja onde comprei
+ | Trecho 6B
+ | 
+Trecho 6A — O preço dos R$ 4,90 (≈ 25 s)
+VISUAL: formulário pede número completo do cartão, validade e código. A Isca guarda um cartão gigante no balde de pesca.
+LUPA: O golpe nunca foi os R$ 4,90. Era o seu cartão inteiro. Taxa surpresa por link é sinal clássico. Confira sempre direto no site ou app da loja.
+Trecho 6B — Verificou pelo caminho certo (≈ 20 s)
+VISUAL: o recruta abre o app da loja: "Pedido em trânsito, sem pendências."
+LUPA: Isso! Não discutiu com a mensagem, foi direto na fonte. Esse é o hábito que derruba qualquer isca.
+Trecho 7 — "E se eu cair?" (≈ 50 s)
+VISUAL: a Central Sentinela. Lupa senta numa cadeira giratória, tom mais sério.
+LUPA: Agora a parte mais importante do treinamento. Um dia, cansado, com pressa, você pode clicar. Acontece com todo mundo. O que separa um susto de um desastre é o que você faz nos minutos seguintes:
+Avise o TI imediatamente, pelo canal oficial. Sem vergonha; ninguém vai te crucificar.
+Troque a senha que você digitou, a partir de um acesso confiável, e em qualquer outro lugar onde usava a mesma.
+Não apague a mensagem. Ela ajuda o TI a bloquear o golpe para todo mundo.
+Se envolveu cartão ou banco, ligue para o banco pelo número do verso do cartão.
+LUPA: Atacante conta com o silêncio. Quanto mais cedo a gente sabe, menor o estrago.
+PLAYER: caixa fixa com o canal de reporte do cliente (e-mail, ramal ou botão), preenchida pela configuração white label.
+Trecho 8 — Desfecho (≈ 35 s)
+VISUAL: a Isca tenta lançar a vara de novo; dezenas de luzes de reporte acendem nas janelas do prédio da [EMPRESA]. As linhas se embolam e ela fica presa na própria rede.
+ISCA: Isso não acaba aqui! Um dia alguém vai estar com pressa…
+LUPA: (para o recruta) E nesse dia você vai lembrar: olha de novo. (entrega a insígnia) Bem-vindo ao Esquadrão Sentinela, recruta. Primeira insígnia conquistada.
+VISUAL: a insígnia âmbar gira na tela. Corte final: uma sombra enorme passa pela parede da Central; ouve-se um teclado sendo martelado.
+FORÇA BRUTA (off): 123456… senha123… [empresa]2026… Achei!
+NARRADOR: Próxima missão: A Força Bruta.
+PLAYER: abre o quiz.
+Quiz final do piloto
+Cinco perguntas de cenário; aprovação com 4 acertos. A resposta certa está em negrito; após cada resposta, a Lupa explica em uma frase.
+Você recebe um e-mail do "Banco" pedindo para confirmar sua senha num link, senão a conta será bloqueada. O que mais denuncia o golpe?
+a) O e-mail ter o logo do banco
+b) O pedido de senha combinado com ameaça de bloqueio
+c) Ter chegado numa segunda-feira
+Lupa: banco nenhum pede senha por e-mail, e ameaça com prazo é a pressa trabalhando a favor do golpista.
+Como conferir para onde um link leva antes de clicar?
+a) Clicar e ver se a página parece certa
+b) Passar o mouse sobre o link (ou segurar o dedo, no celular) e ler o endereço real
+c) Encaminhar para um colega clicar
+Lupa: o texto do link pode dizer qualquer coisa; o endereço real é que conta.
+O remetente é "Diretoria [EMPRESA]" e o endereço é diretoria@[empresa]-corp-mail.com. Isso prova que é legítimo?
+a) Sim, tem o nome da empresa
+b) Não; o nome no meio do endereço pode ser imitação. O que vale é o domínio oficial
+c) Sim, se tiver assinatura no final
+Lupa: golpista adora pendurar o nome da empresa num domínio parecido.
+Chega no WhatsApp: "Sua encomenda está retida, pague R$ 4,90 no link". O melhor caminho é:
+a) Pagar, é um valor baixo
+b) Responder pedindo mais detalhes
+c) Ignorar o link e conferir no site ou app oficial da loja
+Lupa: vá direto na fonte; nunca pelo caminho que a mensagem te oferece.
+Você clicou num link suspeito e digitou sua senha. Qual a primeira coisa a fazer?
+a) Apagar o e-mail e torcer para nada acontecer
+b) Avisar o TI imediatamente e trocar a senha
+c) Esperar para ver se aparece algo estranho
+Lupa: minutos contam. Avisar rápido transforma um desastre num susto.
+Próximos passos de produção
+O caminho mais barato é validar o piloto com ilustrações estáticas antes de investir em animação.
+Revisar e aprovar bíblia e roteiro (nomes, tom, falas)
+Construir o protótipo do player com cenas ilustradas no lugar dos vídeos, já com ramificações, desafio, quiz e configuração white label (feito; kit de produção na aba )
+Empacotar o protótipo em SCORM e testar num LMS gratuito (ex.: Moodle) ou na intranet de um cliente piloto
+Definir o visual final dos 8 personagens (ilustrador ou ferramenta de animação)
+Produzir os 11 trechos animados e a narração do piloto
+Trocar as ilustrações pelos vídeos no player
+Validar com 1 ou 2 empresas parceiras e colher feedback
+Roteirizar os módulos 2 a 4 a partir do esqueleto padrão
+Pontos a decidir: nome comercial definitivo (verificar disponibilidade de marca no INPI), ferramenta de animação e modelo de preço (por colaborador, por módulo ou assinatura anual).

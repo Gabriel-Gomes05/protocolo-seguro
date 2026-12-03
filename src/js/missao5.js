@@ -1,7 +1,7 @@
 /* Esquadrão Sentinela · missao5.js
    Missão 5 · O Papagaio (uso seguro de IA pública). Herói: Capitão. Roteiro cena a cena em docs/missao5-roteiro.md.
-   Carregado só por missao5.html, depois de roteiro.js: acrescenta a missão, personagens, cenários, telas, o desafio de classificar,
-   trechos, quiz e fecho. Não altera nada das outras missões.
+   Carregado depois de roteiro.js e de missao2.js/missao3.js (usa o motor de herói em cena da Missão 2): acrescenta a missão, personagens, cenários, telas, o desafio de classificar,
+   trechos, quiz e fecho. Não altera nada das outras missões. Portado do protocolo-seguro em 03/dez/2026.
    Áudio: <trecho>_<nn>_<voz>.mp3 (ex.: i1_04_capitao.mp3); sem o arquivo, a legenda fica o tempo de leitura. */
 
 const CAP = "CAPITÃO", PP = "O PAPAGAIO";
@@ -66,20 +66,20 @@ INSIGNIAS.capitao = `<svg viewBox="0 0 200 230" aria-hidden="true"><defs><clipPa
 /* Fontes em referencias/cenarios/cenario_*_m5_v1.jpg; "mesa" é o plano fechado do mesmo escritório, recortado em volta do monitor
    (as telas "ia" e "anuncio" ficam dentro da tela do monitor nos dois planos). A Central reaproveita a da Missão 2; o fecho usa o salão da Central de Missões. */
 FUNDOS.m5 = { mesa: "bg_mesa_m5.jpg", office: "bg_escritorio_m5.jpg", ninho: "bg_ninho_m5.jpg", central: "bg_central_m2.jpg", comando: "bg_comando.jpg" };
-const CAMERAS_MISSAO = {
+Object.assign(CAMERAS_MISSAO, {
   bg_mesa_m5:       { o: [50, 50], z: [1, 1.03], T: 22 },
   bg_escritorio_m5: { o: [50, 46], z: [1, 1.04], T: 26 },
   bg_ninho_m5:      { o: [50, 48], z: [1, 1.07], T: 30 },   // avança devagar até o ninho
   bg_central_m2:    { o: [50, 40], z: [1, 1.05], T: 28 },
   bg_comando:       { o: [50, 45], z: [1, 1.05], T: 30 }
-};
-const TRANSICOES_MISSAO = { "mesa>ninho": "glitch", "office>ninho": "glitch", "ninho>office": "glitch", "central>ninho": "glitch", "ninho>central": "glitch" };
+});
+Object.assign(TRANSICOES_MISSAO, { "mesa>ninho": "glitch", "office>ninho": "glitch", "ninho>office": "glitch", "central>ninho": "glitch", "ninho>central": "glitch" });
 const POSES_CAP = ["frente", "espera", "aponta", "explica", "tablet", "cruzado", "coracao", "comemora", "insignia", "acena", "pensa", "voce", "anda"];
 const POSES_PP = ["frente", "convida", "engole", "fofoca", "pro", "faminto", "contrariado", "indignado", "derrotado"];
 const CARAS_PP = ["contente", "falando", "encantado", "empolgado", "esperto", "surpreso", "emburrado", "tonto"];
-const IMAGENS_MISSAO = ["bg_mesa_m5.jpg", "bg_escritorio_m5.jpg", "bg_ninho_m5.jpg", "bg_central_m2.jpg", "bg_comando.jpg",
+IMAGENS_MISSAO.push("bg_mesa_m5.jpg", "bg_escritorio_m5.jpg", "bg_ninho_m5.jpg", "bg_central_m2.jpg", "bg_comando.jpg",
   ...POSES_CAP.map(p => `capitao_${p}.png`), ...POSES_PP.map(p => `papagaio_${p}.png`),
-  ...CARAS_PP.flatMap(c => [`papagaio_cara_${c}.png`, `papagaio_cara_${c}_b.png`])];
+  ...CARAS_PP.flatMap(c => [`papagaio_cara_${c}.png`, `papagaio_cara_${c}_b.png`]));
 
 /* ===================== Conquistas ===================== */
 ICONES.chat = `<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>`;
@@ -280,12 +280,12 @@ Object.assign(SCENES, {
     { who: CAP, t: "Na dúvida, não cola. Quinta insígnia, recruta. O esquadrão está completo.", set: { bg: "central", vilao: null, heroiPose: "insignia", fx: "badge" } },
     { who: N, t: "A IA trabalha pra você. E agora você sabe o que ela pode ouvir.", set: { bg: "comando", fx: null, heroiPose: "comemora", vilao: "time" } }
   ]},
-  iquiz: { m: 5, cap: 8, type: "quiz", next: "ifim", stage: { ...M5, bg: "central", heroi: "capitao", heroiPose: "cruzado" } },
+  iquiz: { m: 5, cap: 8, type: "quiz", fim: "ifim", stage: { ...M5, bg: "central", heroi: "capitao", heroiPose: "cruzado" } },
   ifim: { m: 5, cap: 8, type: "end", stage: { ...M5, bg: "central", heroi: "capitao", heroiPose: "insignia", fx: "badge" } }
 });
 
 /* ===================== Quiz e fecho ===================== */
-QUIZZES[5] = [
+QUIZES[5] = [
   { q: "Você quer que uma IA resuma uma planilha de clientes com nome e CPF. O que fazer?",
     o: ["Colar numa IA pública, é só um resumo", "Apagar só a coluna do CPF e colar o resto", "Usar a ferramenta aprovada pela empresa e mandar só totais, sem dados de clientes"], c: 2,
     e: "Ferramenta certa, dado certo. Nenhum cliente precisa sair junto com o relatório." },
@@ -302,4 +302,3 @@ QUIZZES[5] = [
     o: ["Apagar a conversa e não falar nada", "Avisar o TI e o encarregado de dados na hora e apagar a conversa", "Esperar para ver se algo acontece"], c: 1,
     e: "Apagar ajuda, mas não garante. Avisado, o vazamento se contém." }
 ];
-FINAIS[5] = { insignia: "capitao", gabarito: "gabarito5", ganhou: "Insígnia do Capitão conquistada. Na dúvida, não cola.", dica: "as explicações do Capitão ajudam." };

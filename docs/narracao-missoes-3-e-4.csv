@@ -1,0 +1,99 @@
+﻿arquivo;missão;trecho;fala;voz;texto para gravar (sem nome do cliente);legenda no player
+e3_1_01_narrador.mp3;3;e3_1;1;Narrador;Quarta-feira, fim de tarde. Um colega do Comercial pede uma ajuda.;Quarta-feira, fim de tarde. Um colega do Comercial pede uma ajuda.
+e3_1_02_narrador.mp3;3;e3_1;2;Narrador;A planilha tem nome, CPF, telefone e endereço de quatro mil clientes.;A planilha tem nome, CPF, telefone e endereço de quatro mil clientes.
+e3_1_03_narrador.mp3;3;e3_1;3;Narrador;E, no canto da tela, alguma coisa brilha.;E, no canto da tela, alguma coisa brilha.
+e3_1_04_vazamento.mp3;3;e3_1;4;Vazamento;Glub…;Glub…
+e3_1_05_guardiao.mp3;3;e3_1;5;Guardião;Psiu. Antes de enviar, me deixa olhar.;Psiu. Antes de enviar, me deixa olhar.
+e3_1_06_guardiao.mp3;3;e3_1;6;Guardião;Sou o Guardião, do Esquadrão Sentinela. A Trava disse que você sabe trancar uma porta.;Sou o Guardião, do Esquadrão Sentinela. A Trava disse que você sabe trancar uma porta.
+e3_1_07_guardiao.mp3;3;e3_1;7;Guardião;Meus olhos brilham quando veem dado pessoal… e agora eles estão ofuscados.;Meus olhos brilham quando veem dado pessoal… e agora eles estão ofuscados.
+e3_d1a_01_narrador.mp3;3;e3_d1a;1;Narrador;A planilha sai da empresa e vai parar numa conta pessoal, fora de qualquer controle.;A planilha sai da {EMPRESA} e vai parar numa conta pessoal, fora de qualquer controle.
+e3_d1a_02_vazamento.mp3;3;e3_d1a;2;Vazamento;Glub… quatro mil… CPFs…;Glub… quatro mil… CPFs…
+e3_d1a_03_guardiao.mp3;3;e3_d1a;3;Guardião;Agora esses dados estão num lugar que a empresa não protege, não monitora e não consegue apagar.;Agora esses dados estão num lugar que a {EMPRESA} não protege, não monitora e não consegue apagar.
+e3_d1a_04_guardiao.mp3;3;e3_d1a;4;Guardião;Se essa conta for invadida, são quatro mil pessoas expostas. Vamos voltar.;Se essa conta for invadida, são quatro mil pessoas expostas. Vamos voltar.
+e3_d1b_01_narrador.mp3;3;e3_d1b;1;Narrador;O grupo tem 38 pessoas, incluindo dois ex-funcionários e um fornecedor.;O grupo tem 38 pessoas, incluindo dois ex-funcionários e um fornecedor.
+e3_d1b_02_vazamento.mp3;3;e3_d1b;2;Vazamento;Glub! Trinta e oito portas abertas…;Glub! Trinta e oito portas abertas…
+e3_d1b_03_guardiao.mp3;3;e3_d1b;3;Guardião;Rápido não é o mesmo que seguro. Em grupo, o arquivo vai pra quem não precisa, e fica lá.;Rápido não é o mesmo que seguro. Em grupo, o arquivo vai pra quem não precisa, e fica lá.
+e3_d1b_04_guardiao.mp3;3;e3_d1b;4;Guardião;Dado pessoal só circula pelos canais oficiais, para quem precisa.;Dado pessoal só circula pelos canais oficiais, para quem precisa.
+e3_d1c_01_narrador.mp3;3;e3_d1c;1;Narrador;Você compartilha pela pasta oficial, só com o Rafael, sem CPF e sem endereço: ele só precisava do contato.;Você compartilha pela pasta oficial, só com o Rafael, sem CPF e sem endereço: ele só precisava do contato.
+e3_d1c_02_vazamento.mp3;3;e3_d1c;2;Vazamento;Glub…?;Glub…?
+e3_d1c_03_guardiao.mp3;3;e3_d1c;3;Guardião;Perfeito. Ele recebeu o que precisava, e nada além disso.;Perfeito. Ele recebeu o que precisava, e nada além disso.
+e3_d1c_04_guardiao.mp3;3;e3_d1c;4;Guardião;Isso tem nome na LGPD: necessidade. Usar e compartilhar só o que é preciso.;Isso tem nome na LGPD: necessidade. Usar e compartilhar só o que é preciso.
+e3_2_01_guardiao.mp3;3;e3_2;1;Guardião;LGPD é a Lei Geral de Proteção de Dados. Ela diz como empresas podem usar informação sobre pessoas: clientes, colegas… você.;LGPD é a Lei Geral de Proteção de Dados. Ela diz como empresas podem usar informação sobre pessoas: clientes, colegas… você.
+e3_2_02_guardiao.mp3;3;e3_2;2;Guardião;Não precisa decorar a lei. Precisa de cinco hábitos.;Não precisa decorar a lei. Precisa de cinco hábitos.
+e3_2_03_guardiao.mp3;3;e3_2;3;Guardião;Um: dado pessoal é qualquer informação que identifica uma pessoa. Até o e-mail do trabalho.;Um: dado pessoal é qualquer informação que identifica uma pessoa. Até o e-mail do trabalho.
+e3_2_04_guardiao.mp3;3;e3_2;4;Guardião;Dois: alguns dados são sensíveis, como saúde e biometria. Vazou, o estrago na vida da pessoa é maior.;Dois: alguns dados são sensíveis, como saúde e biometria. Vazou, o estrago na vida da pessoa é maior.
+e3_2_05_guardiao.mp3;3;e3_2;5;Guardião;Três: só o necessário. Se a tarefa precisa do telefone, não manda o CPF junto.;Três: só o necessário. Se a tarefa precisa do telefone, não manda o CPF junto.
+e3_2_06_guardiao.mp3;3;e3_2;6;Guardião;Quatro: só pelo canal oficial. Fora dele, a empresa não consegue proteger nem apagar.;Quatro: só pelo canal oficial. Fora dele, a {EMPRESA} não consegue proteger nem apagar.
+e3_2_07_guardiao.mp3;3;e3_2;7;Guardião;Cinco: só com quem precisa. E quando o dado não for mais necessário, descarte do jeito certo.;Cinco: só com quem precisa. E quando o dado não for mais necessário, descarte do jeito certo.
+e3_2_08_guardiao.mp3;3;e3_2;8;Guardião;Dado de alguém é confiança de alguém.;Dado de alguém é confiança de alguém.
+e3_4_01_guardiao.mp3;3;e3_4;1;Guardião;Repara: dado pessoal está em quase tudo. Por isso o cuidado tem que virar hábito, não exceção.;Repara: dado pessoal está em quase tudo. Por isso o cuidado tem que virar hábito, não exceção.
+e3_5_01_narrador.mp3;3;e3_5;1;Narrador;Quinta-feira, meio-dia. Fome. Você levanta para almoçar com a planilha aberta na tela.;Quinta-feira, meio-dia. Fome. Você levanta para almoçar com a planilha aberta na tela.
+e3_5_02_vazamento.mp3;3;e3_5;2;Vazamento;Glub… tela aberta… ninguém olhando…;Glub… tela aberta… ninguém olhando…
+e3_5_03_guardiao.mp3;3;e3_5;3;Guardião;Tela aberta é porta aberta. E agora?;Tela aberta é porta aberta. E agora?
+e3_d2a_01_vazamento.mp3;3;e3_d2a;1;Vazamento;Glub glub!;Glub glub!
+e3_d2a_02_guardiao.mp3;3;e3_d2a;2;Guardião;Cinco minutos bastam. Uma foto, e os dados saem andando pela porta.;Cinco minutos bastam. Uma foto, e os dados saem andando pela porta.
+e3_d2a_03_guardiao.mp3;3;e3_d2a;3;Guardião;Levantou? Bloqueou. Windows mais L. No Mac, Control, Command e Q.;Levantou? Bloqueou. Windows mais L. No Mac, Control, Command e Q.
+e3_d2b_01_narrador.mp3;3;e3_d2b;1;Narrador;Um toque e a tela trava. O Vazamento escorrega de volta.;Um toque e a tela trava. O Vazamento escorrega de volta.
+e3_d2b_02_guardiao.mp3;3;e3_d2b;2;Guardião;Isso! Virou reflexo, virou proteção.;Isso! Virou reflexo, virou proteção.
+e3_d2b_03_guardiao.mp3;3;e3_d2b;3;Guardião;Vale também pro papel: documento com dado pessoal não fica largado na impressora.;Vale também pro papel: documento com dado pessoal não fica largado na impressora.
+e3_6_01_guardiao.mp3;3;e3_6;1;Guardião;Agora, a parte mais importante. Errar acontece: um anexo trocado, um destinatário parecido.;Agora, a parte mais importante. Errar acontece: um anexo trocado, um destinatário parecido.
+e3_6_02_guardiao.mp3;3;e3_6;2;Guardião;Primeiro: avise o TI e o encarregado de dados. Toda empresa tem alguém responsável por isso.;Primeiro: avise o TI e o encarregado de dados. Toda empresa tem alguém responsável por isso.
+e3_6_03_guardiao.mp3;3;e3_6;3;Guardião;Segundo: peça a quem recebeu que apague, e confirme que apagou.;Segundo: peça a quem recebeu que apague, e confirme que apagou.
+e3_6_04_guardiao.mp3;3;e3_6;4;Guardião;Terceiro: não apague seus registros. Eles mostram exatamente o que saiu.;Terceiro: não apague seus registros. Eles mostram exatamente o que saiu.
+e3_6_05_guardiao.mp3;3;e3_6;5;Guardião;Quarto: anote o que foi, pra quem e quando. A empresa tem prazos legais curtos para avaliar e comunicar incidentes.;Quarto: anote o que foi, pra quem e quando. A {EMPRESA} tem prazos legais curtos para avaliar e comunicar incidentes.
+e3_6_06_guardiao.mp3;3;e3_6;6;Guardião;Esconder o erro transforma um tropeço num problema sério. Avisar protege as pessoas daquela planilha.;Esconder o erro transforma um tropeço num problema sério. Avisar protege as pessoas daquela planilha.
+e3_7_01_narrador.mp3;3;e3_7;1;Narrador;Sem e-mail pessoal, sem grupo, sem tela aberta… o Vazamento não tem por onde escorrer.;Sem e-mail pessoal, sem grupo, sem tela aberta… o Vazamento não tem por onde escorrer.
+e3_7_02_vazamento.mp3;3;e3_7;2;Vazamento;Glub… secou…;Glub… secou…
+e3_7_03_guardiao.mp3;3;e3_7;3;Guardião;Dado de alguém é confiança de alguém. E você cuidou bem dela.;Dado de alguém é confiança de alguém. E você cuidou bem dela.
+e3_7_04_guardiao.mp3;3;e3_7;4;Guardião;Terceira insígnia conquistada, recruta.;Terceira insígnia conquistada, recruta.
+e3_7_05_camaleao.mp3;3;e3_7;5;Camaleão;Oi! Sou do suporte de TI… ou do RH? Ou da diretoria? Depende de quem você quer ouvir.;Oi! Sou do suporte de TI… ou do RH? Ou da diretoria? Depende de quem você quer ouvir.
+e3_7_06_narrador.mp3;3;e3_7;6;Narrador;Próxima missão: O Camaleão.;Próxima missão: O Camaleão.
+e4_1_01_narrador.mp3;4;e4_1;1;Narrador;Sexta-feira, 17h50. Você está fechando o notebook.;Sexta-feira, 17h50. Você está fechando o notebook.
+e4_1_02_narrador.mp3;4;e4_1;2;Narrador;O telefone toca. O identificador diz: Suporte TI.;O telefone toca. O identificador diz: Suporte TI.
+e4_1_03_camaleao.mp3;4;e4_1;3;Camaleão;Oi, aqui é o Lucas, do suporte de TI. Tudo bem? Detectamos um acesso estranho na sua conta.;Oi, aqui é o Lucas, do suporte de TI. Tudo bem? Detectamos um acesso estranho na sua conta.
+e4_1_04_camaleao.mp3;4;e4_1;4;Camaleão;Te mandei um código por SMS pra confirmar que é você. É só me ler os números, rapidinho, antes que bloqueiem tudo.;Te mandei um código por SMS pra confirmar que é você. É só me ler os números, rapidinho, antes que bloqueiem tudo.
+e4_1_05_eco.mp3;4;e4_1;5;Eco;Ei. Escuta só o que ele está pedindo.;Ei. Escuta só o que ele está pedindo.
+e4_1_06_eco.mp3;4;e4_1;6;Eco;Sou o Eco, do Esquadrão Sentinela. O Guardião falou bem de você.;Sou o Eco, do Esquadrão Sentinela. O Guardião falou bem de você.
+e4_1_07_eco.mp3;4;e4_1;7;Eco;Eu ouço mais do que falo… e essa ligação tem um barulho estranho.;Eu ouço mais do que falo… e essa ligação tem um barulho estranho.
+e4_d1a_01_narrador.mp3;4;e4_d1a;1;Narrador;Você lê os seis números. Do outro lado, um silêncio rápido.;Você lê os seis números. Do outro lado, um silêncio rápido.
+e4_d1a_02_camaleao.mp3;4;e4_d1a;2;Camaleão;Perfeito, obrigado! Já resolvi tudo por aqui.;Perfeito, obrigado! Já resolvi tudo por aqui.
+e4_d1a_03_camaleao.mp3;4;e4_d1a;3;Camaleão;Agora eu sou você no sistema. Que crachá bonito!;Agora eu sou você no sistema. Que crachá bonito!
+e4_d1a_04_eco.mp3;4;e4_d1a;4;Eco;O código dizia: não compartilhe com ninguém. Nem com o suporte.;O código dizia: não compartilhe com ninguém. Nem com o suporte.
+e4_d1a_05_eco.mp3;4;e4_d1a;5;Eco;Esse código é a chave da sua conta. Quem pede é quem quer entrar. Vamos voltar.;Esse código é a chave da sua conta. Quem pede é quem quer entrar. Vamos voltar.
+e4_d1b_01_narrador.mp3;4;e4_d1b;1;Narrador;Você pergunta o nome completo, o setor, o nome do seu gestor.;Você pergunta o nome completo, o setor, o nome do seu gestor.
+e4_d1b_02_camaleao.mp3;4;e4_d1b;2;Camaleão;Lucas Moreira, Infraestrutura. Seu gestor é o Paulo, né? E você está no projeto novo… vi no seu perfil. Digo, no sistema.;Lucas Moreira, Infraestrutura. Seu gestor é o Paulo, né? E você está no projeto novo… vi no seu perfil. Digo, no sistema.
+e4_d1b_03_eco.mp3;4;e4_d1b;3;Eco;Viu? Ele tem resposta pra tudo. Muita coisa sobre você está nas redes sociais, e ele estudou antes de ligar.;Viu? Ele tem resposta pra tudo. Muita coisa sobre você está nas redes sociais, e ele estudou antes de ligar.
+e4_d1b_04_eco.mp3;4;e4_d1b;4;Eco;Perguntar pra ele não prova nada. Quem confere é você, por um canal que você escolhe.;Perguntar pra ele não prova nada. Quem confere é você, por um canal que você escolhe.
+e4_d1c_01_narrador.mp3;4;e4_d1c;1;Narrador;Você desliga e liga para a Central Sentinela pelo número oficial. Ninguém do TI tinha ligado.;Você desliga e liga para a Central Sentinela pelo número oficial. Ninguém do TI tinha ligado.
+e4_d1c_02_camaleao.mp3;4;e4_d1c;2;Camaleão;Desligou na minha cara? Que falta de educação!;Desligou na minha cara? Que falta de educação!
+e4_d1c_03_eco.mp3;4;e4_d1c;3;Eco;Educação é com quem é de verdade. Você checou pelo caminho certo.;Educação é com quem é de verdade. Você checou pelo caminho certo.
+e4_d1c_04_eco.mp3;4;e4_d1c;4;Eco;Desligar e ligar de volta pelo número oficial vale ouro.;Desligar e ligar de volta pelo número oficial vale ouro.
+e4_2_01_eco.mp3;4;e4_2;1;Eco;Engenharia social é enganar pessoas em vez de máquinas. Em vez de arrombar a porta, o golpista convence alguém a abrir.;Engenharia social é enganar pessoas em vez de máquinas. Em vez de arrombar a porta, o golpista convence alguém a abrir.
+e4_2_02_eco.mp3;4;e4_2;2;Eco;O Camaleão muda de pele: suporte, diretor, fornecedor, entregador. Mas o roteiro dele é sempre o mesmo.;O Camaleão muda de pele: suporte, diretor, fornecedor, entregador. Mas o roteiro dele é sempre o mesmo.
+e4_2_03_eco.mp3;4;e4_2;3;Eco;Um: urgência. Pressa é pra você não pensar.;Um: urgência. Pressa é pra você não pensar.
+e4_2_04_eco.mp3;4;e4_2;4;Eco;Dois: segredo. Se ninguém pode saber, ninguém pode te alertar.;Dois: segredo. Se ninguém pode saber, ninguém pode te alertar.
+e4_2_05_eco.mp3;4;e4_2;5;Eco;Três: autoridade. Um cargo importante faz a gente obedecer sem checar.;Três: autoridade. Um cargo importante faz a gente obedecer sem checar.
+e4_2_06_eco.mp3;4;e4_2;6;Eco;Quatro: pedido fora do normal. Código, senha, dinheiro, cartão-presente.;Quatro: pedido fora do normal. Código, senha, dinheiro, cartão-presente.
+e4_2_07_eco.mp3;4;e4_2;7;Eco;Cinco: canal inesperado. Número novo, ligação do nada.;Cinco: canal inesperado. Número novo, ligação do nada.
+e4_2_08_eco.mp3;4;e4_2;8;Eco;Pressa e segredo? Hora de checar. Por outro canal, um que você escolhe, não o que ele oferece.;Pressa e segredo? Hora de checar. Por outro canal, um que você escolhe, não o que ele oferece.
+e4_4_01_eco.mp3;4;e4_4;1;Eco;Quatro sinais numa mensagem só. Diretor de verdade não pede cartão-presente por WhatsApp. Na dúvida, liga no número que você já tinha.;Quatro sinais numa mensagem só. Diretor de verdade não pede cartão-presente por WhatsApp. Na dúvida, liga no número que você já tinha.
+e4_5_01_narrador.mp3;4;e4_5;1;Narrador;Segunda de manhã. Você passa o crachá na porta do andar.;Segunda de manhã. Você passa o crachá na porta do andar.
+e4_5_02_camaleao.mp3;4;e4_5;2;Camaleão;Ô, segura a porta pra mim? Tô com as mãos ocupadas, esqueci o crachá lá embaixo…;Ô, segura a porta pra mim? Tô com as mãos ocupadas, esqueci o crachá lá embaixo…
+e4_5_03_eco.mp3;4;e4_5;3;Eco;Gentileza é bom. Mas essa porta tem leitor de crachá por um motivo.;Gentileza é bom. Mas essa porta tem leitor de crachá por um motivo.
+e4_d2a_01_narrador.mp3;4;e4_d2a;1;Narrador;Ele entra, agradece… e some no corredor, perto das mesas, dos papéis e das telas abertas.;Ele entra, agradece… e some no corredor, perto das mesas, dos papéis e das telas abertas.
+e4_d2a_02_camaleao.mp3;4;e4_d2a;2;Camaleão;Obrigado! Adoro gente prestativa.;Obrigado! Adoro gente prestativa.
+e4_d2a_03_eco.mp3;4;e4_d2a;3;Eco;Entrar de carona também é engenharia social. Quem tem crachá passa o próprio, quem não tem, vai pra recepção.;Entrar de carona também é engenharia social. Quem tem crachá passa o próprio, quem não tem, vai pra recepção.
+e4_d2b_01_narrador.mp3;4;e4_d2b;1;Narrador;Você sorri e aponta: “A recepção libera rapidinho.” Ele desiste e vai embora.;Você sorri e aponta: “A recepção libera rapidinho.” Ele desiste e vai embora.
+e4_d2b_02_camaleao.mp3;4;e4_d2b;2;Camaleão;Hmpf. Gente educada e desconfiada… a pior combinação.;Hmpf. Gente educada e desconfiada… a pior combinação.
+e4_d2b_03_eco.mp3;4;e4_d2b;3;Eco;Gentil e firme. É isso.;Gentil e firme. É isso.
+e4_6_01_eco.mp3;4;e4_6;1;Eco;Golpe de conversa pega gente esperta, porque usa uma coisa boa: a vontade de ajudar.;Golpe de conversa pega gente esperta, porque usa uma coisa boa: a vontade de ajudar.
+e4_6_02_eco.mp3;4;e4_6;2;Eco;Primeiro: avise o TI e a segurança. Na hora.;Primeiro: avise o TI e a segurança. Na hora.
+e4_6_03_eco.mp3;4;e4_6;3;Eco;Segundo: se passou senha ou código, troque a senha agora.;Segundo: se passou senha ou código, troque a senha agora.
+e4_6_04_eco.mp3;4;e4_6;4;Eco;Terceiro: se envolveu dinheiro, avise o financeiro e o banco. Minutos fazem diferença pra bloquear.;Terceiro: se envolveu dinheiro, avise o financeiro e o banco. Minutos fazem diferença pra bloquear.
+e4_6_05_eco.mp3;4;e4_6;5;Eco;Quarto: anote tudo. Número, nome que ele usou, horário, o que pediu. Isso ajuda a proteger os colegas.;Quarto: anote tudo. Número, nome que ele usou, horário, o que pediu. Isso ajuda a proteger os colegas.
+e4_6_06_eco.mp3;4;e4_6;6;Eco;Ninguém vai te julgar. O golpista conta com a vergonha pra ganhar tempo.;Ninguém vai te julgar. O golpista conta com a vergonha pra ganhar tempo.
+e4_7_01_narrador.mp3;4;e4_7;1;Narrador;O Camaleão tenta mais um disfarce… mas ninguém mais aceita sem checar.;O Camaleão tenta mais um disfarce… mas ninguém mais aceita sem checar.
+e4_7_02_camaleao.mp3;4;e4_7;2;Camaleão;Sem pressa? Sem segredo? Assim eu fico sem cor!;Sem pressa? Sem segredo? Assim eu fico sem cor!
+e4_7_03_eco.mp3;4;e4_7;3;Eco;Pressa e segredo? Hora de checar.;Pressa e segredo? Hora de checar.
+e4_7_04_eco.mp3;4;e4_7;4;Eco;Quarta insígnia, recruta. Junte as quatro e você é um Sentinela completo.;Quarta insígnia, recruta. Junte as quatro e você é um Sentinela completo.
+e4_7_05_narrador.mp3;4;e4_7;5;Narrador;O Esquadrão está reunido. E agora você faz parte dele.;O Esquadrão está reunido. E agora você faz parte dele.

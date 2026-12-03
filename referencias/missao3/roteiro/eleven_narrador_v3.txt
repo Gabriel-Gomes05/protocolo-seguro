@@ -1,0 +1,18 @@
+ESQUADRÃO SENTINELA · MISSÃO 3 · NARRADOR · 4 falas · formato ElevenLabs Eleven v3
+Voz: Mesma voz dos módulos anteriores.
+Ajustes sugeridos: v3: Stability Natural. v2: Stability 50, Similarity 75, Style 15, Speed 0.95.
+Como usar: cole cada bloco (só a linha de texto, sem a linha === ) numa geração separada e salve como m3_fNN.mp3, com o número da linha ===.
+Emoções entre [colchetes] e pausas [short pause] / [long pause] valem só para o Eleven v3. Se a voz ler uma tag em voz alta, troque a tag por reticências (…).
+
+=== F01 | Trecho 1 | Tom: Misterioso, devagar ===
+[long pause] [mysterious, slow, low voice] Sexta-feira, quase seis da tarde. [short pause] O escritório esvazia… [long pause] [ominous] e alguma coisa escorre pelo teto. [long pause]
+
+=== F19 | Trecho 5 | Tom: Misterioso, toque de ironia ===
+[long pause] [mysterious, slightly ironic] Sexta-feira, nove da noite. [short pause] O recruta já está em casa, [short pause] mas o Vazamento não sabe o que é fim de expediente. [long pause]
+
+=== F29 | Trecho 8 | Tom: Tenso, crescente ===
+[long pause] [tense, building] Tudo que escorreu pelo prédio foi parar no mesmo lugar. [long pause] E o Vazamento não vai parar sozinho. [long pause]
+
+=== F34 | Trecho 8 | Tom: Gancho, dramático ===
+[long pause] [dramatic, low, hook] Próxima missão: [long pause] O Camaleão. [long pause]
+

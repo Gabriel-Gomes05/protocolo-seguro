@@ -2,13 +2,15 @@
   "name": "esquadrao-sentinela",
   "version": "0.1.0",
   "private": true,
-  "description": "Treinamento interativo de segurança da informação (white label, SCORM 1.2): Missão 0 (recrutamento) e Missão 1 (A Isca).",
+  "description": "Treinamento interativo de segurança da informação (white label, SCORM 1.2): Missão 0 (recrutamento) e Missões 1 a 5 (A Isca, A Força Bruta, O Vazamento, O Camaleão, O Papagaio).",
   "type": "module",
   "scripts": {
     "dev": "node scripts/servidor.mjs",
     "build:scorm": "node scripts/build-scorm.mjs",
     "audio:dividir": "node scripts/dividir-audio.mjs",
     "quadros:preparar": "node scripts/preparar-quadros.mjs",
+    "narracao:gerar": "node scripts/narracao-m2a4.mjs",
+    "missao3:preparar": "node scripts/preparar-missao3.mjs",
     "recortar": "python scripts/recortar-folha.py"
   },
   "devDependencies": {

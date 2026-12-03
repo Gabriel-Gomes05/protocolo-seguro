@@ -6,6 +6,12 @@ Treinamento interativo de segurança da informação, com heróis, vilões, deci
 
 **Missão 1 · A Isca:** a Lupa ensina o colaborador a reconhecer e reportar phishing por e-mail, SMS e WhatsApp.
 
+**Missão 2 · A Força Bruta:** a Trava ensina frase-senha, uma senha por serviço, gerenciador de senhas e segundo fator.
+
+**Missão 3 · O Vazamento:** o Guardião ensina LGPD no dia a dia: dado pessoal, só o necessário, só pelo canal oficial, com cenas ilustradas, voz gravada, a caça aos dados expostos e a válvula.
+
+**Missão 4 · O Camaleão:** o Eco ensina a reconhecer engenharia social e a confirmar por outro canal.
+
 Gamificado: XP, patentes, conquistas, estrelas e uma Central de Missões, com o progresso salvo no LMS.
 
 ## Começando
@@ -15,7 +21,7 @@ Requer [Node.js](https://nodejs.org) 20.11 ou mais recente.
 ```bash
 npm install
 npm run dev          # abre em http://localhost:5173/src/
-npm run build:scorm  # gera dist/esquadrao-sentinela-m1-scorm12.zip
+npm run build:scorm  # gera dist/esquadrao-sentinela-scorm12.zip (Missões 0 a 4)
 ```
 
 ## Personalizar para um cliente
@@ -31,6 +37,8 @@ Abra esta pasta no Claude Code. O arquivo `CLAUDE.md` explica a arquitetura, as 
 ## Documentos
 
 - `docs/missao0-roteiro.md`: Missão 0 cena a cena, animações, Central de Missões e gamificação
+- `docs/missoes-2-a-4.md`: Missões 2 a 4 (linha da história, estrutura, pendências)
+- `docs/narracao-missoes-2-a-4.csv`: as 145 falas das Missões 2 a 4 com o nome do mp3 de cada uma
 - `docs/missao0-elevenlabs.txt`: textos da Missão 0 para o ElevenLabs
 - `docs/esquadrao-sentinela-roteiro-completo.md`: universo, personagens, roteiro e quiz
 - `docs/storyboard-modulo1-a-isca.pdf`: storyboard quadro a quadro

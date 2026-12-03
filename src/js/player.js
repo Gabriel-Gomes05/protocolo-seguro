@@ -2,26 +2,25 @@
    Motor do player: estado, avanço das falas, áudio, legendas, overlays (decisões, juramento, Central de Missões, quiz), SCORM e controles. */
 
 /* ===================== Estado e motor ===================== */
-/* Páginas de desenvolvimento por missão (missao0.html, missao1.html…) definem MISSAO_FOCO antes dos scripts; o index.html não. */
+/* Páginas de desenvolvimento por missão (missao2.html) definem MISSAO_FOCO antes dos scripts; o index.html não. */
 const FOCO = typeof MISSAO_FOCO === "number" ? MISSAO_FOCO : null;
-const S = { scene: "inicio", li: 0, stage: { bg: "title" }, auto: true, som: true, token: 0, timers: [], escolhas: [], hs: { found: new Set(), miss: 0 }, quiz: { i: 0, ok: 0, answered: false, seq: 0 }, inicio: Date.now(), lastSig: "", lastFx: "" };
+const S = { scene: "inicio", missao: 1, li: 0, stage: { bg: "title" }, auto: true, som: true, token: 0, timers: [], escolhas: [], hs: { found: new Set(), miss: 0 }, quiz: { i: 0, ok: 0, answered: false, seq: 0 }, inicio: Date.now(), lastSig: "", lastFx: "" };
+const quizNovo = () => ({ i: 0, ok: 0, answered: false, seq: 0 });
+const quizAtual = () => QUIZES[S.missao] || QUIZES[1];
+const missaoAtual = () => MISSOES.find(m => m.n === S.missao) || MISSOES[1];
+/* Ordem aleatória (a resposta certa não cai sempre na mesma letra) */
+function embaralhar(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 function clearTimers() { S.timers.forEach(t => clearTimeout(t)); S.timers = []; }
 function later(fn, ms) { const tok = S.token; S.timers.push(setTimeout(() => { if (tok === S.token) fn(); }, ms)); }
 
-const RENDER = { start: renderStart, decision: renderDecision, hotspot: renderHotspot, classificar: renderClassificar, quiz: renderQuiz, end: renderEnd, juramento: renderJuramento, aceite: renderAceite, hub: renderHub };
-/* Quiz e fecho da missão do trecho atual (a Missão 1 é o padrão) */
-const quizDe = m => QUIZZES[m] || QUIZ;
-const missaoAtual = () => SCENES[S.scene].m || 1;
-const cenaDe = (m, tipo) => Object.keys(SCENES).find(id => SCENES[id].m === m && SCENES[id].type === tipo);
-const novoQuiz = () => ({ i: 0, ok: 0, answered: false, seq: 0 });
-/* Telas que chegam com som de notificação */
-const NOTIFICA = new Set(["email1", "sms", "push"]);
+const RENDER = { start: renderStart, decision: renderDecision, hotspot: renderHotspot, pistas: renderPistas, classificar: renderClassificar, abertura: renderAbertura, quiz: renderQuiz, end: renderEnd, juramento: renderJuramento, aceite: renderAceite, hub: renderHub };
 function go(id) {
   const sc = SCENES[id];
   if (!sc) return;
   S.token++; clearTimers(); stopVoice();
   S.scene = id; S.li = 0;
+  if (sc.m >= 1) S.missao = sc.m;
   if (sc.stage) S.stage = { ...S.stage, quadro: null, com: null, ...sc.stage };   // o quadro não passa de um trecho para outro
   markChapters(sc);
   if (sc.type === "lines") playLine();
@@ -32,11 +31,19 @@ function playLine() {
   const sc = SCENES[S.scene], ln = sc.lines[S.li];
   S.token++; clearTimers(); stopVoice();
   S.stage = { ...S.stage, ...(ln.set || {}), com: ln.radio || null };   // com: a fala chega pelo comunicador
-  renderStage();
-  renderCaption(ln);
   marcarFala(ln.who);
+  renderStage();
+  /* pausa: a cena respira antes da voz. Com voz gravada, a legenda espera a voz começar (no máximo 1,2 s), para as duas entrarem
+     juntas mesmo numa rede lenta; sem som ou sem voz gravada, ela aparece na hora */
+  const legendaComVoz = S.som && !semVoz(sc);
+  if (ln.pausa || legendaComVoz) { showOverlay(null); $("subs").textContent = ""; $("btnSkip").hidden = false; }
+  else renderCaption(ln);
+  if (ln.sfx) efeito(ln.sfx, .5);
+  if (ln.bip) bip(ln.bip);
+  if (ln.vaz) vazamento(ln.vaz);   // som do Vazamento (missao3.js)
   const set = ln.set || {};
-  if (NOTIFICA.has(set.screen) || set.pushes) efeito("notificacao", .5);
+  const tl = set.tela || (S.li === 0 && sc.stage && sc.stage.tela);
+  if (set.screen === "email1" || set.screen === "sms" || (tl && ["chat", "push", "chamada"].includes(tl.tipo) && tl.som !== false) || set.pushes) efeito("notificacao", .5);
   if (set.fx === "rewind") efeito("rebobinar", .5);
   if (set.fx === "badge") efeito("insignia", .55);
   if (set.fx === "stamp") efeito("acerto", .5);
@@ -45,13 +52,43 @@ function playLine() {
   if (S.li === 0 && S.stage.fx === "alarme") bip("sirene");
   if (ln.radio) bip("radio");
   if (set.digitar) bip("teclas");
-  /* impacto: true na fala dá um tranco de câmera (estilo .art.impacto no CSS da missão) */
+  /* impacto: true na fala dá um tranco de câmera (estilo .art.impacto em missao2.css) */
   if (ln.impacto) { const a = $("art"); a.classList.remove("impacto"); void a.offsetWidth; a.classList.add("impacto"); bip("glitch"); }
-  /* depois: muda o palco no meio da fala (ex.: a Lupa andando → já parada na mesa) */
-  if (ln.depois) later(() => { S.stage = { ...S.stage, ...ln.depois }; renderStage(); }, lineMs(ln) * .5);
-  /* sem o arquivo de áudio (fala ainda não gravada), a legenda fica o tempo de leitura */
-  if (falar(arquivoFala(S.scene, S.li, ln), () => { if (S.auto) later(nextLine, 250); }, lineMs(ln))) return;
-  if (S.auto) later(nextLine, lineMs(ln));
+  /* depois: muda o palco no meio da fala (ex.: a Lupa andando → já parada na mesa). Um objeto de palco vale para a metade da fala;
+     uma lista traz { set, em: fração da fala } ou { set, ms: desde o início da fala }, e cada item pode tocar sfx, bip ou vaz */
+  const itens = [].concat(ln.depois || []).map(d => d.set ? d : { set: d, em: .5 });
+  const aplicar = d => { S.stage = { ...S.stage, ...d.set }; renderStage(); if (d.sfx) efeito(d.sfx, .5); if (d.bip) bip(d.bip); if (d.vaz) vazamento(d.vaz); };
+  itens.filter(d => d.ms != null).forEach(d => later(() => aplicar(d), d.ms));
+  const porFracao = itens.filter(d => d.ms == null);
+  const voz = () => {
+    const tok = S.token;
+    let legenda = !(ln.pausa || legendaComVoz);   // legenda já na tela?
+    const mostrar = () => { if (legenda || tok !== S.token) return; legenda = true; renderCaption(ln); };
+    if (!legendaComVoz) mostrar();                  // sem voz gravada (ou mudo): a legenda entra quando a pausa acaba
+    /* sem voz gravada (missão fora de AUDIO_GRAVADO, hoje só a 4): só a trilha, mais baixa, e o avanço segue o tempo de leitura */
+    if (semVoz(sc)) {
+      trilha(.16);
+      porFracao.forEach(d => later(() => aplicar(d), lineMs(ln) * d.em));
+      if (sintetizar(ln, () => { if (tok === S.token && S.auto) later(nextLine, 350); })) { if (S.auto) later(nextLine, lineMs(ln) * 2.6); return; }   // o segundo later é a rede de segurança se a voz travar
+      if (S.auto) later(nextLine, lineMs(ln));
+      return;
+    }
+    if (falar(arquivoFala(S.scene, S.li, ln), () => { if (S.auto) later(nextLine, 250); }, lineMs(ln))) {
+      VOZ.addEventListener("playing", mostrar, { once: true }); later(mostrar, 1200);   // a legenda entra com a voz (ou em 1,2 s, se a voz demorar)
+      const prox = sc.lines[S.li + 1]; if (prox) precarregarVoz(arquivoFala(S.scene, S.li + 1, prox));   // a próxima fala baixa enquanto esta toca
+      if (!porFracao.length) return;
+      /* as frações contam sobre a duração real do áudio (com uma estimativa se ele demorar a carregar) */
+      let marcado = false;
+      const marcar = ms => { if (marcado || tok !== S.token) return; marcado = true; porFracao.forEach(d => later(() => aplicar(d), ms * d.em)); };
+      if (VOZ.readyState >= 1 && isFinite(VOZ.duration)) marcar(VOZ.duration * 1000);
+      else { VOZ.onloadedmetadata = () => { if (isFinite(VOZ.duration)) marcar(VOZ.duration * 1000); }; later(() => marcar(lineMs(ln)), 2000); }
+      return;
+    }
+    mostrar();
+    porFracao.forEach(d => later(() => aplicar(d), lineMs(ln) * d.em));
+    if (S.auto) later(nextLine, lineMs(ln));
+  };
+  if (ln.pausa) later(voz, ln.pausa); else voz();
 }
 /* Quem fala: data-voz no palco (ex.: olhos da Força Bruta acendem) e .falando no herói em cena (HEROIS[k].voz). O estilo fica no CSS da missão. */
 function marcarFala(who) {
@@ -61,7 +98,6 @@ function marcarFala(who) {
 const lineMs = ln => Math.max(2600, 1300 + fmt(ln.t).length * 52);
 
 function nextLine() {
-  if (S.pausado) return;
   const sc = SCENES[S.scene];
   if (!sc || sc.type !== "lines") return;
   if (S.li < sc.lines.length - 1) { S.li++; playLine(); } else go(sc.next);
@@ -69,22 +105,33 @@ function nextLine() {
 
 /* Palco */
 function renderStage(force) {
+  if (S.pausado) return;
   const st = S.stage;
   const sig = JSON.stringify(st) + CONFIG.empresa + CONFIG.corMarca + CONFIG.dominioOficial;
   if (sig !== S.lastSig || force) {
-    const artSig = JSON.stringify({ ...st, screen: st.screen ? (st.screen === "tutorial" ? "t" : "s") : 0, hl: 0, step: 0 }) + CONFIG.empresa + CONFIG.corMarca;
+    const artSig = JSON.stringify({ ...st, screen: st.screen ? (st.screen === "tutorial" ? "t" : "s") : 0, hl: 0, step: 0, tela: 0, revelar: 0, selo: 0, insignia: 0 }) + CONFIG.empresa + CONFIG.corMarca;
     if (artSig !== S.artSig || force) {
       montarCena(sceneParts(st));
       S.artSig = artSig;
     }
-    const scr = st.screen && SCREENS[st.screen] && !quadroAtivo(st) ? SCREENS[st.screen](st) : "";   // com quadro, a imagem ocupa a cena
-    $("screen").classList.toggle("still", st.screen === S.lastScreen);
-    S.lastScreen = st.screen;
-    $("screen").innerHTML = scr;
-    $("dock").innerHTML = scr;
+    /* tela: objeto das Missões 2 a 4 (elenco.js); screen: chave das telas da Missão 1 (cenas.js) */
+    const telaKey = st.tela ? JSON.stringify({ ...st.tela }) + CONFIG.empresa : "";
+    if (telaKey && telaKey === S.lastTela && st.tela.tipo === "telao" && !force) {
+      /* mesma lista de passos: só revela o próximo item, sem redesenhar (a transição suave continua) */
+      document.querySelectorAll(".t-telao li").forEach((li, i) => li.classList.toggle("on", i < (st.revelar || 0)));
+    } else {
+      const scr = st.tela ? tela24HTML(st.tela, st)
+        : st.screen && SCREENS[st.screen] && !quadroAtivo(st) ? SCREENS[st.screen](st) : "";   // com quadro, a imagem ocupa a cena
+      const chave = st.tela ? "t:" + st.tela.tipo : st.screen;
+      $("screen").classList.toggle("still", chave === S.lastScreen);
+      S.lastScreen = chave;
+      $("screen").innerHTML = scr;
+      $("dock").innerHTML = scr + (typeof m3DockHTML === "function" ? m3DockHTML(st) : "");   // Missão 3: painéis da lição e da Central descem para baixo da cena no celular
+    }
+    S.lastTela = telaKey;
     let fx = "";
     if (st.fx === "rewind") fx = `<div class="rewind">◀◀ VOLTANDO A FITA</div>`;
-    if (st.fx === "badge") fx = `<div class="badge-fx">${INSIGNIAS[st.insignia] || BADGE_SVG}</div>`;
+    if (st.fx === "badge") fx = `<div class="badge-fx${st.bg === "m3" ? " guardiao" : ""}">${st.bg === "m3" ? BADGE_GUARDIAO : (INSIGNIAS[st.insignia] || badgeDe(st.insignia))}</div>`;
     if (st.fx === "stamp") fx = `<div class="stamp">Selo conquistado: ${esc(st.selo || "Olho Vivo")}</div>`;
     if (fx !== S.lastFx) { $("fx").innerHTML = fx; S.lastFx = fx; }   // mesmo efeito: não reinicia a animação
     S.lastSig = sig;
@@ -94,15 +141,18 @@ function renderStage(force) {
 /* Legenda e painel */
 function renderCaption(ln) {
   showOverlay(null);
-  const subs = $("subs");
-  subs.textContent = fmt(ln.t);
-  subs.className = "subs" + (ln.who === N ? " narr" : "") + (ln.who === K ? " falsa" : "");
+  const subs = $("subs"), sc = SCENES[S.scene];
+  /* Missões 2 a 4 ainda não têm voz gravada: a legenda traz o nome de quem fala */
+  if (sc && semVoz(sc) && ln.who !== N && NOME_FALA[ln.who]) subs.innerHTML = `<b class="quem">${esc(NOME_FALA[ln.who])}</b> ${esc(fmt(ln.t))}`;
+  else subs.textContent = fmt(ln.t);
+  subs.className = "subs" + (ln.who === N ? " narr" : "") + (ln.who === K || ln.who === "CAMALEÃO" ? " falsa" : "");
   void subs.offsetWidth; subs.classList.add("entra");   // reinicia a entrada da legenda (estilo opcional no CSS da missão)
   $("btnSkip").hidden = false;
 }
 function showOverlay(kind) {
   const ov = $("overlay");
   $("dock").hidden = !!kind;
+  $("screen").classList.toggle("sob-painel", !!kind);   // as telas das Missões 2 a 4 saem de cena enquanto o painel está aberto
   if (!kind) { ov.hidden = true; return; }
   $("subs").textContent = ""; $("btnSkip").hidden = true;
   ov.className = "overlay" + (kind === "start" ? " start" : kind === "wide" ? " wide" : "");
@@ -130,6 +180,7 @@ function renderStart() {
   $("btnStart").onclick = () => { S.inicio = Date.now(); bip(); go(volta ? "hub" : "m0a"); };
   if (volta) $("btnRever").onclick = () => { S.inicio = Date.now(); bip(); go("m0a"); };
 }
+
 /* Abertura da página de desenvolvimento: só a missão em foco, sem passar pelo recrutamento nem pela Central */
 function renderFoco() {
   trilha(TRILHA_ALTA);
@@ -150,24 +201,28 @@ function renderFoco() {
 function renderDecision(sc) {
   trilha(TRILHA_ALTA);
   /* tela: a mensagem sobre a qual se decide (e-mail, SMS) fica ao lado das opções */
-  showOverlay(sc.tela ? "wide" : "card");
+  const tela = sc.tela || sc.telaSpec;
+  showOverlay(tela ? "wide" : "card");
   const letters = "ABCDE", t0 = Date.now();
+  /* Missões 2 a 4: opções em ordem aleatória (a boa não cai sempre na mesma letra); as da Missão 1 seguem a ordem do roteiro */
+  const ordem = sc.m >= 2 && !sc.fixa ? embaralhar(sc.options.length) : [...sc.options.keys()];   // fixa: true mantém a ordem do roteiro
   const escolha = `<p class="prompt">${esc(fmt(sc.prompt))}</p>${sc.nota ? `<p class="hint">${esc(sc.nota)}</p>` : ""}
     ${sc.timer ? `<div class="countdown"><i style="animation-duration:${sc.timer}s;--d:${sc.timer}s"></i></div>` : ""}
-    <div class="options">${sc.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${letters[i]}</span><span>${esc(fmt(o.t))}</span></button>`).join("")}</div>`;
-  $("panel").innerHTML = sc.tela ? `<div class="dec-grid"><div class="dec-tela challenge">${SCREENS[sc.tela](S.stage)}</div><div class="dec-opcoes">${escolha}</div></div>` : escolha;
+    <div class="options">${ordem.map((k, i) => `<button class="opt" data-i="${k}"><span class="k">${letters[i]}</span><span>${esc(fmt(sc.options[k].t))}</span></button>`).join("")}</div>`;
+  const telaHTML = sc.tela ? SCREENS[sc.tela](S.stage) : sc.telaSpec ? tela24Inline(sc.telaSpec, S.stage) : "";
+  $("panel").innerHTML = tela ? `<div class="dec-grid"><div class="dec-tela challenge">${telaHTML}</div><div class="dec-opcoes">${escolha}</div></div>` : escolha;
   $("panel").querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
     const o = sc.options[+btn.dataset.i];
     S.escolhas.push(o.tag);
     PROG.ganhar("dec:" + S.scene, o.xp, o.motivo);
     if (o.conq) PROG.conquistar(o.conq);
-    /* reflexo: true (Missão 1) ou o id da conquista de reflexo da missão; o XP conta uma vez por missão */
-    if (o.reflexo && Date.now() - t0 < 5000) { PROG.ganhar("reflexo" + (sc.m > 1 ? sc.m : ""), XP.reflexo, "Reflexo rápido"); PROG.conquistar(o.reflexo === true ? "reflexo" : o.reflexo); }
+    /* reflexo: true (Missões 1, 3 e 4) ou o id da conquista de reflexo da missão (Missão 2: "dedo"), com XP próprio da missão */
+    if (o.reflexo && Date.now() - t0 < 5000) { PROG.ganhar(typeof o.reflexo === "string" ? "reflexo" + sc.m : "reflexo", XP.reflexo, "Reflexo rápido"); PROG.conquistar(o.reflexo === true ? "reflexo" : o.reflexo); }
     go(o.go);
   });
   if (sc.timer) later(() => {
-    S.escolhas.push(sc.timeoutTag || "Decisão 2: tempo esgotado");
-    $("panel").innerHTML = `<p class="prompt">Tempo esgotado.</p><p class="line" style="font-size:17px">${esc(sc.timeoutTxt || "Sem problema: veja o que a Lupa faria.")}</p>`;
+    S.escolhas.push(sc.timeoutTag || "Decisão rápida: tempo esgotado");
+    $("panel").innerHTML = `<p class="prompt">Tempo esgotado.</p><p class="line" style="font-size:17px">${esc(sc.timeoutTxt || `Sem problema: veja o que ${missaoAtual().heroi} faria.`)}</p>`;
     bip("erro");
     later(() => go(sc.timeoutGo), 1600);
   }, sc.timer * 1000);
@@ -223,10 +278,48 @@ function renderHotspot(sc) {
   draw();
 }
 
-/* Desafio de classificar: cada item recebe uma categoria (ex.: senha fraca ou forte). Erro mostra a resposta certa, sem XP.
+/* Desafio de pistas (Missões 2 a 4): clicar nos sinais de golpe escondidos numa mensagem. 25 XP por sinal; sem erros vale bônus. */
+function renderPistas(sc) {
+  trilha(TRILHA_ALTA);
+  showOverlay("wide");
+  const total = Object.keys(sc.sinais).length, cena = S.scene;
+  S.hs = { found: new Set(), miss: 0 };
+  const draw = () => {
+    const f = S.hs.found, done = f.size === total;
+    $("panel").innerHTML = `
+      <p class="prompt">${done ? "Todos os sinais encontrados!" : esc(fmt(sc.instrucao))}</p>
+      <div class="counter"><span class="dots">${Object.keys(sc.sinais).map((_, i) => `<i class="${i < f.size ? "on" : ""}"></i>`).join("")}</span><span class="hint">${f.size} de ${total} sinais · ${XP.pista} XP cada${S.hs.miss ? ` · ${S.hs.miss} erro${S.hs.miss > 1 ? "s" : ""}` : " · sem erros vale bônus"}${S.hs.miss >= 3 && !done ? " · os sinais restantes estão piscando" : ""}</span></div>
+      <div class="dec-grid"><div class="dec-tela challenge pistas ${S.hs.miss >= 3 ? "dica" : ""}" id="chMsg">${tela24Inline({ ...sc.mensagem, jogo: true }, S.stage)}</div>
+      <ul class="found-list sinais">${Object.entries(sc.sinais).map(([k, s]) => f.has(k) ? `<li><b>${esc(fmt(s.nome))}.</b> ${esc(fmt(s.explica))}</li>` : `<li class="oculto">?</li>`).join("")}</ul></div>
+      ${done ? `<div class="cap-actions"><button class="primary" id="btnNext">Continuar</button></div>` : ""}`;
+    const box = $("chMsg");
+    box.querySelectorAll(".hs").forEach(el => { if (f.has(el.dataset.k)) el.classList.add("found"); else if (S.hs.miss >= 3) el.classList.add("hint"); });
+    box.onclick = e => {
+      const t = e.target.closest(".hs");
+      if (t) { achou(t.dataset.k); return; }
+      if (!done) { S.hs.miss++; efeito("erro", .35); draw(); }
+    };
+    box.querySelectorAll(".hs").forEach(el => el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); achou(el.dataset.k); } });
+    if (done) {
+      $("btnNext").onclick = () => go(sc.next);
+      $("btnNext").focus({ preventScroll: true });
+      if (!S.hs.miss) PROG.ganhar("pistas-perfeitas:" + cena, XP.pistasPerfeitas, "Nenhum erro no desafio");
+      efeito("insignia", .45);
+    }
+  };
+  const achou = k => {
+    if (S.hs.found.has(k) || !sc.sinais[k]) return;
+    S.hs.found.add(k); efeito("acerto", .45);
+    PROG.ganhar("pista:" + cena + ":" + k, XP.pista, "Sinal encontrado");
+    draw();
+  };
+  draw();
+}
+
+/* Desafio de classificar em lista (Missão 2, sc.cats): cada item recebe uma categoria (ex.: senha fraca ou forte). Erro mostra a resposta certa, sem XP.
    sc: prompt, cats (rótulos), itens [{t, c: índice da categoria certa, e: explicação}], xp por acerto, perfeito (bônus sem erro),
    conq (conquista sem erro), fala {who, cls, t, a} dita ao terminar */
-function renderClassificar(sc) {
+function renderClassificarLista(sc) {
   trilha(TRILHA_ALTA);
   showOverlay("wide");
   const resp = {}, n = sc.itens.length; let ultimo = -1;
@@ -263,69 +356,133 @@ function renderClassificar(sc) {
   draw();
 }
 
+/* Desafio de classificar (Missões 3 e 4): cada item vai para o grupo certo. 15 XP por acerto; sem erros vale bônus. */
+function renderClassificar(sc) {
+  if (sc.cats) return renderClassificarLista(sc);   // formato da Missão 2
+  trilha(TRILHA_ALTA);
+  showOverlay("card");
+  const cena = S.scene, n = sc.itens.length;
+  let i = 0, ok = 0, resp = null;
+  const draw = () => {
+    const it = sc.itens[i], dado = resp !== null, certo = dado && resp === it.grupo;
+    $("panel").innerHTML = `
+      <div class="meta"><span>Desafio · ${esc(fmt(sc.titulo))}</span><span class="dots quiz-dots">${sc.itens.map((_, k) => `<i class="${k < i || (k === i && dado) ? "on" : ""}"></i>`).join("")}</span><span>${ok} acerto${ok === 1 ? "" : "s"}</span></div>
+      <p class="prompt">${esc(fmt(sc.instrucao))}</p>
+      <div class="carta ${dado ? (certo ? "certa" : "errada") : ""}"><span>${esc(fmt(it.texto))}</span></div>
+      <div class="grupos">${sc.grupos.map((g, k) => `<button class="opt${dado ? (g.id === it.grupo ? " right" : g.id === resp ? " wrong" : "") : ""}" data-g="${esc(g.id)}" ${dado ? "disabled" : ""}><span class="k">${"ABC"[k]}</span><span>${esc(fmt(g.nome))}</span></button>`).join("")}</div>
+      ${dado ? `<p class="explain"><b>${certo ? "Isso!" : "Quase."}</b> ${esc(fmt(it.explica))}</p><div class="cap-actions"><button class="primary" id="btnC">${i < n - 1 ? "Próximo item" : "Continuar"}</button></div>` : ""}`;
+    $("panel").querySelectorAll(".grupos .opt:not(:disabled)").forEach(b => b.onclick = () => {
+      resp = b.dataset.g;
+      if (resp === it.grupo) { ok++; efeito("acerto", .45); PROG.ganhar(`cls:${cena}:${i}`, XP.classif, "Classificou certo"); } else efeito("erro", .45);
+      draw();
+      $("btnC").focus({ preventScroll: true });
+    });
+    const nb = $("btnC");
+    if (nb) nb.onclick = () => {
+      if (i < n - 1) { i++; resp = null; draw(); return; }
+      if (ok === n) PROG.ganhar("cls-perfeito:" + cena, XP.pistasPerfeitas, "Nenhum erro no desafio");
+      go(sc.next);
+    };
+  };
+  draw();
+}
+
+/* Cartão de abertura das Missões 2 a 4: arte de duelo, a premissa e a recompensa */
+function recompensaMax(n) {
+  const desafio = Object.values(SCENES).find(s => s.m === n && (s.type === "classificar" || s.type === "pistas" || s.type === "pistas4" || s.type === "caca"));
+  const dxp = !desafio ? 0 : desafio.type === "caca" ? DADOS_EXPOSTOS.length * XP.pista + XP.pistasPerfeitas + (XP.valvula || 0) : desafio.type === "classificar" ? desafio.itens.length * XP.classif + XP.pistasPerfeitas : Object.keys(desafio.sinais).length * XP.pista + XP.pistasPerfeitas;
+  return XP.aprovado + 2 * 100 + dxp + QUIZ_N * XP.quiz + 3 * XP.sequencia;
+}
+function renderAbertura(sc) {
+  trilha(TRILHA_ALTA);
+  showOverlay("card");
+  const m = MISSOES.find(x => x.n === sc.m);
+  $("panel").innerHTML = `
+    <p class="eyebrow chamado">Missão ${m.n} · ${esc(m.tema)}</p>
+    <div class="ab-arte">${dueloHTML(m)}</div>
+    <p class="prompt">${esc(m.titulo)}</p>
+    <p class="line" style="font-size:17px">${rico(sc.texto)}</p>
+    <p class="hint">Com ${esc(m.heroi)}. Recompensa: até ${recompensaMax(m.n)} XP e a ${esc(m.insignia)}.</p>
+    <div class="cap-actions"><button class="primary pulsa" id="btnAb">Começar a missão</button></div>`;
+  $("btnAb").onclick = () => { bip(); go(sc.next); };
+  $("btnAb").focus({ preventScroll: true });
+}
+
 /* Quiz: 40 XP por acerto (uma vez por pergunta) e bônus de sequência a partir do 3º acerto seguido */
 function renderQuiz() {
   trilha(TRILHA_ALTA);
   showOverlay("card");
-  const sc = SCENES[S.scene], m = missaoAtual(), QUIZ = quizDe(m), px = m > 1 ? m : "";   // px: chaves de XP separadas por missão
-  const q = QUIZ[S.quiz.i];
+  const QZ = quizAtual(), q = QZ[S.quiz.i];
   const ans = S.quiz.answered;
+  const ord = (S.quiz.ord = S.quiz.ord || {})[S.quiz.i] || (S.quiz.ord[S.quiz.i] = embaralhar(q.o.length));
   $("panel").innerHTML = `
-    <div class="meta"><span>Pergunta ${S.quiz.i + 1} de ${QUIZ.length}</span><span class="dots quiz-dots">${QUIZ.map((_, i) => `<i class="${i < S.quiz.i || (i === S.quiz.i && ans !== false) ? "on" : ""}"></i>`).join("")}</span><span>${S.quiz.seq >= 2 ? `<b class="seq">Sequência ×${S.quiz.seq}</b> · ` : ""}${S.quiz.ok} acerto${S.quiz.ok === 1 ? "" : "s"}</span></div>
+    <div class="meta"><span>Pergunta ${S.quiz.i + 1} de ${QZ.length}</span><span class="dots quiz-dots">${QZ.map((_, i) => `<i class="${i < S.quiz.i || (i === S.quiz.i && ans !== false) ? "on" : ""}"></i>`).join("")}</span><span>${S.quiz.seq >= 2 ? `<b class="seq">Sequência ×${S.quiz.seq}</b> · ` : ""}${S.quiz.ok} acerto${S.quiz.ok === 1 ? "" : "s"}</span></div>
     <p class="prompt">${esc(fmt(q.q))}</p>
-    <div class="options">${q.o.map((o, i) => `<button class="opt${ans !== false ? (i === q.c ? " right" : i === ans ? " wrong" : "") : ""}" data-i="${i}" ${ans !== false ? "disabled" : ""}><span class="k">${"ABC"[i]}</span><span>${esc(fmt(o))}</span></button>`).join("")}</div>
+    <div class="options">${ord.map((j, pos) => `<button class="opt${ans !== false ? (j === q.c ? " right" : j === ans ? " wrong" : "") : ""}" data-i="${j}" ${ans !== false ? "disabled" : ""}><span class="k">${"ABC"[pos]}</span><span>${esc(fmt(q.o[j]))}</span></button>`).join("")}</div>
     ${ans !== false ? `<p class="explain"><b>${ans === q.c ? "Na mosca." : "Não foi dessa vez."}</b> ${esc(fmt(q.e))}</p>
-      <div class="cap-actions"><button class="primary" id="btnQ">${S.quiz.i < QUIZ.length - 1 ? "Próxima pergunta" : "Ver resultado"}</button></div>` : ""}`;
+      <div class="cap-actions"><button class="primary" id="btnQ">${S.quiz.i < QZ.length - 1 ? "Próxima pergunta" : "Ver resultado"}</button></div>` : ""}`;
   $("panel").querySelectorAll(".opt:not(:disabled)").forEach(b => b.onclick = () => {
     const i = +b.dataset.i, certo = i === q.c;
     S.quiz.answered = i;
     if (certo) {
       S.quiz.ok++; S.quiz.seq++;
-      PROG.ganhar(`quiz${px}:` + S.quiz.i, XP.quiz, "Resposta certa");
-      if (S.quiz.seq >= 3) PROG.ganhar(`seq${px}:` + S.quiz.i, XP.sequencia, `Sequência de ${S.quiz.seq} acertos`);
+      PROG.ganhar(`quiz:${S.missao}:${S.quiz.i}`, XP.quiz, "Resposta certa");
+      if (S.quiz.seq >= 3) PROG.ganhar(`seq:${S.missao}:${S.quiz.i}`, XP.sequencia, `Sequência de ${S.quiz.seq} acertos`);
     } else S.quiz.seq = 0;
     efeito(certo ? "acerto" : "erro", .45);
+    if (q.a) later(() => falar(CONFIG.midia + "audio/" + q.a, () => trilha(TRILHA_ALTA)), 450);   // com "a", o herói lê a explicação
     renderQuiz();
     $("btnQ").focus({ preventScroll: true });
   });
   const nb = $("btnQ");
   if (nb) nb.onclick = () => {
-    S.quiz.answered = false;
-    if (S.quiz.i < QUIZ.length - 1) { S.quiz.i++; renderQuiz(); } else go(sc.next || "fim");
+    S.quiz.answered = false; stopVoice();
+    if (S.quiz.i < QZ.length - 1) { S.quiz.i++; renderQuiz(); } else go(SCENES[S.scene].fim);
   };
 }
 
-const estrelas = (ok, total = QUIZ.length) => ok >= total ? 3 : ok >= CONFIG.notaMinima ? 2 : ok >= 2 ? 1 : 0;
+const estrelas = ok => ok >= QUIZ_N ? 3 : ok >= CONFIG.notaMinima ? 2 : ok >= 2 ? 1 : 0;
 const estrelasHTML = n => `<span class="estrelas" aria-label="${n} de 3 estrelas">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}">${ic("estrela")}</i>`).join("")}</span>`;
+const idQuiz = n => n === 1 ? "quiz" : Object.keys(SCENES).find(id => SCENES[id].m === n && SCENES[id].type === "quiz");
+
+/* Resultado no LMS (SCORM 1.2). O pacote é um só: fica "incomplete" até as quatro missões serem aprovadas; aí vira "passed",
+   com a média dos quizzes (0 a 100) como nota. Reprovar num quiz não grava "failed": dá para refazer. */
+function registrarScorm() {
+  const ms = MISSOES.filter(m => m.n > 0 && m.disponivel), todas = ms.every(m => PROG.passou(m.n));
+  SCORM.set("cmi.core.score.min", 0);
+  SCORM.set("cmi.core.score.max", 100);
+  if (todas) SCORM.set("cmi.core.score.raw", Math.round(ms.reduce((s, m) => s + PROG.nota(m.n) * 20, 0) / ms.length));
+  SCORM.set("cmi.core.lesson_status", todas ? "passed" : "incomplete");
+  SCORM.set("cmi.core.session_time", tempoSessao());
+  SCORM.commit();
+  return todas;
+}
 
 function renderEnd() {
   trilha(TRILHA_ALTA);
   showOverlay("card");
-  const m = missaoAtual(), QUIZ = quizDe(m), FIM = FINAIS[m] || FINAIS[1];
+  const n = S.missao, m = missaoAtual(), QZ = quizAtual();
   const ok = S.quiz.ok, pass = ok >= CONFIG.notaMinima;
   if (pass) efeito("insignia", .55);
-  SCORM.set("cmi.core.score.min", 0);
-  SCORM.set("cmi.core.score.max", 100);
-  SCORM.set("cmi.core.score.raw", Math.round(ok / QUIZ.length * 100));
-  SCORM.set("cmi.core.lesson_status", pass ? "passed" : "failed");
-  SCORM.set("cmi.core.session_time", tempoSessao());
-  SCORM.commit();
-  PROG.registrarNota(m, ok);
-  if (pass) { PROG.ganhar("aprovado:" + m, XP.aprovado, `Missão ${m} cumprida`); PROG.conquistar(FIM.insignia); }
-  if (ok === QUIZ.length) PROG.conquistar(FIM.gabarito);
+  PROG.registrarNota(n, ok);
+  if (pass) { PROG.ganhar("aprovado:" + n, XP.aprovado, `Missão ${n} cumprida`); PROG.conquistar(m.conq); }
+  if (ok === QZ.length) PROG.conquistar("gabarito");
+  const completo = registrarScorm();
+  if (completo) PROG.conquistar("completo");
   if (!pass) { S.stage = { ...S.stage, fx: null }; renderStage(); }
   const p = PROG.patente();
   $("panel").innerHTML = `<div class="result">
     <p class="eyebrow">${pass ? "Missão cumprida" : "Quase lá"}</p>
-    <div class="res-top"><p class="score">${ok}<small> de ${QUIZ.length} acertos</small></p>${estrelasHTML(estrelas(ok, QUIZ.length))}</div>
-    <p class="line" style="font-size:17px">${pass ? esc(FIM.ganhou) : `Para conquistar a insígnia são ${CONFIG.notaMinima} acertos. Refaça o quiz; ${esc(FIM.dica)}`}</p>
+    <div class="res-top"><p class="score">${ok}<small> de ${QZ.length} acertos</small></p>${estrelasHTML(estrelas(ok))}</div>
+    <p class="line" style="font-size:17px">${pass ? esc(m.fim) : `Para conquistar a insígnia são ${CONFIG.notaMinima} acertos. Refaça o quiz; as explicações ${esc(m.de || "de " + m.heroi)} ajudam.`}</p>
+    ${completo ? `<p class="line" style="font-size:17px"><b>Esquadrão completo.</b> Todas as insígnias são suas: você é um Sentinela, e o resultado já foi enviado ao LMS.</p>` : ""}
     <div class="chips"><span class="chip gold">${ic("estrela")} ${PROG.xp} XP · ${esc(p.nome)}</span>${Object.keys(CONQUISTAS).filter(PROG.tem).map(c => `<span class="chip gold">${esc(CONQUISTAS[c].nome)}</span>`).join("")}<span class="chip">Tempo: ${tempoSessao()}</span></div>
     <ul class="choices">${S.escolhas.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
     <div class="cap-actions">${pass ? `<button class="primary" id="btnHub">Voltar à Central de Missões</button>` : `<button class="primary" id="btnRetry">Refazer o quiz</button>`}<button class="secondary" id="btnAgain">Rever a missão</button></div>
   </div>`;
-  const r = $("btnRetry"); if (r) r.onclick = () => { S.quiz = novoQuiz(); go(cenaDe(m, "quiz")); };
+  const r = $("btnRetry"); if (r) r.onclick = () => { S.quiz = quizNovo(); go(idQuiz(n)); };
   const h = $("btnHub"); if (h) h.onclick = () => go("hub");
-  $("btnAgain").onclick = () => iniciarMissao(m);
+  $("btnAgain").onclick = () => iniciarMissao(n);
 }
 
 /* ===================== Missão 0: juramento e aceite ===================== */
@@ -371,7 +528,7 @@ function renderAceite() {
     <p class="eyebrow chamado">Chamado da Central · prioridade máxima</p>
     <div class="aceite"><span class="a-ic">${ic("anzol")}</span><div><p class="prompt">Missão 1 · A Isca</p>
     <p class="line" style="font-size:17px">Atividade suspeita no setor de e-mails. A Lupa espera você em campo.</p></div></div>
-    <p class="hint">Recompensa: até ${XP.aprovado + 2 * 100 + 4 * XP.pista + XP.pistasPerfeitas + XP.reflexo + QUIZ.length * XP.quiz + 3 * XP.sequencia} XP e a Insígnia da Lupa.</p>
+    <p class="hint">Recompensa: até ${XP.aprovado + 2 * 100 + 4 * XP.pista + XP.pistasPerfeitas + XP.reflexo + QUIZ_N * XP.quiz + 3 * XP.sequencia} XP e a Insígnia da Lupa.</p>
     <div class="cap-actions"><button class="primary pulsa" id="btnAceite">Aceitar a missão</button></div>`;
   $("btnAceite").onclick = () => { PROG.marcarM0(); PROG.ganhar("m0", XP.m0, "Missão 0 concluída"); efeito("acerto", .45); go("hub"); };
   $("btnAceite").focus({ preventScroll: true });
@@ -381,7 +538,7 @@ function renderAceite() {
 function iniciarMissao(n) {
   const m = MISSOES.find(x => x.n === n);
   if (!m || !m.inicio) return;
-  if (n > 0) { S.escolhas = []; S.quiz = novoQuiz(); }
+  if (n >= 1) { S.escolhas = []; S.quiz = quizNovo(); S.missao = n; }
   S.stage = { bg: "title" };
   go(m.inicio);
 }
@@ -396,7 +553,7 @@ function renderHub() {
     const livre = m.n === 1 ? PROG.m0 : PROG.passou(m.n - 1);   // a anterior foi vencida
     /* feita · aberta (jogável) · proxima (liberada, mas ainda não está neste pacote) · bloqueada */
     const estado = feita ? "feita" : livre ? (m.disponivel ? "aberta" : "proxima") : "bloqueada";
-    const total = quizDe(m.n).length, pct = n => Math.round(n / total * 100);
+    const pct = n => Math.round(n / QUIZ_N * 100);
     const status = { feita: `<p class="m-st ok">Concluída · nota ${pct(nota)}</p>`, aberta: `<p class="m-st">Liberada${nota !== null ? ` · melhor nota ${pct(nota)}` : ""}</p>`, proxima: `<p class="m-st">Liberada</p>`, bloqueada: "" }[estado];
     const acao = {
       feita: `<button class="secondary" data-m="${m.n}">Rever missão</button>`,
@@ -408,7 +565,7 @@ function renderHub() {
       <div class="m-arte">${dueloHTML(m)}<span class="m-ic">${ic(estado === "bloqueada" ? "cadeado" : m.icone)}</span>${feita ? `<b class="m-selo">Vencido</b>` : ""}</div>
       <div class="m-corpo"><p class="m-n">Missão ${m.n}</p><p class="m-t">${esc(m.titulo)}</p>
       <p class="m-d">${esc(m.tema)}${m.heroi ? ` · ${estado === "bloqueada" ? "herói secreto" : `com ${esc(m.heroi)}`}` : ""}</p>
-      ${status}${feita ? estrelasHTML(estrelas(nota, total)) : ""}<div class="m-acao">${acao}</div></div></article>`;
+      ${status}${feita ? estrelasHTML(estrelas(nota)) : ""}<div class="m-acao">${acao}</div></div></article>`;
   };
   const conqs = Object.entries(CONQUISTAS);
   $("panel").innerHTML = `
@@ -466,7 +623,7 @@ function continuar() {
     return;
   }
   const ln = sc.lines[S.li];
-  if (ln.depois && Object.entries(ln.depois).some(([k, v]) => S.stage[k] !== v)) later(() => { S.stage = { ...S.stage, ...ln.depois }; renderStage(); }, 600);
+  if (ln.depois && !Array.isArray(ln.depois) && Object.entries(ln.depois).some(([k, v]) => S.stage[k] !== v)) later(() => { S.stage = { ...S.stage, ...ln.depois }; renderStage(); }, 600);
   if (S.som && VOZ.src && !VOZ.error && !VOZ.ended) {
     trilha(TRILHA_BAIXA);
     const p = VOZ.play(); if (p && p.catch) p.catch(() => { if (S.auto) later(nextLine, 1500); });
@@ -477,12 +634,12 @@ function continuar() {
 }
 
 function restart() {
-  S.escolhas = []; S.quiz = { i: 0, ok: 0, answered: false, seq: 0 }; S.stage = { bg: "title" };
+  S.escolhas = []; S.quiz = quizNovo(); S.stage = { bg: "title" };
   go("inicio");
 }
 
 /* ===================== Áudio: falas gravadas, trilha, efeitos e sons sintetizados ===================== */
-const VOZ_ARQ = { [N]: "narrador", [L]: "lupa", [I]: "isca", [F]: "forca-bruta", [C]: "comandante", [K]: "camaleao", [H]: "chave-mestra" };
+const VOZ_ARQ = { [N]: "narrador", [L]: "lupa", [I]: "isca", [F]: "forca-bruta", [C]: "comandante", [K]: "camaleao", [H]: "chave-mestra", "GUARDIÃO": "guardiao", ECO: "eco", VAZAMENTO: "vazamento" };
 const VOZ = new Audio(); VOZ.preload = "auto";
 const TRILHA = new Audio(); TRILHA.loop = true; TRILHA.preload = "auto";
 const TRILHA_ALTA = .32, TRILHA_BAIXA = .05;
@@ -490,11 +647,20 @@ let trilhaAlvo = TRILHA_ALTA, trilhaFade = null;
 /* a: nome do arquivo na fala (Missão 0); sem ele, <trecho>_<nn>_<voz>.mp3 */
 function arquivoFala(sid, i, ln) { return CONFIG.midia + "audio/" + (ln.a || `${sid}_${String(i + 1).padStart(2, "0")}_${VOZ_ARQ[ln.who]}.mp3`); }
 /* faltaMs: quanto esperar antes de seguir quando o arquivo não existe ou não toca */
+/* Pré-carga da próxima fala: baixa o mp3 como blob enquanto a atual toca, para a próxima entrar na hora, mesmo que o servidor não use cache */
+const PRE_VOZ = new Map();   // endereço do mp3 -> blob URL (null enquanto baixa)
+function precarregarVoz(src) {
+  if (!S.som || PRE_VOZ.has(src) || typeof fetch !== "function") return;
+  PRE_VOZ.set(src, null);
+  fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { if (PRE_VOZ.has(src)) PRE_VOZ.set(src, URL.createObjectURL(b)); }).catch(() => PRE_VOZ.delete(src));
+}
 function falar(src, onend, faltaMs) {
   if (!S.som) return false;
   try {
     VOZ.pause(); VOZ.onended = null; VOZ.onerror = null;
-    VOZ.src = src; VOZ.currentTime = 0;
+    const pre = PRE_VOZ.get(src); PRE_VOZ.delete(src);
+    if (falar.blob) { URL.revokeObjectURL(falar.blob); falar.blob = null; }
+    VOZ.src = typeof pre === "string" ? (falar.blob = pre) : src; VOZ.currentTime = 0;
     const tok = S.token;
     VOZ.onended = () => { if (tok === S.token && onend) onend(); };
     VOZ.onerror = () => { if (tok === S.token && onend) later(onend, faltaMs || 1500); };
@@ -504,7 +670,35 @@ function falar(src, onend, faltaMs) {
     return true;
   } catch (e) { return false; }
 }
-function stopVoice() { try { VOZ.pause(); VOZ.onended = null; } catch (e) {} }
+function stopVoice() { try { VOZ.pause(); VOZ.onended = null; if (TTS.ok) speechSynthesis.cancel(); } catch (e) {} }
+
+/* Voz do navegador (português do Brasil) para os trechos sem gravação: feminina ou masculina conforme o personagem, com tom e ritmo próprios.
+   Quando a gravação existir (AUDIO_GRAVADO em roteiro.js), o mp3 passa a valer e isto deixa de ser usado. */
+const TTS = { ok: "speechSynthesis" in window, fem: null, masc: null };
+const VOZES_FEM = new Set(["LUPA", "FORÇA BRUTA"]);
+const PERFIL_VOZ = { NARRADOR: { pitch: .9, rate: .98 }, LUPA: { pitch: 1.05, rate: 1.04 }, "FORÇA BRUTA": { pitch: .6, rate: .92 }, "GUARDIÃO": { pitch: .85, rate: .97 }, ECO: { pitch: 1, rate: .97 }, "CAMALEÃO": { pitch: 1.05, rate: 1.05 }, VAZAMENTO: { pitch: .7, rate: .9 } };
+function ttsEscolher() {
+  const pt = speechSynthesis.getVoices().filter(v => /^pt[-_]BR/i.test(v.lang) || /portugu.s.*bras/i.test(v.name));
+  pt.sort((a, b) => (/natural|online|neural/i.test(a.name) ? 0 : 1) - (/natural|online|neural/i.test(b.name) ? 0 : 1));
+  TTS.fem = pt.find(v => /maria|francisca|thalita|luciana|fernanda|raquel|leila|vit[oó]ria|brenda|giovanna|let[ií]cia|manuela|yara|elza|helo[ií]sa|google/i.test(v.name)) || pt[0] || null;
+  TTS.masc = pt.find(v => /daniel|ant[oô]nio|donato|f[aá]bio|humberto|j[uú]lio|nicolau|val[eé]rio/i.test(v.name)) || pt.find(v => v !== TTS.fem) || TTS.fem;
+}
+if (TTS.ok) { ttsEscolher(); speechSynthesis.onvoiceschanged = ttsEscolher; }
+function sintetizar(ln, onend) {
+  if (!S.som || !TTS.ok || !(TTS.fem || TTS.masc)) return false;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(fmt(ln.t).replace(/[“”"*]/g, ""));
+    u.voice = VOZES_FEM.has(ln.who) ? TTS.fem : TTS.masc;
+    u.lang = "pt-BR";
+    Object.assign(u, PERFIL_VOZ[ln.who] || {});
+    u.onend = onend;
+    u.onerror = () => { if (onend) later(onend, 1200); };
+    speechSynthesis.speak(u);
+    trilha(.1);
+    return true;
+  } catch (e) { return false; }
+}
 function trilha(alvo) {
   trilhaAlvo = alvo;
   if (!S.som) { TRILHA.pause(); return; }
@@ -549,10 +743,15 @@ function bip(tipo) {
     };
     if (tipo === "xp") { saida.gain.value = .16; tom("square", 988, 0, 0, .08, .5); tom("square", 1319, 0, .07, .22, .5); }
     if (tipo === "sirene") { saida.gain.value = .07; for (let i = 0; i < 3; i++) { tom("sawtooth", 520, 880, i * .7, .35, .6); tom("sawtooth", 880, 520, i * .7 + .35, .35, .6); } }
+    if (tipo === "teclas") { saida.gain.value = .09; for (let i = 0; i < 14; i++) ruido(.25 + i * (.07 + (i % 3) * .015), .018, .8); }
     if (tipo === "glitch") { saida.gain.value = .12; ruido(0, .12, .6); tom("square", 140, 60, .05, .15, .4); ruido(.22, .08, .5); }
     if (tipo === "radio") { saida.gain.value = .08; ruido(0, .18, .8); tom("sine", 1400, 0, .02, .06, .4); }
-    if (tipo === "teclas") { saida.gain.value = .09; for (let i = 0; i < 14; i++) ruido(.25 + i * (.07 + (i % 3) * .015), .018, .8); }
     if (tipo === "erro") { saida.gain.value = .1; tom("square", 220, 160, 0, .3, .5); }
+    /* Missão 3: a gosma do Vazamento (borbulhas graves), a gota, a catraca da válvula e a bolha do Guardião se fechando */
+    if (tipo === "gosma") { saida.gain.value = .22; [0, .13, .22, .38, .5, .66, .8].forEach((ini, i) => tom("sine", 90 + (i * 37) % 70, 40, ini, .16 + (i % 3) * .05, .7)); }
+    if (tipo === "gota") { saida.gain.value = .12; tom("sine", 1250, 520, 0, .12, .6); tom("sine", 900, 420, .16, .1, .25); }
+    if (tipo === "valvula") { saida.gain.value = .07; ruido(0, .03, .9); tom("square", 320, 0, 0, .03, .4); }
+    if (tipo === "bolha") { saida.gain.value = .12; tom("sine", 220, 880, 0, .5, .5); tom("triangle", 440, 1320, .08, .55, .3); }
   } catch (e) {}
 }
 
@@ -614,11 +813,11 @@ $("btnRestart").onclick = restart;
 
 /* Painel de personalização */
 const JUMPS = [["M0 · Abertura", "m0a"], ["M0 · Vilões", "m0c"], ["M0 · Enquete", "m0d"], ["M0 · Esquadrão", "m0e"], ["M0 · Missões", "m0f"], ["M0 · Juramento", "m0g"], ["M0 · Alarme", "m0h"], ["Central", "hub"],
-  ["M1 · Abertura", "t1"], ["Lição", "t3"], ["Desafio", "t4"], ["Virada", "t5"], ["Se eu cair", "t7"], ["Desfecho", "t8"], ["Quiz", "quiz"]];
-/* Na página de uma missão: todos os trechos dela, com o capítulo de cada um, e a Central */
-const jumps = FOCO === null ? JUMPS : [
-  ...Object.entries(SCENES).filter(([, sc]) => sc.m === FOCO).map(([id, sc]) => [`${(CAPS[FOCO] || [])[sc.cap - 1] || "Trecho"} · ${id}`, id]),
-  ["Central", "hub"]];
+  ["M1 · Abertura", "t1"], ["Lição", "t3"], ["Desafio", "t4"], ["Virada", "t5"], ["Se eu cair", "t7"], ["Desfecho", "t8"], ["Quiz", "quiz"],
+  ["M2 · Abertura", "f1"], ["M2 · Lição", "f3"], ["M2 · Desafio", "f4"], ["M2 · Virada", "f5"], ["M2 · Se vazar", "f7"], ["M2 · Desfecho", "f8"], ["M2 · Quiz", "fquiz"],
+  ["M3 · Abertura", "m3_abertura"], ["M3 · Decisão", "m3d1"], ["M3 · Lição", "m3c"], ["M3 · Caça aos dados", "m3caca"], ["M3 · Em casa", "m3e"], ["M3 · Se eu errar", "m3g"], ["M3 · Desfecho", "m3h"], ["M3 · Quiz", "m3quiz"],
+  ["M4 · Abertura", "c1"], ["M4 · Lição", "c3"], ["M4 · Desafio", "c4"], ["M4 · Virada", "c5"], ["M4 · Desfecho", "c8"], ["M4 · Quiz", "cquiz"],
+  ["M5 · Abertura", "i1"], ["M5 · Lição", "i3"], ["M5 · Desafio", "i4"], ["M5 · Virada", "i5"], ["M5 · Desfecho", "i8"], ["M5 · Quiz", "iquiz"]];
 function fillForm() {
   $("cfgEmpresa").value = CONFIG.empresa; $("cfgDominio").value = CONFIG.dominioOficial; $("cfgCor").value = CONFIG.corMarca;
   $("cfgCanal").value = CONFIG.canalReporte; $("cfgCanalDet").value = CONFIG.contatoAlternativo; $("cfgLogo").value = "";
@@ -626,11 +825,15 @@ function fillForm() {
 if (CONFIG.modoDemo) {
   $("btnCloseDrawer").onclick = () => { $("drawer").hidden = true; $("btnConfig").setAttribute("aria-expanded", "false"); };
   $("btnConfig").onclick = () => { const d = $("drawer"); d.hidden = !d.hidden; $("btnConfig").setAttribute("aria-expanded", String(!d.hidden)); };
+  /* Na página de uma missão: todos os trechos dela, com o capítulo de cada um, e a Central */
+  const jumps = FOCO === null ? JUMPS : [
+    ...Object.entries(SCENES).filter(([, sc]) => sc.m === FOCO).map(([id, sc]) => [`${(CAPS[FOCO] || [])[sc.cap - 1] || "Trecho"} · ${id}`, id]),
+    ["Central", "hub"]];
   $("jump").innerHTML = jumps.map(([l, id]) => `<button class="ghost" data-go="${id}">${l}</button>`).join("");
   $("jump").onclick = e => {
     const b = e.target.closest("[data-go]"); if (!b) return;
     bip();
-    if (SCENES[b.dataset.go].type === "quiz") S.quiz = novoQuiz();
+    if (/quiz$/.test(b.dataset.go)) S.quiz = quizNovo();
     go(b.dataset.go);
   };
   [["cfgEmpresa", "empresa"], ["cfgDominio", "dominioOficial"], ["cfgCor", "corMarca"], ["cfgCanal", "canalReporte"], ["cfgCanalDet", "contatoAlternativo"]].forEach(([id, k]) => {

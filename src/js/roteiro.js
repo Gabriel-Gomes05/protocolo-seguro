@@ -7,30 +7,58 @@ const CAPS = {
   0: ["Ameaça", "Comandante", "Vilões", "Enquete", "Esquadrão", "Missões", "Juramento", "Alarme"],
   1: ["Abertura", "Consequência", "Lição", "Desafio", "Virada", "Se eu cair", "Desfecho", "Quiz"]
 };
-/* As missões da série. Este pacote traz a Missão 0 (recrutamento) e a Missão 1; as outras aparecem na Central como "em breve".
-   disponivel: a missão está neste pacote · inicio: trecho onde ela começa · icone: chave de ICONES (cenas.js) */
+CAPS[2] = CAPS[3] = CAPS[4] = CAPS[5] = CAPS[1];
+/* As missões da série; as quatro estão neste pacote.
+   disponivel: a missão está neste pacote · inicio: trecho onde ela começa · icone: chave de ICONES (cenas.js)
+   conq: conquista da insígnia · badge: texto da insígnia (cenas.js) · fim: frase do resultado quando aprovado */
 const MISSOES = [
   { n: 0, titulo: "O Recrutamento", tema: "Boas-vindas", inicio: "m0a", disponivel: true, icone: "escudo" },
-  { n: 1, titulo: "A Isca", tema: "Phishing", heroi: "Lupa", inicio: "t1", disponivel: true, icone: "anzol" },
-  { n: 2, titulo: "A Força Bruta", tema: "Senhas", heroi: "Chave-Mestra", icone: "chave" },
-  { n: 3, titulo: "O Vazamento", tema: "LGPD e dados", heroi: "Guardião", icone: "gota" },
-  { n: 4, titulo: "O Camaleão", tema: "Engenharia social", heroi: "Radar e Contraprova", icone: "mascara" }
+  { n: 1, titulo: "A Isca", tema: "Phishing", heroi: "Lupa", de: "da Lupa", inicio: "t1", disponivel: true, icone: "anzol", conq: "lupa", insignia: "Insígnia da Lupa",
+    fim: "Insígnia da Lupa conquistada. Você já enxerga a isca antes de morder." },
+  { n: 2, titulo: "A Força Bruta", tema: "Senhas", heroi: "Chave-Mestra", de: "da Chave-Mestra", inicio: "f1", disponivel: true, icone: "chave", conq: "chave", insignia: "Insígnia da Chave-Mestra",
+    fim: "Insígnia da Chave-Mestra conquistada. Suas portas agora têm frase longa e segunda trava." },
+  { n: 3, titulo: "O Vazamento", tema: "LGPD e dados", heroi: "Guardião", de: "do Guardião", inicio: "m3_abertura", disponivel: true, icone: "gota", conq: "guardiao", insignia: "Insígnia do Guardião",
+    fim: "Insígnia do Guardião conquistada. Dado de alguém é confiança de alguém, e você cuidou bem dela." },
+  { n: 4, titulo: "O Camaleão", tema: "Engenharia social", heroi: "Eco", de: "do Eco", inicio: "c1", disponivel: true, icone: "mascara", conq: "eco", insignia: "Insígnia do Eco",
+    fim: "Insígnia do Eco conquistada. Pressa e segredo? Agora você sabe: hora de checar." },
+  { n: 5, titulo: "O Papagaio", tema: "IA e dados", heroi: "Capitão", de: "do Capitão", inicio: "i1", disponivel: true, icone: "chat", conq: "capitao", insignia: "Insígnia do Capitão",
+    fim: "Insígnia do Capitão conquistada. Na dúvida, não cola." }
 ];
 
 /* ===================== Gamificação ===================== */
-/* Patentes: [XP mínimo, nome]. A Missão 0 inteira rende 160 XP (vira Cadete); uma Missão 1 perfeita leva a Elite. */
-const PATENTES = [[0, "Recruta"], [150, "Cadete"], [450, "Agente"], [750, "Sentinela"], [950, "Sentinela de Elite"]];
+/* Patentes: [XP mínimo, nome]. A Missão 0 inteira rende 160 XP (vira Cadete); cada missão perfeita rende de 750 a 800 XP,
+   então a Elite só chega perto do fim da série. */
+const PATENTES = [[0, "Recruta"], [150, "Cadete"], [450, "Agente"], [1100, "Sentinela"], [2800, "Sentinela de Elite"]];
 const CONQUISTAS = {
   recruta: { nome: "Recruta Sentinela", desc: "Fez o juramento do esquadrão.", icone: "escudo" },
   olho: { nome: "Olho Vivo", desc: "Reportou o e-mail de phishing de primeira.", icone: "olho" },
   cacador: { nome: "Caçador de Pistas", desc: "Achou os 4 sinais do desafio sem errar.", icone: "lupa" },
   fonte: { nome: "Direto na Fonte", desc: "Conferiu a entrega no app da loja.", icone: "check" },
   reflexo: { nome: "Reflexo Rápido", desc: "Acertou a decisão do SMS em menos de 5 segundos.", icone: "raio" },
-  gabarito: { nome: "Gabarito", desc: "Acertou as 5 perguntas do quiz.", icone: "alvo" },
-  lupa: { nome: "Insígnia da Lupa", desc: "Concluiu a Missão 1 com aprovação.", icone: "anzol" }
+  gabarito: { nome: "Gabarito", desc: "Acertou as 5 perguntas do quiz de uma missão.", icone: "alvo" },
+  lupa: { nome: "Insígnia da Lupa", desc: "Concluiu a Missão 1 com aprovação.", icone: "anzol" },
+  frase: { nome: "Frase de Ferro", desc: "Criou uma frase-senha longa de primeira.", icone: "chave" },
+  padroes: { nome: "Quebra-Padrões", desc: "Classificou as 6 senhas do desafio sem errar.", icone: "teclado" },
+  trava: { nome: "Segunda Trava", desc: "Negou o pedido de login que não fez.", icone: "celular" },
+  dedo: { nome: "Dedo Rápido", desc: "Negou o pedido de login em menos de 5 segundos.", icone: "raio" },
+  chave: { nome: "Insígnia da Chave-Mestra", desc: "Concluiu a Missão 2 com aprovação.", icone: "chave" },
+  necessario: { nome: "Só o Necessário", desc: "Mandou ao parceiro só nome e e-mail, pelo canal aprovado.", icone: "filtro" },
+  canal: { nome: "Canal Certo", desc: "Não mandou a lista de clientes pelo app pessoal.", icone: "balao" },
+  olhos: { nome: "Olhos de Guardião", desc: "Achou os 4 dados expostos sem errar.", icone: "lanterna" },
+  valvula: { nome: "Válvula Fechada", desc: "Fechou a válvula e conteve o Vazamento.", icone: "valvula" },
+  guardiao: { nome: "Insígnia do Guardião", desc: "Concluiu a Missão 3 com aprovação.", icone: "gota" },
+  outro_canal: { nome: "Outro Canal", desc: "Confirmou a ligação por um canal oficial.", icone: "raio" },
+  porta_certa: { nome: "Porta Certa", desc: "Indicou a recepção em vez de segurar a porta.", icone: "escudo" },
+  eco: { nome: "Insígnia do Eco", desc: "Concluiu a Missão 4 com aprovação.", icone: "mascara" },
+  completo: { nome: "Esquadrão Completo", desc: "Conquistou as quatro insígnias.", icone: "estrela" }
 };
 /* XP de cada ação. Cada ganho tem uma chave e só conta uma vez (rever a missão não acumula XP de novo). */
-const XP = { promessa: 30, m0: 50, pista: 25, pistasPerfeitas: 50, reflexo: 40, quiz: 40, sequencia: 20, aprovado: 150 };
+const XP = { promessa: 30, m0: 50, pista: 25, pistasPerfeitas: 50, classif: 15, reflexo: 40, quiz: 40, sequencia: 20, aprovado: 150, valvula: 40 };
+
+/* Missões que já têm voz gravada (assets/audio). As outras avançam pelo tempo de leitura e a legenda traz o nome de quem fala.
+   As Missões 2 e 3 já têm voz. Gravou a 4? Salve os mp3 com os nomes de docs/narracao-missoes-3-e-4.csv e inclua o número aqui. */
+const AUDIO_GRAVADO = new Set([0, 1, 2, 3, 4, 5]);
+const semVoz = sc => !AUDIO_GRAVADO.has(sc.m);
 
 const N = "NARRADOR", L = "LUPA", I = "ISCA", F = "FORÇA BRUTA", C = "COMANDANTE", K = "CAMALEÃO", H = "CHAVE-MESTRA";
 
@@ -192,10 +220,10 @@ const SCENES = {
     { who: I, t: "Isso não acaba aqui! Um dia alguém vai estar com pressa…", set: { quadro: "q_t8_03" } },
     { who: L, t: "E nesse dia você vai lembrar: olha de novo.", set: { quadro: "cena13", bg: "central", isca: null, lupa: true, fx: null } },
     { who: L, t: "Bem-vindo ao Esquadrão Sentinela, recruta. Primeira insígnia conquistada.", set: { quadro: "cena13", fx: "badge" }, depois: { quadro: "cena14" } },
-    { who: F, t: "123456… senha123… {slug}2026… Achei!", set: { quadro: null, bg: "dark", lupa: false, fx: null } },
+    { who: F, t: "123456… senha123… {slug}2026… Achei!", set: { quadro: null, bg: "dark", lupa: false, fx: null, termAtrasos: [.6, 3.9, 6.5, 10.6] } },   // termAtrasos: o terminal acompanha a voz de 13,3 s (t8_06)
     { who: N, t: "Próxima missão: A Força Bruta." }
   ]},
-  quiz: { m: 1, cap: 8, type: "quiz", stage: { bg: "central", lupa: true, isca: null, screen: null, fx: null } },
+  quiz: { m: 1, cap: 8, type: "quiz", fim: "fim", stage: { bg: "central", lupa: true, isca: null, screen: null, fx: null } },
   fim: { m: 1, cap: 8, type: "end", stage: { bg: "central", lupa: true, isca: null, screen: null, fx: "badge" } }
 };
 
@@ -206,7 +234,8 @@ const HOTSPOTS = {
   anexo: "Anexo .html inesperado abre uma página falsa."
 };
 
-const QUIZ = [
+/* Quiz de cada missão (5 perguntas). Os das Missões 2 a 4 ficam em roteiro-m2a4.js. As opções são embaralhadas ao exibir. */
+const QUIZES = { 1: [
   { q: "Você recebe um e-mail do “Banco” pedindo para confirmar sua senha num link, senão a conta será bloqueada. O que mais denuncia o golpe?",
     o: ["O e-mail ter o logo do banco", "O pedido de senha combinado com ameaça de bloqueio", "Ter chegado numa segunda-feira"], c: 1,
     e: "Banco nenhum pede senha por e-mail, e ameaça com prazo é a pressa trabalhando a favor do golpista." },
@@ -222,10 +251,5 @@ const QUIZ = [
   { q: "Você clicou num link suspeito e digitou sua senha. Qual a primeira coisa a fazer?",
     o: ["Apagar o e-mail e torcer para nada acontecer", "Avisar o TI imediatamente e trocar a senha", "Esperar para ver se aparece algo estranho"], c: 1,
     e: "Minutos contam. Avisar rápido transforma um desastre num susto." }
-];
-
-/* Quiz e fecho de cada missão (renderQuiz, renderEnd). Outras missões acrescentam a sua entrada (ex.: missao2.js). */
-const QUIZZES = { 1: QUIZ };
-const FINAIS = {
-  1: { insignia: "lupa", gabarito: "gabarito", ganhou: "Insígnia da Lupa conquistada. Você já enxerga a isca antes de morder.", dica: "as explicações da Lupa ajudam." }
-};
+] };
+const QUIZ_N = 5;   // perguntas por missão

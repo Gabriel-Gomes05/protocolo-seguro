@@ -1,7 +1,7 @@
 /* Esquadrão Sentinela · missao2.js
    Missão 2 · A Força Bruta (senhas). Herói: Chave-Mestra. Roteiro cena a cena em docs/missao2-roteiro.md.
-   Carregado só por missao2.html, depois de roteiro.js: acrescenta capítulos, conquistas, telas, terminais, trechos, quiz e fecho.
-   Quando ficar pronta, entra no pacote (index.html). Áudio: <trecho>_<nn>_<voz>.mp3 (ex.: f1_05_chave-mestra.mp3); sem o arquivo, a legenda fica o tempo de leitura. */
+   Carregado por index.html (e por missao2.html, a página de desenvolvimento), depois de roteiro-m2a4.js: acrescenta capítulos, telas, terminais, trechos e quiz.
+   Conquistas, MISSOES (herói, insígnia, texto do resultado) e AUDIO_GRAVADO ficam em roteiro.js. Áudio: <trecho>_<nn>_<voz>.mp3 (ex.: f1_05_chave-mestra.mp3); sem o arquivo, a legenda fica o tempo de leitura. */
 
 CAPS[2] = ["Abertura", "Consequência", "Lição", "Desafio", "Virada", "Se vazar", "Desfecho", "Quiz"];
 
@@ -80,14 +80,6 @@ const TRANSICOES_MISSAO = { "office>dark": "glitch", "dark>office": "glitch", "p
 
 ICONES.teclado = `<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>`;
 ICONES.celular = `<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>`;
-Object.assign(CONQUISTAS, {
-  frase: { nome: "Frase de Ferro", desc: "Criou uma frase-senha longa de primeira.", icone: "chave" },
-  padroes: { nome: "Quebra-Padrões", desc: "Classificou as 6 senhas do desafio sem errar.", icone: "teclado" },
-  trava: { nome: "Segunda Trava", desc: "Negou o pedido de login que não fez.", icone: "celular" },
-  dedo: { nome: "Dedo Rápido", desc: "Negou o pedido de login em menos de 5 segundos.", icone: "raio" },
-  gabarito2: { nome: "Gabarito da Chave", desc: "Acertou as 5 perguntas do quiz da Missão 2.", icone: "alvo" },
-  chave: { nome: "Insígnia da Chave-Mestra", desc: "Concluiu a Missão 2 com aprovação.", icone: "chave" }
-});
 
 /* ===================== Terminal da Força Bruta (sala escura) ===================== */
 Object.assign(TERMINAIS, {
@@ -176,7 +168,7 @@ Object.assign(SCREENS, {
 
 /* ===================== Roteiro ===================== */
 /* Estado-base: limpa o que vem de outras cenas. radioHeroi: quem fala pelo comunicador; insignia: a que gira no "badge" */
-const M2 = { lupa: false, lupaPose: null, isca: null, screen: null, fx: null, hl: null, step: 0, heroi: null, term: null, senha: null, pushes: 0, selo: null, digitar: false, heroiPose: null, cara: null, radioHeroi: "chave", insignia: "chave", fundos: "m2",
+const M2 = { lupa: false, lupaPose: null, isca: null, screen: null, fx: null, hl: null, step: 0, heroi: null, term: null, senha: null, pushes: 0, selo: null, atores: [], tela: null, revelar: 0, digitar: false, heroiPose: null, cara: null, radioHeroi: "chave", insignia: "chave", fundos: "m2",
   vilao: null, vilaoPose: null, caraVilao: null, fxVilao: null };
 const XP2 = { classifica: 20, perfeito: 50 };
 
@@ -298,12 +290,12 @@ Object.assign(SCENES, {
     { who: N, t: "Enquanto isso, em algum lugar, uma planilha esquecida começa a pingar…", set: { bg: "dark", heroi: null, fx: null, term: "pinga", vilao: null } },
     { who: N, t: "Próxima missão: O Vazamento." }
   ]},
-  fquiz: { m: 2, cap: 8, type: "quiz", next: "ffim", stage: { ...M2, bg: "central", heroi: "chave", heroiPose: "cruzado" } },
+  fquiz: { m: 2, cap: 8, type: "quiz", fim: "ffim", stage: { ...M2, bg: "central", heroi: "chave", heroiPose: "cruzado" } },
   ffim: { m: 2, cap: 8, type: "end", stage: { ...M2, bg: "central", heroi: "chave", heroiPose: "comemora", fx: "badge" } }
 });
 
 /* ===================== Quiz e fecho ===================== */
-QUIZZES[2] = [
+QUIZES[2] = [
   { q: "Qual destas senhas a Força Bruta teria mais dificuldade para adivinhar?",
     o: ["{Slug}@2026", "Tr0c@d0r!", "cafe-janela-trovao-bicicleta"], c: 2,
     e: "Tamanho vence complicação: quatro palavras sem relação valem mais que trocar letra por símbolo." },
@@ -320,6 +312,3 @@ QUIZZES[2] = [
     o: ["Anotar todas num papel colado no monitor", "Usar a mesma senha forte em tudo", "Usar um gerenciador de senhas, como o que o TI recomenda"], c: 2,
     e: "O gerenciador cria e guarda uma senha diferente para cada lugar. Você só precisa lembrar de uma frase forte." }
 ];
-FINAIS[2] = { insignia: "chave", gabarito: "gabarito2", ganhou: "Insígnia da Chave-Mestra conquistada. Suas portas agora têm frase longa e segunda trava.", dica: "as explicações da Chave-Mestra ajudam." };
-
-Object.assign(MISSOES.find(m => m.n === 2), { inicio: "f1", disponivel: true });

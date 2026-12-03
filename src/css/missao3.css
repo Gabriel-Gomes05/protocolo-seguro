@@ -1,0 +1,171 @@
+/* Esquadrão Sentinela · missao3.css: visual da Missão 3 (cenas do prédio, painéis, telas, caça, válvula), recuperado do Episódio 3 de outubro/2026. */
+/* ===================== Missão 3 · O Vazamento (cenas.js, m3HTML e telas m3*) ===================== */
+:root { --gosma: #6ff0c0; --gosma-2: #34c99a; --guardiao: #5ff0d0; }
+/* Consequência: a gosma escorre pela borda de cima e tinge a cena */
+.gosma-fx { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0, rgba(111,240,192,.28), transparent 60%); animation: fadeIn .5s ease both; }
+.gosma-fx i { position: absolute; top: 0; width: 3.4cqw; height: var(--h); margin-left: -1.7cqw; border-radius: 0 0 1.7cqw 1.7cqw; background: linear-gradient(var(--gosma-2), var(--gosma)); box-shadow: 0 0 1cqw rgba(111,240,192,.6), inset -.4cqw -.4cqw 0 rgba(10,90,60,.25); transform-origin: 50% 0; animation: escorre 1.6s cubic-bezier(.3,.7,.4,1) both, pinga 2.8s ease-in-out 1.6s infinite; }
+@keyframes escorre { from { transform: scaleY(0); } }
+@keyframes pinga { 50% { transform: scaleY(1.12); } }
+.pulso-vermelho.leve { background: radial-gradient(ellipse at center, transparent 50%, rgba(255,40,40,.28)); animation-duration: 2.2s; }
+/* Reservatório da casa de máquinas: o azul-gelo vira verde-menta e borbulha */
+.reserv { position: absolute; left: 52.2%; top: 55%; width: 8.4%; height: 19%; border-radius: 1cqw; overflow: hidden; mix-blend-mode: screen; }
+.reserv::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgba(111,240,160,.85)); transform-origin: 50% 100%; animation: enche 4.5s ease-in both; }
+.reserv i { position: absolute; bottom: 4%; width: .7cqw; height: .7cqw; border-radius: 50%; background: rgba(220,255,240,.9); animation: borbulha 1.6s ease-in infinite; }
+.reserv i:nth-child(1) { left: 25%; } .reserv i:nth-child(2) { left: 55%; animation-delay: .5s; } .reserv i:nth-child(3) { left: 75%; animation-delay: 1s; }
+@keyframes enche { from { transform: scaleY(0); opacity: 0; } }
+@keyframes borbulha { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-14cqw); opacity: 0; } }
+/* Válvula: anel pulsando em volta da roda vermelha (m3_08) */
+.alvo-valvula { position: absolute; left: 60%; top: 67.3%; width: 5.6cqw; height: 5.6cqw; margin: -2.8cqw 0 0 -2.8cqw; border-radius: 50%; border: .3cqw solid #ffd36a; box-shadow: 0 0 1.4cqw rgba(255,211,106,.8); animation: alvo 1.1s ease-in-out infinite; }
+@keyframes alvo { 50% { transform: scale(1.25); opacity: .55; } }
+.bolha-brilho { position: absolute; left: 62%; top: 77%; width: 17cqw; height: 17cqw; margin: -8.5cqw 0 0 -8.5cqw; border-radius: 50%; background: radial-gradient(circle, rgba(95,240,208,.4), transparent 62%); mix-blend-mode: screen; animation: glowPulse 1.2s ease-in-out infinite; }
+.glitch.m3 { left: 57%; top: 50%; width: 14%; height: 36%; }
+/* Letreiros */
+.hora { position: absolute; left: 3%; top: 13%; margin: 0; padding: .35cqw .9cqw; border-left: .3cqw solid var(--guardiao); background: rgba(5,10,20,.72); font-family: var(--f-mono); font-size: 1.35cqw; letter-spacing: .12em; text-transform: uppercase; color: #dffcf3; animation: horaIn .8s steps(18) .2s both; white-space: nowrap; overflow: hidden; }
+@keyframes horaIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.title-ov.m3 { top: 12%; font-size: 3.6cqw; }
+.title-ov.m3 span:first-child { font-size: .62em; letter-spacing: .06em; color: #dffcf3; }
+.title-ov.m3 span:last-child { color: var(--guardiao); }
+/* Painéis da Missão 3: as regras da lição (faixa no alto, centralizada) e os passos da Central (à direita do Guardião) */
+.m3-painel { position: absolute; padding: 1.1cqw 1.5cqw; border-radius: 1cqw; background: rgba(6,14,24,.93); border: .14cqw solid rgba(95,240,208,.6); box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.5), 0 0 2.4cqw rgba(95,240,208,.16); color: #e8f3f0; line-height: 1.3; animation: painelIn .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes painelIn { from { opacity: 0; transform: translateY(-1.2cqw); } }
+.m3-painel p { margin: 0; }
+.m3-painel .pn-k { font-family: var(--f-mono); font-size: .8em; letter-spacing: .12em; text-transform: uppercase; color: var(--guardiao); }
+.m3-painel .pn-t { font-family: var(--f-display); font-weight: 800; font-size: 1.3em; color: #fff; margin-top: .15em !important; }
+.m3-painel .pn-fecho { font-family: var(--f-display); font-weight: 800; color: var(--guardiao); }
+.m3-painel .pn-chips { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .55em !important; }
+.m3-painel .pn-chips span { padding: .2em .75em; border-radius: 999px; background: rgba(95,240,208,.15); border: .1cqw solid rgba(95,240,208,.55); font-weight: 700; }
+.m3-painel ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.m3-painel li { display: grid; grid-template-columns: 2em 1fr; gap: .6em; align-items: start; padding: .6em .7em; border-radius: .6em; background: rgba(255,255,255,.04); opacity: .42; transition: opacity .35s, background .35s, box-shadow .35s; }
+.m3-painel li b { width: 2em; height: 2em; border-radius: 50%; display: grid; place-items: center; background: rgba(95,240,208,.2); color: var(--guardiao); font-weight: 800; }
+.m3-painel li strong { display: block; color: #fff; font-size: 1.05em; line-height: 1.2; }
+.m3-painel li small { display: block; margin-top: .2em; font-size: .88em; color: #b9cdd0; }
+.m3-painel li.done { opacity: .85; }
+.m3-painel li.on { opacity: 1; background: rgba(95,240,208,.16); box-shadow: inset 0 0 0 .15cqw var(--guardiao), 0 0 1.4cqw rgba(95,240,208,.3); }
+.m3-painel li.on b { background: var(--guardiao); color: #06231c; }
+/* Lição: faixa no alto e centralizada, acima da cabeça do Guardião (nas cenas M3-05, M3-11 e M3-12 ela fica abaixo de 30%) */
+.m3-painel.regras { left: 10%; right: 10%; top: 6.5%; font-size: 1.12cqw; }
+.regras .pn-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: .7em; }
+.regras ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7em; }
+.m3-painel.regras.dados { display: flex; justify-content: space-between; align-items: flex-start; gap: 2em; left: 14%; right: 14%; }
+.regras.dados .sens { flex: none; }
+.regras.dados .sens .pn-k { color: var(--amber); }
+.regras.dados .sens span { background: rgba(242,169,59,.18); border-color: var(--amber); color: #ffe2ad; }
+/* Central: painel à direita do Guardião sentado, sobre a janela (ele fica entre 30% e 50% da cena) */
+.m3-painel.passos { left: 55%; right: 3.5%; top: 13%; font-size: 1.32cqw; }
+.passos .pn-t { margin-bottom: .7em !important; }
+.passos ol { gap: .5em; }
+.m3-painel.passos.canal { top: 22%; display: grid; gap: .55em; padding: 1.6cqw 1.8cqw; border-color: var(--guardiao); }
+.m3-painel .pn-canal { font-family: var(--f-display); font-weight: 800; font-size: 1.4em; line-height: 1.2; color: #fff; overflow-wrap: break-word; }
+.m3-painel .pn-dpo { font-size: 1.05em; color: #d4f3ee; }
+.passos.canal .pn-fecho { margin-top: .3em !important; padding-top: .6em; border-top: .1cqw solid rgba(95,240,208,.35); }
+/* Transição entre ambientes: a cortina de gosma desce e revela a sala nova */
+.shot.enter-gosma { animation: gosmaRevela 1.15s cubic-bezier(.5,0,.3,1) both; }
+@keyframes gosmaRevela { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.cortina-gosma { position: absolute; left: -2%; right: -2%; top: -34%; height: 34%; z-index: 2; pointer-events: none; background: linear-gradient(rgba(52,201,154,0), var(--gosma-2) 55%, var(--gosma)); box-shadow: 0 0 3cqw rgba(111,240,192,.6); animation: cortina 1.15s cubic-bezier(.5,0,.3,1) both; }
+.cortina-gosma i { position: absolute; top: 100%; width: 5cqw; height: 3.5cqw; margin-top: -1.8cqw; border-radius: 0 0 2.5cqw 2.5cqw; background: var(--gosma); }
+.cortina-gosma i:nth-child(1) { left: 6%; height: 4.5cqw; } .cortina-gosma i:nth-child(2) { left: 22%; } .cortina-gosma i:nth-child(3) { left: 39%; height: 5.5cqw; }
+.cortina-gosma i:nth-child(4) { left: 57%; } .cortina-gosma i:nth-child(5) { left: 73%; height: 4.8cqw; } .cortina-gosma i:nth-child(6) { left: 89%; }
+@keyframes cortina { 0% { transform: translateY(0); } 85% { opacity: 1; } 100% { transform: translateY(300%); opacity: 0; } }
+
+/* Telas da Missão 3 dentro da cena */
+.screen .m3-esq { left: 3%; top: 12%; width: 38%; font-size: 1.2cqw; }
+.screen .m3-dir { left: 61%; top: 16%; width: 36%; font-size: 1.05cqw; animation-delay: .35s; animation-fill-mode: both; }
+.screen .m3-centro { left: 50%; top: 9%; width: 58%; transform: translateX(-50%); font-size: 1.4cqw; animation: popC .35s ease-out; }
+@keyframes popC { from { opacity: 0; transform: translateX(-50%) translateY(2%) scale(.98); } }
+.screen .m3-fone { left: 66%; top: 11%; width: 21%; height: 66%; font-size: 1.15cqw; border-radius: 1.4cqw; border: .45cqw solid #10151f; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.55); }
+.screen .m3-fone .phone-ui { min-height: 100%; }
+.planilha { background: #fbfcfe; color: #1b2233; border-radius: .6em; overflow: hidden; box-shadow: 0 .8em 2.4em rgba(0,0,0,.35); }
+.pl-bar { display: flex; justify-content: space-between; gap: 1em; padding: .45em .8em; background: #1f7a4d; color: #fff; font-family: var(--f-mono); font-size: .85em; }
+.planilha table { width: 100%; border-collapse: collapse; font-size: .82em; table-layout: fixed; }
+.planilha th, .planilha td { padding: .35em .45em; border: 1px solid #dde3ec; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.planilha th:nth-child(2), .planilha td:nth-child(2) { width: 24%; }
+.planilha th { background: #eef2f7; font-weight: 700; }
+.planilha .mais td { color: #66728c; font-style: italic; text-align: center; }
+.m3-para { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .5em; }
+.m3-mk { font-family: var(--f-mono); padding: .05em .35em; border-radius: .3em; }
+.m3-mk.ruim { background: #ffe1e1; box-shadow: 0 0 0 .12em #d84a4a; color: #8a1c1c; }
+.m3-mk.ruim u { text-decoration: none; background: #d84a4a; color: #fff; border-radius: .15em; padding: 0 .1em; }
+.m3-mk.bom { background: #dff4ec; box-shadow: 0 0 0 .12em #2f9e77; }
+.m3-tag { font-size: .78em; font-weight: 700; padding: .1em .55em; border-radius: 999px; }
+.m3-tag.ruim { background: #d84a4a; color: #fff; }
+.m3-tag.bom { background: #2f9e77; color: #fff; }
+.mail.enviado .cols { display: flex; flex-wrap: wrap; gap: .35em; }
+.col { padding: .15em .6em; border-radius: 999px; font-size: .85em; font-weight: 700; }
+.col.ok { background: #dff4ec; color: #17694f; }
+.col.amais { background: #ffe1e1; color: #8a1c1c; box-shadow: 0 0 0 .1em #d84a4a; }
+.col.fora { background: #eef2f7; color: #8a94a8; text-decoration: line-through; }
+.mail-body .m3-fecho { margin-top: .8em; padding: .55em .8em; border-radius: .45em; font-weight: 700; }
+.m3-fecho.ruim { background: #2a0d10; color: #ffc9c9; border-left: .3em solid #d84a4a; }
+.m3-fecho.bom { background: #06231c; color: #c9fff0; border-left: .3em solid var(--teal); }
+.phone-ui .ph-head.zap { background: #1f7a4d; color: #fff; }
+.phone-ui .ph-head.zap small { color: #c8f0da; }
+.bubble.eu { justify-self: end; background: #d8f7c8; border-radius: 1em 1em .3em 1em; }
+.copias { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; }
+.copias span { padding: .45em .5em; border-radius: .6em; background: #ffe1e1; color: #8a1c1c; font-size: .82em; font-weight: 700; text-align: center; animation: surge .4s ease-out both; }
+.sem-volta { margin: .3em 0 0; padding: .5em .6em; border-radius: .5em; background: #2a0d10; color: #ffc9c9; font-size: .85em; font-weight: 700; animation: fadeIn .4s 2.9s both; }
+.canal-ok { margin: .2em 0 0; padding: .5em .6em; border-radius: .5em; background: #06231c; color: #c9fff0; font-size: .85em; font-weight: 700; animation: fadeIn .4s .6s both; }
+/* No painel de decisão: e-mail e planilha empilhados */
+.m3-dec { display: grid; gap: 10px; }
+.m3-dec .mail { font-size: 14px; box-shadow: none; }
+.m3-dec .planilha { font-size: 12px; box-shadow: none; }
+
+/* Desafio da Missão 3: a caça aos dados expostos */
+.who--guardiao { background: rgba(95,240,208,.14); color: var(--guardiao); }
+.dots.g i { border-color: var(--guardiao); }
+.dots.g i.on { background: var(--guardiao); }
+.caca { position: relative; width: 100%; max-width: min(760px, calc((100dvh - 390px) * 16 / 9)); margin: 0 auto; aspect-ratio: 16 / 9; clip-path: inset(0 round 10px); cursor: crosshair; container-type: inline-size; --x: 50%; --y: 55%; touch-action: manipulation; }
+.caca > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.caca .escuro { position: absolute; inset: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .caca .escuro { background: radial-gradient(circle at var(--x) var(--y), rgba(140,255,225,.12) 0 6%, transparent 9%, rgba(3,8,20,.66) 17%); transition: opacity .6s; }
+  .caca.acesa .escuro { opacity: 0; }
+}
+.cz { position: absolute; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: crosshair; }
+.cz:focus-visible { outline: 3px solid var(--amber); }
+.cz.found { background: rgba(95,240,208,.16); box-shadow: 0 0 0 2px var(--guardiao), 0 0 18px rgba(95,240,208,.75); cursor: default; animation: pop .35s ease-out; }
+.cz.hint { animation: hintG 1s ease-in-out infinite; }
+@keyframes hintG { 50% { box-shadow: 0 0 0 3px var(--guardiao), 0 0 14px rgba(95,240,208,.7); } }
+.cz-tag { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; background: rgba(6,35,28,.94); border: 1px solid var(--guardiao); color: #dffcf3; font-size: max(11px, 1.5cqw); font-weight: 700; white-space: nowrap; pointer-events: none; }
+.cz[data-k="planilha"] .cz-tag, .cz[data-k="postits"] .cz-tag { left: 0; transform: none; }
+.cz[data-k="folhas"] .cz-tag { left: auto; right: 0; transform: none; }
+.cz[data-k="pasta"] .cz-tag, .cz[data-k="postits"] .cz-tag { bottom: auto; top: calc(100% + 3px); }
+.cz[data-k="pasta"] .cz-tag { left: auto; right: 0; transform: none; }
+.cz-fala { margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(95,240,208,.1); border: 1px solid rgba(95,240,208,.4); }
+.cz-fala b { color: var(--guardiao); }
+/* Pasta aberta desenhada por cima da mesa da sala de reunião (não está na arte) */
+.pasta-aberta { position: absolute; width: 4.6%; aspect-ratio: 2.3; transform: translate(-50%, -50%) perspective(20cqw) rotateX(52deg); display: flex; filter: drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.45)); pointer-events: none; }
+.pasta-aberta i { flex: 1; background: repeating-linear-gradient(#f6edd4 0 18%, #8a94a8 18% 22%, #f6edd4 22% 30%); border: .12cqw solid #b08d4a; }
+.pasta-aberta i:first-child { border-radius: .3cqw 0 0 .3cqw; transform: skewY(-4deg); }
+.pasta-aberta i:last-child { border-radius: 0 .3cqw .3cqw 0; transform: skewY(4deg); }
+
+/* Desfecho da Missão 3: a válvula (clicar e segurar) */
+.valv-wrap { display: grid; justify-items: center; gap: 8px; }
+.valvula { width: 170px; height: 170px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #1c2741 55%, #0d1322); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; transition: transform .15s; }
+.valvula.ativa { transform: scale(.96); cursor: grabbing; }
+.valvula svg { width: 100%; height: 100%; display: block; }
+.v-trilho { fill: none; stroke: var(--line); stroke-width: 7; }
+.v-prog { fill: none; stroke: var(--guardiao); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: 60px 60px; filter: drop-shadow(0 0 4px rgba(95,240,208,.8)); }
+.v-aro { fill: none; stroke: #d84a4a; stroke-width: 8; }
+.v-raio { stroke: #d84a4a; stroke-width: 6; stroke-linecap: round; }
+.v-cubo { fill: #ffd36a; stroke: #7a1e1e; stroke-width: 3; }
+.valvula:not(.ativa):not(.fechada) { animation: pulsa 1.6s ease-in-out infinite; }
+.valvula.fechada .v-aro, .valvula.fechada .v-raio { stroke: var(--teal); }
+.valvula.fechada { animation: pop .4s ease-out; cursor: default; }
+/* Insígnia do Guardião */
+.badge-fx.guardiao { left: 79%; top: 44%; width: 17%; filter: drop-shadow(0 0 2cqw rgba(95,240,208,.6)); animation-name: badgeGlowG; }
+@keyframes badgeGlowG { 50% { filter: drop-shadow(0 0 3.4cqw rgba(95,240,208,.95)); } }
+
+@media (max-width: 640px) {
+  .dock .m3-fone { border: 6px solid #10151f; max-width: 300px; margin: 0 auto; }
+  .dock .m3-dir { margin-top: 10px; overflow-x: auto; }
+  .dock .m3-centro { transform: none; }
+  .art .m3-painel { display: none; }
+  .dock .m3-painel { position: static; margin-top: 10px; font-size: 14px; padding: 12px 14px; border-radius: 12px; animation: none; }
+  .dock .m3-painel.regras.dados { display: grid; gap: 12px; }
+  .dock .regras ol { grid-template-columns: 1fr 1fr; }
+  .dock .regras .pn-topo { flex-direction: column; gap: 4px; }
+  .dock .m3-painel li.on { box-shadow: inset 0 0 0 2px var(--guardiao); }
+  .cz::after { content: ""; position: absolute; inset: -8px; }
+  .hora { font-size: 2.4cqw; }
+  .valvula { width: 150px; height: 150px; }
+}

@@ -1,0 +1,18 @@
+ESQUADRÃO SENTINELA · MISSÃO 3 · NARRADOR · 4 falas · formato ElevenLabs Multilingual v2 / Flash / Turbo
+Voz: Mesma voz dos módulos anteriores.
+Ajustes sugeridos: v3: Stability Natural. v2: Stability 50, Similarity 75, Style 15, Speed 0.95.
+Como usar: cole cada bloco (só a linha de texto, sem a linha === ) numa geração separada e salve como m3_fNN.mp3, com o número da linha ===.
+Pausas com <break time="0.5s" /> (curta) e <break time="1.0s" /> (longa), 1 s de silêncio no início e no fim. As emoções não entram no texto no v2: veja o 'Tom' em cada cabeçalho e ajuste Stability/Style.
+
+=== F01 | Trecho 1 | Tom: Misterioso, devagar ===
+<break time="1.0s" /> Sexta-feira, quase seis da tarde. <break time="0.5s" /> O escritório esvazia… <break time="1.0s" /> e alguma coisa escorre pelo teto. <break time="1.0s" />
+
+=== F19 | Trecho 5 | Tom: Misterioso, toque de ironia ===
+<break time="1.0s" /> Sexta-feira, nove da noite. <break time="0.5s" /> O recruta já está em casa, <break time="0.5s" /> mas o Vazamento não sabe o que é fim de expediente. <break time="1.0s" />
+
+=== F29 | Trecho 8 | Tom: Tenso, crescente ===
+<break time="1.0s" /> Tudo que escorreu pelo prédio foi parar no mesmo lugar. <break time="1.0s" /> E o Vazamento não vai parar sozinho. <break time="1.0s" />
+
+=== F34 | Trecho 8 | Tom: Gancho, dramático ===
+<break time="1.0s" /> Próxima missão: <break time="1.0s" /> O Camaleão. <break time="1.0s" />
+

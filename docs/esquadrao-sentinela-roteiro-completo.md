@@ -42,7 +42,7 @@ Ação com humor leve: animação para todas as idades, que adultos assistem sem
 | --- | --- | --- | --- | --- |
 | Lupa | Phishing | Detetive curiosa, desconfiada no bom sentido, confiante e calma | Mulher adulta, pele morena, cabelo preto chanel, óculos redondos, casaco longo azul-petróleo com cinto e fivela dourada, capa âmbar até os joelhos, lupa de cabo de madeira | "Antes de clicar… olha de novo." |
 | Trava | Senhas e autenticação | Grandona, calma, paciente | Armadura com fechaduras, escudo em forma de cadeado | "Uma chave só não basta." |
-| Íris | LGPD e dados pessoais | Guardiã organizada e gentil | Olhos que brilham ao ver um dado pessoal, cofre flutuante | "Dado de alguém é confiança de alguém." |
+| Guardião | LGPD e dados pessoais | Guardião organizada e gentil | Olhos que brilham ao ver um dado pessoal, cofre flutuante | "Dado de alguém é confiança de alguém." |
 | Eco | Engenharia social | Empático, ouve mais do que fala | Fones com ondas visíveis, capa que muda de cor com as emoções | "Pressa e segredo? Hora de checar." |
 
 ### Vilões
@@ -69,7 +69,7 @@ Ação com humor leve: animação para todas as idades, que adultos assistem sem
 | --- | --- | --- | --- |
 | 1 | A Isca | Lupa × Isca | Phishing por e-mail, SMS e WhatsApp; reportar |
 | 2 | A Força Bruta | Trava × Força Bruta | Frase-senha, não reutilizar, gerenciador de senhas, segundo fator |
-| 3 | O Vazamento | Íris × Vazamento | LGPD no dia a dia |
+| 3 | O Vazamento | Guardião × Vazamento | LGPD no dia a dia |
 | 4 | O Camaleão | Eco × Camaleão | Engenharia social |
 | 5 (bônus) | Esquadrão Reunido | Todos | Revisão geral e certificado |
 

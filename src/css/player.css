@@ -379,13 +379,6 @@ html, body { height: 100%; background: #000; }
 .skip { position: absolute; right: 1.4cqw; bottom: 4.5cqw; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.45); color: #fff; font-size: 20px; line-height: 1; opacity: .45; }
 .skip:hover { opacity: 1; }
 .skip[hidden] { display: none; }
-/* Pausa (missao2.html): cobre o quadro inteiro, inclusive a barra do topo, e congela as animações por baixo */
-.pausa { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(5,8,16,.72); backdrop-filter: blur(3px); }
-.pausa[hidden] { display: none; }
-.pausa-box { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 22px 28px; border-radius: 16px; background: rgba(21,29,49,.94); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.5); animation: pop .3s ease-out; }
-.pausa-tit { margin: 0; font-size: 20px; font-weight: 700; }
-.pausa-box .primary { margin-top: 6px; }
-.frame.pausado > :not(.pausa), .frame.pausado > :not(.pausa) * { animation-play-state: paused !important; }
 .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(5,8,16,.55); padding: 4cqw 3cqw; }
 .overlay.start { background: linear-gradient(90deg, rgba(5,8,16,.0) 35%, rgba(5,8,16,.65)); place-items: center end; }
 .overlay .panel { width: min(640px, 64cqw); max-height: 100%; overflow: auto; background: rgba(21,29,49,.94); border-color: rgba(255,255,255,.12); box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.5); animation: pop .3s ease-out; min-height: 0; }
@@ -712,6 +705,31 @@ html, body { height: 100%; background: #000; }
   .toasts { top: 56px; right: 12px; }
   .toast { font-size: 13px; }
 }
+
+/* ===== Logo do cliente (CONFIG.logo = símbolo quadrado; CONFIG.logoBranca = logotipo para fundo escuro) ===== */
+.logo:has(img) { background: none; border-radius: 7px; }
+.logo img { object-fit: contain; }
+.sign.com-logo img { width: 78%; height: auto; max-height: 70%; object-fit: contain; }
+.ep-logo { display: block; width: min(190px, 46%); height: auto; margin: 0 0 6px; }
+.holo-logo { position: absolute; left: 47%; top: 3.6%; width: 49%; height: 22%; display: grid; place-items: center; pointer-events: none; }
+.holo-logo img { width: 46%; height: auto; max-height: 70%; object-fit: contain; filter: drop-shadow(0 0 1.2cqw rgba(120,220,255,.55)); }
+.holo-logo span { color: #fff; font: 800 4cqw var(--f-display); text-shadow: 0 0 1.2cqw rgba(120,220,255,.6); }
+/* Abertura: painel compacto no canto inferior direito, para a arte (escudo, vilões e logo) ficar à mostra */
+@media (min-width: 641px) {
+  .overlay.start { background: none; place-items: end end; padding: 0 2.4cqw 1.6cqw 0; }
+  .overlay.start .panel { width: min(430px, 36cqw); padding: 1.3cqw 1.6cqw; gap: 8px; margin-right: 0; background: rgba(13,19,34,.9); }
+  .overlay.start .ep-title { font-size: clamp(22px, 2.9cqw, 34px); }
+  .overlay.start .ep-sinopse { font-size: clamp(12px, 1.15cqw, 15px); }
+  .overlay.start .ep-meta, .overlay.start .ep-list, .overlay.start .hint, .overlay.start .ep-welcome { display: none; }
+}
+
+/* Pausa (missao2.html): cobre o quadro inteiro, inclusive a barra do topo, e congela as animações por baixo */
+.pausa { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(5,8,16,.72); backdrop-filter: blur(3px); }
+.pausa[hidden] { display: none; }
+.pausa-box { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 22px 28px; border-radius: 16px; background: rgba(21,29,49,.94); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.5); animation: pop .3s ease-out; }
+.pausa-tit { margin: 0; font-size: 20px; font-weight: 700; }
+.pausa-box .primary { margin-top: 6px; }
+.frame.pausado > :not(.pausa), .frame.pausado > :not(.pausa) * { animation-play-state: paused !important; }
 
 /* ===================== Desafio de classificar (renderClassificar) ===================== */
 .classif { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px; }

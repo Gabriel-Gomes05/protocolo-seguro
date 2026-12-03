@@ -1,0 +1,150 @@
+/* Esquadrão Sentinela · missoes.css
+   Visual das Missões 2 a 4: telas sobrepostas (elenco.js · TELAS), personagens em SVG, desafios, cartão de abertura.
+   As telas usam em: 1em = 16px no palco de 1280 px (escalam com ele); fora do palco (painel, celular) o tamanho vem do contêiner. */
+
+/* ===== Tela sobreposta ===== */
+.screen24 { position: absolute; inset: 7% 4% 15%; display: grid; place-items: center; pointer-events: none; }
+.t24 { font-size: 1.25cqw; pointer-events: auto; animation: t24in .5s cubic-bezier(.22,.61,.36,1) both; max-width: 100%; max-height: 100%; min-height: 0; font-family: var(--f-body); }
+.screen.still .t24, .screen.still .t24 * { animation: none !important; }
+.t24.pos-esquerda { justify-self: start; margin-left: 2%; }
+.t24.pos-direita { justify-self: end; margin-right: 2%; }
+.dec-tela .t24, .dec-tela.challenge .t24 { font-size: 1.05cqw; animation: none; display: grid; justify-items: center; }
+.dock .screen24 { position: static; display: block; }
+.dock .t24 { font-size: 14px; animation: none; display: grid; justify-items: center; }
+.dock .t-celular { height: 520px; }
+@keyframes t24in { from { opacity: 0; transform: translateY(1.1em) scale(.97); } }
+@keyframes t24msg { from { opacity: 0; transform: translateY(.5em); } }
+@keyframes t24type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes t24drip { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes t24pulse { 50% { transform: scale(1.08); opacity: .8; } }
+@keyframes t24dica { 50% { background: rgba(242,169,59,.45); box-shadow: 0 0 0 2px #f2a93b; } }
+@keyframes t24evap { to { opacity: 0; transform: translateY(-6%) scale(.6); filter: blur(6px); } }
+@keyframes t24hue { to { filter: hue-rotate(360deg); } }
+@keyframes t24float { 50% { transform: translateY(-4%); } }
+
+.t-celular { width: min(18.75em, 100%); height: min(37.5em, 100%); aspect-ratio: 9 / 18; border-radius: 2.375em; background: #0d0f14; padding: 0.75em; box-shadow: 0 1.875em 5em rgba(0,0,0,.55), inset 0 0 0 2px #2b2f3a; position: relative; }
+.t-celular-notch { position: absolute; top: 1.125em; left: 50%; width: 5em; height: 1.125em; transform: translateX(-50%); background: #0d0f14; border-radius: 0.75em; z-index: 2; }
+.t-celular-tela { height: 100%; border-radius: 1.75em; overflow: hidden; background: #ece5dd; color: #1d2433; display: flex; flex-direction: column; }
+.t-celular.escuro .t-celular-tela { background: linear-gradient(#1c2340, #0b0f1e); color: #fff; }
+.t-chat { display: flex; flex-direction: column; height: 100%; }
+.t-chat-topo { display: flex; gap: 0.625em; align-items: center; padding: 2.375em 0.875em 0.625em; background: #075e54; color: #fff; }
+.t-chat.sms .t-chat-topo { background: #f3f4f7; color: #1d2433; }
+.t-chat.email .t-chat-topo { background: #1f6fd1; }
+.t-chat-topo small { display: block; opacity: .75; font-size: 0.6875em; }
+.t-chat-topo .t-av { width: 2em; height: 2em; background: #8a96a8; }
+.t-msgs { flex: 1; padding: 0.875em 0.625em; display: flex; flex-direction: column; gap: 0.5em; overflow: hidden; font-size: 0.875em; line-height: 1.4; }
+.t-chat.sms .t-msgs { background: #fff; }
+.t-msg { max-width: 84%; padding: 0.5em 0.625em 1em; border-radius: 0.625em; background: #fff; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,.1); animation: t24msg .45s var(--suave) calc(var(--i) * .5s) both; }
+.t-msg.eu { align-self: flex-end; background: #dcf8c6; }
+.t-chat.sms .t-msg { background: #e9ebf0; } .t-chat.sms .t-msg.eu { background: #1f6fd1; color: #fff; }
+.t-msg small { position: absolute; right: 0.5em; bottom: 0.1875em; font-size: 0.625em; opacity: .55; }
+.t-janela-chat { width: min(28.75em, 100%); height: min(26.25em, 100%); border-radius: 0.75em; overflow: hidden; box-shadow: 0 1.875em 5em rgba(0,0,0,.5); background: #f4f6fa; color: #1d2433; }
+.t-janela-chat .t-chat-topo { padding-top: 0.75em; }
+.t-navegador { width: min(35em, 100%); background: #fff; color: #1d2433; border-radius: 0.75em; overflow: hidden; box-shadow: 0 1.875em 5em rgba(0,0,0,.5); }
+.t-nav-barra { display: flex; align-items: center; gap: 0.375em; padding: 0.625em 0.75em; background: #e6e9ef; }
+.t-nav-barra > i { width: 0.625em; height: 0.625em; border-radius: 50%; background: #c3c9d4; }
+.t-url { flex: 1; margin-left: 0.5em; padding: 0.3125em 0.75em; border-radius: 0.875em; background: #fff; font: 500 0.75em var(--f-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-url.falso { color: #b3261e; }
+.t-login { padding: 1.625em 2.125em 1.875em; display: flex; flex-direction: column; gap: 0.75em; }
+.t-login-logo { display: flex; align-items: center; gap: 0.625em; font-size: 1.125em; }
+.t-login h4 { margin: 0.25em 0; font-size: 1.25em; }
+.t-sub { margin: 0; color: #5b667a; font-size: 0.875em; }
+.t-login label, .t-form-cartao label { display: flex; flex-direction: column; gap: 0.25em; font-size: 0.75em; color: #5b667a; }
+.t-campo { display: block; min-height: 2.375em; padding: 0.5625em 0.75em; border: 1px solid #c3c9d4; border-radius: 0.375em; font: 500 0.875em var(--f-mono); color: #1d2433; white-space: nowrap; overflow: hidden; }
+.t-campo.digitando { animation: t24type 1.2s steps(14) both; animation-delay: var(--d, .2s); }
+.t-campo.d2 { --d: 1.4s; }
+.t-botao { display: block; text-align: center; padding: 0.6875em; border-radius: 0.375em; background: var(--brand); color: #fff; font-weight: 700; }
+.t-forca { display: flex; gap: 0.25em; align-items: center; }
+.t-forca i { flex: 1; height: 0.375em; border-radius: 0.1875em; background: #dde2ea; }
+.t-forca small { width: 3em; text-align: right; font-size: 0.75em; color: #5b667a; }
+.t-forca.f1 i:nth-child(-n+1) { background: #e5484d; }
+.t-forca.f2 i:nth-child(-n+2) { background: #f0a020; }
+.t-forca.f3 i:nth-child(-n+3) { background: #7cc35a; }
+.t-forca.f4 i:nth-child(-n+4) { background: #2fb36f; }
+.t-terminal { width: min(32.5em, 100%); background: #0a0c10; border: 1px solid #ff2e3b55; border-radius: 0.625em; font: 500 0.875em/1.6 var(--f-mono); color: #c6ccd8; box-shadow: 0 0 3.75em rgba(255,46,59,.18); padding-bottom: 0.75em; }
+.t-terminal-topo { padding: 0.5em 0.875em; border-bottom: 1px solid #ff2e3b33; color: #ff6b75; font-size: 0.75em; letter-spacing: .12em; text-transform: uppercase; }
+.t-linha { padding: 2px 1em; animation: t24msg .3s var(--suave) calc(var(--i) * .45s) both; }
+.t-linha span { color: #ff5d5d; }
+.t-linha.ok { color: #fff; background: rgba(255,46,59,.18); }
+.t-linha.ok span { color: #3ccf8e; }
+.t-push-fundo { flex: 1; padding: 3.75em 0.75em; }
+.t-push { background: rgba(255,255,255,.95); color: #1d2433; border-radius: 1em; padding: 0.875em; display: flex; flex-direction: column; gap: 0.375em; position: relative; animation: t24in .4s both; }
+.t-push small { font-size: 0.6875em; color: #5b667a; } .t-push b { font-size: 1em; } .t-push p { margin: 0; font-size: 0.8125em; }
+.t-push-botoes { display: flex; gap: 0.5em; margin-top: 0.375em; } .t-push-botoes span { flex: 1; text-align: center; padding: 0.5em; border-radius: 0.625em; background: #eef1f6; font-weight: 700; } .t-push-botoes span:last-child { background: var(--brand); color: #fff; }
+.t-push-badge { position: absolute; top: -0.625em; right: -0.5em; min-width: 1.75em; height: 1.75em; padding: 0 0.5em; border-radius: 0.875em; background: #e5484d; color: #fff; font-weight: 800; display: grid; place-items: center; animation: t24pulse 1s ease-in-out infinite; }
+.t-chamada { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 5em 1em 2.5em; gap: 0.5em; text-align: center; }
+.t-chamada small { opacity: .7; } .t-chamada b { font-size: 1.5em; } .t-chamada span { opacity: .8; font-family: var(--f-mono); }
+.t-chamada-botoes { margin-top: auto; display: flex; gap: 4.375em; }
+.t-chamada-botoes i { width: 3.625em; height: 3.625em; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 1.625em; }
+.t-chamada-botoes .desliga { background: #e5484d; transform: rotate(135deg); } .t-chamada-botoes .atende { background: #2fb36f; animation: t24pulse 1s infinite; }
+.t-planilha { width: min(40em, 100%); background: #fff; color: #1d2433; border-radius: 0.625em; overflow: hidden; box-shadow: 0 1.875em 5em rgba(0,0,0,.5); position: relative; font-size: 0.8125em; }
+.t-planilha-topo { padding: 0.5em 0.875em; background: #1d7a46; color: #fff; font: 600 0.75em var(--f-mono); }
+.t-planilha table { width: 100%; border-collapse: collapse; }
+.t-planilha th, .t-planilha td { border: 1px solid #dde2ea; padding: 0.375em 0.5em; text-align: left; white-space: nowrap; transition: opacity .4s, background .4s; }
+.t-planilha th { background: #f1f4f8; font-size: 0.75em; }
+.t-planilha .oculta { opacity: .18; background: #f6f6f6; }
+.t-gosma { position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgba(47,191,143,.55)); animation: t24drip 3s ease-in forwards; pointer-events: none; }
+.t-alerta { width: min(32.5em, 100%); display: flex; gap: 1em; align-items: center; padding: 1.125em 1.375em; border-radius: 0.875em; background: rgba(40,8,14,.92); border: 2px solid #ff3344; box-shadow: 0 0 3.75em rgba(255,51,68,.4); }
+.t-alerta.verde { background: rgba(6,40,26,.92); border-color: var(--teal); box-shadow: 0 0 3.75em rgba(60,207,142,.35); }
+.t-alerta-icone { width: 3em; height: 3em; border-radius: 50%; background: #ff3344; display: grid; place-items: center; font-weight: 800; font-size: 1.625em; flex: none; animation: t24pulse 1s infinite; }
+.t-alerta.verde .t-alerta-icone { background: var(--teal); }
+.t-alerta small { font: 500 0.6875em var(--f-mono); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.t-alerta b { display: block; font-size: 1.125em; } .t-alerta p { margin: 0.25em 0 0; color: var(--muted); }
+.t-aviso { width: min(28.75em, 100%); padding: 1.625em; border-radius: 1em; background: rgba(10,16,28,.92); border: 1px solid rgba(255,255,255,.12); text-align: center; box-shadow: 0 1.875em 5em rgba(0,0,0,.5); }
+.t-aviso.verde { border-color: var(--teal); } .t-aviso.vermelho { border-color: var(--red); }
+.t-aviso-icone { font-size: 2.75em; margin-bottom: 0.375em; }
+.t-aviso b { font-size: 1.25em; } .t-aviso p { color: var(--muted); margin: 0.5em 0 0; line-height: 1.5; }
+.t-telao { width: min(38.75em, 100%); padding: 1.5em 1.75em; border-radius: 1em; background: rgba(8,22,49,.95); border: 2px solid #2a4a7a; box-shadow: 0 0 3.75em rgba(60,140,255,.2); }
+.t-telao small { font: 500 0.6875em var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #7fb6ff; }
+.t-telao h3 { margin: 0.375em 0 0.875em; font-size: 1.375em; }
+.t-telao ol { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: 0.625em; }
+.t-telao li { counter-increment: passo; display: flex; gap: 0.75em; align-items: baseline; line-height: 1.4; opacity: 0; transform: translateX(-0.625em); transition: opacity .5s var(--suave), transform .5s var(--suave); }
+.t-telao li::before { content: counter(passo); flex: none; width: 1.625em; height: 1.625em; border-radius: 50%; background: var(--brand); display: grid; place-items: center; font-weight: 800; font-size: 0.8125em; }
+.t-telao li.on { opacity: 1; transform: none; }
+.t-canal, .t-canal-mini { padding: 1.125em 1.375em; border-radius: 0.875em; background: color-mix(in srgb, var(--brand) 18%, #0b1220); border: 2px solid var(--brand); }
+.t-canal-mini { margin-top: 1em; padding: 0.75em 1em; }
+.t-canal small, .t-canal-mini small { font: 500 0.6875em var(--f-mono); letter-spacing: .14em; color: var(--muted); }
+.t-canal b, .t-canal-mini b { display: block; font-size: 1.25em; margin: 0.25em 0; }
+.t-canal ul, .t-canal-mini ul { margin: 0; padding-left: 1.125em; color: var(--ink); line-height: 1.6; }
+
+/* telão de lição: os passos aparecem um a um (revelar) */
+.t-telao { width: 100%; max-width: 40em; }
+.t-telao h3 { color: #fff; }
+.t-celular { max-width: 100%; }
+.t-chat .t-msg .hs { border-radius: .25em; }
+.t24 .hs { cursor: pointer; }
+.pistas.dica .hs:not(.found) { animation: t24dica 1s ease-in-out infinite; }
+.pistas { align-self: start; }
+
+/* ===== Personagens em SVG (elenco.js) ===== */
+.char svg { display: block; height: 100%; width: auto; max-width: none; transform-origin: 50% 100%; filter: drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.4)); animation: breathe 3.2s ease-in-out infinite; }
+.char.vilao svg { animation-duration: 4.4s; }
+.char.ator .act > div { height: 100%; }
+.camaleao-pele { animation: t24hue 5s linear infinite; }
+.flutua { animation: t24float 3s ease-in-out infinite; }
+.char[data-pose="derrotado"] .act { animation: none; transform: rotate(-8deg) translateY(4%); filter: grayscale(.7); opacity: .78; transition: transform .6s, opacity .6s, filter .6s; }
+.char[data-pose="evaporando"] .act { animation: t24evap 2.4s ease forwards; }
+
+/* legenda com o nome de quem fala */
+.subs .quem { display: inline-block; margin-right: .4em; padding: 0 .5em; border-radius: .3em; background: var(--amber); color: var(--amber-ink); font-size: .78em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; vertical-align: .08em; }
+
+/* ===== Cartão de abertura da missão ===== */
+.ab-arte { border-radius: 10px; overflow: hidden; max-height: 30cqw; }
+.ab-arte .duelo { aspect-ratio: 16 / 7; }
+
+/* ===== Desafio de classificar ===== */
+.carta { justify-self: center; min-width: min(420px, 100%); padding: 22px 28px; border-radius: 14px; background: #fff; color: #1d2433; text-align: center; border: 3px solid transparent; box-shadow: 0 14px 36px rgba(0,0,0,.4); }
+.carta span { display: block; font: 600 clamp(18px, 2.4cqw, 28px) var(--f-mono); word-break: break-word; }
+.carta.certa { border-color: var(--teal); }
+.carta.errada { border-color: var(--red); }
+.grupos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+@media (max-width: 640px) { .grupos { grid-auto-flow: row; } }
+.found-list.sinais .oculto { color: var(--muted); }
+.found-list.sinais .oculto::before { content: "? "; }
+@media (prefers-reduced-motion: reduce) { .char svg, .camaleao-pele, .flutua { animation: none; } }
+@media (max-width: 640px) { .dec-tela .t24 { font-size: 13px; } .dec-tela .t-celular { height: 440px; } }
+.screen.sob-painel .screen24 { opacity: 0; transition: opacity .2s; }
+.t-telao li > span { min-width: 0; }
+.screen24 .t-celular { width: min(15em, 100%); height: min(30em, 100%); }
+.t-av { width: 2.4em; height: 2.4em; border-radius: 50%; background: #8a96a8; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+.t-chat-topo .t-av { width: 2em; height: 2em; }

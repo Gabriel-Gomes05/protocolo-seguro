@@ -1,0 +1,141 @@
+ESQUADRÃO SENTINELA · MISSÃO 3 · O VAZAMENTO · 40 FALAS · ELEVENLABS (Eleven v3)
+Separado por voz: NARRADOR (5) · GUARDIÃO (34) · CAMALEÃO (1). O número F de cada fala é a ordem em que ela aparece na missão.
+Cada bloco = uma geração. Cole só a linha de texto (sem a linha === ) e salve como m3_fNN.mp3 com o número do cabeçalho.
+Emoções entre [colchetes] e pausas [short pause] / [long pause] (1 s de silêncio no início e no fim de cada fala). Se a voz ler uma tag em voz alta, troque a tag por reticências (…).
+O Vazamento não tem falas, só efeitos sonoros.
+
+######################################################################
+# NARRADOR · 5 falas
+# Mesma voz dos módulos anteriores. Stability Natural.
+######################################################################
+
+=== F00 | Abertura do episódio | Tom: Misterioso, grave, devagar ===
+[long pause] [mysterious, slow, low voice] Todo vazamento começa pequeno. [long pause] Uma gota. [short pause] Um descuido. [short pause] Um clique. [long pause]
+
+=== F01 | Trecho 1 | Tom: Misterioso, devagar ===
+[long pause] [mysterious, slow, low voice] Sexta-feira, quase seis da tarde. [short pause] O escritório esvazia… [long pause] [ominous] e alguma coisa escorre pelo teto. [long pause]
+
+=== F19 | Trecho 5 | Tom: Misterioso, toque de ironia ===
+[long pause] [mysterious, slightly ironic] Sexta-feira, nove da noite. [short pause] O recruta já está em casa, [short pause] mas o Vazamento não sabe o que é fim de expediente. [long pause]
+
+=== F29 | Trecho 8 | Tom: Tenso, crescente ===
+[long pause] [tense, building] Tudo que escorreu pelo prédio foi parar no mesmo lugar. [long pause] E o Vazamento não vai parar sozinho. [long pause]
+
+=== F34 | Trecho 8 | Tom: Gancho, dramático ===
+[long pause] [dramatic, low, hook] Próxima missão: [long pause] O Camaleão. [long pause]
+
+######################################################################
+# GUARDIÃO · 34 falas
+# Voz masculina adulta, calorosa e didática. Stability Natural (Creative em F06, F07, F22 e F30).
+######################################################################
+
+=== F02 | Trecho 1 | Tom: Curioso, depois sério ===
+[long pause] [curious] Opa. [short pause] Antes de sair, olha isso. [short pause] Uma lista de clientes esquecida na impressora: [short pause] nome, CPF, endereço, telefone. [long pause] [serious] Isso não é só papel. [short pause] [softly] É gente de verdade. [long pause]
+
+=== F03 | Trecho 1 | Tom: Simpático, sorriso na voz ===
+[long pause] [warm, friendly, smiling] Prazer, sou o Guardião, do Esquadrão Sentinela. [short pause] Aqui, quem cuida de dado pessoal é o encarregado de dados, [short pause] o DPO. [short pause] [playful] No esquadrão, eu sou a versão com capa. [long pause]
+
+=== F04 | Trecho 1 | Tom: Desafiador, amigável ===
+[long pause] [friendly, challenging] Você tem a planilha inteira aí. [short pause] O parceiro pediu pouco. [long pause] O que você faz? [long pause]
+
+=== F05 | Trecho 2A | Tom: Calmo, sem bronca ===
+[long pause] [calm, reassuring, no scolding] Acontece com gente muito experiente. [short pause] Mas olha o que rolou: [short pause] você mandou muito mais do que o parceiro precisava, [short pause] e o autopreenchimento trocou o destinatário por outra pessoa. [long pause] Vamos voltar a fita. [long pause]
+
+=== F06 | Trecho 2B | Tom: Encorajador, com um mas firme ===
+[long pause] [encouraging] Tirar o CPF foi uma boa intuição. [short pause] [firm] Mas sobraram telefone, endereço e data de nascimento, [short pause] e o parceiro só pediu nome e e-mail. [short pause] Dado a mais é gosma a mais. [long pause] [friendly] Vem comigo que eu mostro por quê. [long pause]
+
+=== F07 | Trecho 2C | Tom: Orgulhoso, animado ===
+[long pause] [proud, excited] Jogada de mestre, recruta. [short pause] Só o necessário, só pra quem precisa, [short pause] e você ainda leu o endereço do destinatário até o fim. [long pause] [warm] Agora deixa eu te mostrar as regras que você acabou de usar. [long pause]
+
+=== F08 | Trecho 3 | Tom: Didático, claro, pausado ===
+[long pause] [didactic, clear, steady pace] Dado pessoal é qualquer informação que identifica uma pessoa: [short pause] nome, CPF, e-mail, telefone, endereço, foto. [long pause] Alguns pedem ainda mais cuidado, [short pause] como saúde, religião e biometria. [short pause] [slightly playful] E o Vazamento adora um descuido. [long pause] [clear] São quatro regras: [long pause]
+
+=== F09 | Trecho 3 | Tom: Didático, destaque no título ===
+[long pause] [didactic] Só o necessário. [long pause] Antes de pedir, guardar ou enviar um dado, pergunte: [short pause] eu preciso mesmo disso? [short pause] Para quê? [long pause] Se não souber responder, [short pause] não leve. [long pause]
+
+=== F10 | Trecho 3 | Tom: Didático ===
+[long pause] [didactic] Só para quem precisa. [long pause] Compartilhe com quem tem motivo de trabalho, [short pause] pelo canal aprovado. [short pause] E leia o endereço do destinatário inteiro antes de enviar: [short pause] o autopreenchimento erra. [long pause]
+
+=== F11 | Trecho 3 | Tom: Didático, toque de humor ===
+[long pause] [didactic, light humor] Nada à vista. [long pause] Papel esquecido na impressora, [short pause] tela aberta com planilha de clientes, [short pause] post-it com dado: [short pause] tudo isso é gosma esperando para escorrer. [long pause] Saiu da mesa, [short pause] bloqueou a tela e recolheu o papel, [short pause] protegeu. [long pause]
+
+=== F12 | Trecho 3 | Tom: Didático, firme no nunca ===
+[long pause] [didactic, firm] Guardar e descartar direito. [long pause] Documento com dado pessoal vai para a pasta certa ou para o triturador. [short pause] [emphasis] Nunca para a lixeira comum, [short pause] nem para o pen drive ou o WhatsApp pessoal. [long pause]
+
+=== F13 | Trecho 3 | Tom: Caloroso, depois desafiador ===
+[long pause] [warm, thoughtful] Quatro regras, [short pause] uma ideia: [short pause] dado de alguém é confiança de alguém. [long pause] [challenging, friendly] Agora me mostra que você enxerga o que eu enxergo. [long pause]
+
+=== F14 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+[long pause] [clear, upbeat] Papel na impressora é papel à vista de todo mundo. [long pause]
+
+=== F15 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+[long pause] [clear, upbeat] Saiu da mesa? [short pause] Bloqueia a tela. [long pause]
+
+=== F16 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+[long pause] [clear, upbeat] Dado em post-it é dado que qualquer um lê. [long pause]
+
+=== F17 | Trecho 4 | Tom: Curto, claro (dica ao acender) ===
+[long pause] [clear, upbeat] Reunião acabou? [short pause] Leve os papéis com você. [long pause]
+
+=== F18 | Trecho 4 | Tom: Reflexivo, pausa antes de Foram esquecidos ===
+[long pause] [reflective, thoughtful] Repara: [short pause] nenhum desses dados foi roubado. [long pause] Foram esquecidos. [long pause] [serious, low] O Vazamento quase nunca arromba a porta. [short pause] Ele espera alguém deixar aberta. [long pause]
+
+=== F20 | Trecho 5 | Tom: Sério, ritmo rápido (cronômetro de 10 s) ===
+[long pause] [serious, quick pace] O Vazamento mudou de endereço: [short pause] agora ele escorre até a sala da sua casa. [long pause] E aí, recruta? [long pause]
+
+=== F21 | Trecho 6A | Tom: Calmo, explicativo, sem bronca ===
+[long pause] [calm, explanatory, no scolding] Era a colega, [short pause] era para o trabalho, [short pause] e mesmo assim a lista saiu do controle da empresa. [long pause] Num app pessoal ela vai parar em backup de nuvem, [short pause] em celular emprestado, [short pause] em grupo errado. [long pause] Depois, [short pause] ninguém consegue rastrear nem apagar. [long pause]
+
+=== F22 | Trecho 6B | Tom: Aprovador, animado ===
+[long pause] [approving, excited] Isso! [short pause] A pressa dela não vira urgência sua. [long pause] Mesmo dado, [short pause] canal certo: [short pause] com registro, [short pause] com controle de acesso [short pause] e com jeito de recolher se precisar. [long pause] [friendly] E se ela só precisa de um pedaço, [short pause] manda só o pedaço. [long pause]
+
+=== F23 | Trecho 7 | Tom: Sério, solidário, devagar ===
+[long pause] [serious, empathetic, slow] Agora a parte mais importante. [long pause] Um dia, com pressa, [short pause] você vai mandar um arquivo para a pessoa errada. [short pause] Acontece com todo mundo. [long pause] O que separa um susto de um desastre [short pause] é o que você faz nos minutos seguintes: [long pause]
+
+=== F24 | Trecho 7 | Tom: Tranquilizador ===
+[long pause] [reassuring] Avise na hora, [short pause] pelo canal oficial, [short pause] o TI ou o encarregado de dados. [long pause] Sem vergonha: [short pause] ninguém vai te crucificar. [long pause]
+
+=== F25 | Trecho 7 | Tom: Claro, objetivo ===
+[long pause] [clear, objective] Conte o essencial: [short pause] que dados eram, [short pause] de quantas pessoas, [short pause] para quem foram [short pause] e quando. [long pause]
+
+=== F26 | Trecho 7 | Tom: Firme, cuidadoso ===
+[long pause] [firm, careful] Não tente consertar sozinho. [long pause] Não apague provas [short pause] e não peça para a pessoa "esquecer" [short pause] sem combinar com o time. [long pause] Se der para recolher a mensagem, [short pause] tente, [short pause] mas avise de qualquer jeito. [long pause]
+
+=== F27 | Trecho 7 | Tom: Claro, tranquilizador ===
+[long pause] [calm, reassuring] Deixe a equipe avaliar. [long pause] É a empresa que decide se precisa comunicar os titulares e a autoridade. [long pause] O seu trabalho é avisar rápido. [long pause]
+
+=== F28 | Trecho 7 | Tom: Forte, frase de fecho ===
+[long pause] [strong, concluding] Incidente avisado cedo é incidente pequeno. [long pause] [low, ominous] O Vazamento conta com o silêncio. [long pause]
+
+=== F30 | Trecho 8 | Tom: Urgente, determinado ===
+[long pause] [urgent, determined, raised voice] Recruta, a válvula! [short pause] Eu seguro a gosma, [short pause] você fecha. [long pause]
+
+=== F31 | Trecho 8 | Tom: Aliviado, depois didático ===
+[long pause] [relieved, exhales] Contido. [long pause] [didactic] Lembra das quatro: [short pause] só o necessário, [short pause] só para quem precisa, [short pause] nada à vista, [short pause] e avisar cedo. [long pause]
+
+=== F32 | Trecho 8 | Tom: Caloroso, orgulhoso ===
+[long pause] [warm, proud, softly] Dado de alguém é confiança de alguém, [short pause] e nesse prédio quem cuida dessa confiança é você. [long pause] [proud] Terceira insígnia conquistada. [long pause]
+
+=== F35 | Trecho Quiz 1 | Tom: Didático, curto ===
+[long pause] [didactic, short] Dado a mais é gosma a mais; [short pause] leve só o necessário para a finalidade. [long pause]
+
+=== F36 | Trecho Quiz 2 | Tom: Didático, curto ===
+[long pause] [didactic, short] O autopreenchimento sugere, [short pause] quem confirma é você. [long pause]
+
+=== F37 | Trecho Quiz 3 | Tom: Didático, curto ===
+[long pause] [didactic, short] Fora do canal oficial [short pause] a empresa perde o controle do dado. [long pause]
+
+=== F38 | Trecho Quiz 4 | Tom: Didático, curto ===
+[long pause] [didactic, short] Saúde, religião e biometria [short pause] pedem mais cuidado do que um simples nome. [long pause]
+
+=== F39 | Trecho Quiz 5 | Tom: Didático, curto ===
+[long pause] [didactic, short] Incidente avisado cedo é incidente pequeno. [long pause]
+
+######################################################################
+# CAMALEÃO · 1 fala
+# Voz do Comandante, como na Missão 0. Stability Creative. Aplique o efeito metálico depois, no editor de áudio.
+######################################################################
+
+=== F33 | Trecho 8 | Tom: Simpático demais, voz com efeito metálico ===
+[long pause] [too friendly, smooth, slightly eerie] Oi, tudo bem? [short pause] Aqui é do suporte de TI. [short pause] Preciso só da sua senha rapidinho. [long pause] [slightly pushy] É urgente. [long pause]
+

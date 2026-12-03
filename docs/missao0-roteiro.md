@@ -144,9 +144,9 @@ Tela `hub` (sobre a cena O2): patente, barra de XP, cartões das missões e conq
 | --- | --- | --- | --- | --- |
 | 0 | — | Boas-vindas | Comandante | sim |
 | 1 | A Isca | Phishing | Lupa | sim |
-| 2 | A Força Bruta | Senhas | Chave-Mestra (secreto até liberar) | em breve |
-| 3 | O Vazamento | LGPD e dados | Guardião (secreto até liberar) | em breve |
-| 4 | O Camaleão | Engenharia social | Radar e Contraprova (secreto até liberar) | em breve |
+| 2 | A Força Bruta | Senhas | Trava (secreto até liberar) | sim |
+| 3 | O Vazamento | LGPD e dados | Guardião (secreto até liberar) | sim |
+| 4 | O Camaleão | Engenharia social | Eco (secreto até liberar) | sim |
 
 Estados do cartão: **concluída** (verde, estrelas da melhor nota, "Rever"), **liberada** (dourada, botão pulsando), **bloqueada** (cadeado, "Conclua a Missão N") e **em breve** (não está neste pacote). Estrelas da Missão 1: 3 com 5 acertos, 2 com aprovação, 1 com 2 ou 3 acertos.
 

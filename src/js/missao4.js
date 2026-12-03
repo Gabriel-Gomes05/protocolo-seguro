@@ -1,7 +1,7 @@
 /* Esquadrão Sentinela · missao4.js
    Missão 4 · O Camaleão (engenharia social). Herói: Eco. Roteiro cena a cena em docs/missao4-roteiro.md.
-   Carregado só por missao4.html, depois de roteiro.js: acrescenta personagens, cenários, telas, o desafio de sinais na conversa,
-   trechos, quiz e fecho. Não altera nada das outras missões.
+   Carregado depois de roteiro.js e de missao2.js/missao3.js (usa o motor de herói em cena da Missão 2): acrescenta personagens, cenários, telas, o desafio de sinais na conversa,
+   trechos, quiz e fecho. Não altera nada das outras missões. Portado do protocolo-seguro em 03/dez/2026 (substitui a versão antiga em SVG; a cena de despedida do esquadrão saiu e vive na Missão 5).
    Áudio: <trecho>_<nn>_<voz>.mp3 (ex.: c1_05_eco.mp3); sem o arquivo, a legenda fica o tempo de leitura. */
 
 const E = "ECO", CM = "O CAMALEÃO", CP = "CONTRAPROVA";
@@ -69,30 +69,22 @@ HEROIS.contraprova = {
 const heroiHTMLBase = heroiHTML;
 heroiHTML = (k, bg, st = {}) => heroiHTMLBase(k, bg, st) +
   (k === "eco" && st.cp !== false ? heroiHTMLBase("contraprova", bg, { ...st, heroiPose: st.cpPose }) : "");
-/* O esquadrão reunido no fim (st.time): heróis lado a lado na Central de Missões */
-HEROIS.time = {
-  nome: "Esquadrão Sentinela", poses: {},
-  extra: st => st.bg !== "comando" ? "" : [["chave_frente.png", [20, 11, 58]], ["lupa_frente.png", [35, 11, 50]]]
-    .map(([f, pos], i) => charHTML("time-" + i, f, pos, { cls: "heroi time", side: "up" })).join("")
-};
-
 INSIGNIAS.eco = `<svg viewBox="0 0 200 230" aria-hidden="true"><defs><clipPath id="badgeClip4"><path d="M100 8 L186 40 L178 130 Q160 190 100 222 Q40 190 22 130 L14 40 Z"/></clipPath><linearGradient id="badgeShine4" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M100 8 L186 40 L178 130 Q160 190 100 222 Q40 190 22 130 L14 40 Z" fill="#9a7be0" stroke="#f1eaff" stroke-width="6"/><g stroke="#1e1238" stroke-width="10" stroke-linecap="round" fill="none"><path d="M100 70v62"/><path d="M78 84v34"/><path d="M122 84v34"/><path d="M56 94v14"/><path d="M144 94v14"/></g><text x="100" y="198" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-size="25" font-weight="800" fill="#1e1238">ECO</text><g clip-path="url(#badgeClip4)"><g transform="rotate(20 100 115)"><rect class="shine" x="-90" y="-20" width="70" height="280" fill="url(#badgeShine4)"/></g></g></svg>`;
 
 /* ===================== Cenários ===================== */
 /* Fontes em referencias/cenarios/cenario_*_m4_v1.jpg. A Central reaproveita a da Missão 2 (telão à esquerda, nicho à direita);
    o fecho usa o salão da Central de Missões (bg_comando). */
-FUNDOS.m4 = { office: "bg_escritorio_m4.jpg", corredor: "bg_corredor_m4.jpg", central: "bg_central_m2.jpg", comando: "bg_comando.jpg" };
-const CAMERAS_MISSAO = {
+FUNDOS.m4 = { office: "bg_escritorio_m4.jpg", corredor: "bg_corredor_m4.jpg", central: "bg_central_m2.jpg" };
+Object.assign(CAMERAS_MISSAO, {
   bg_escritorio_m4: { o: [48, 50], z: [1, 1.05], T: 26 },
   bg_corredor_m4:   { o: [52, 45], z: [1, 1.06], T: 24 },   // avança devagar pelo corredor
-  bg_central_m2:    { o: [50, 40], z: [1, 1.05], T: 28 },
-  bg_comando:       { o: [50, 45], z: [1, 1.05], T: 30 }
-};
-const IMAGENS_MISSAO = ["bg_escritorio_m4.jpg", "bg_corredor_m4.jpg", "bg_central_m2.jpg", "bg_comando.jpg",
+  bg_central_m2:    { o: [50, 40], z: [1, 1.05], T: 28 }
+});
+IMAGENS_MISSAO.push("bg_escritorio_m4.jpg", "bg_corredor_m4.jpg", "bg_central_m2.jpg",
   ...["frente", "tresquartos", "cruzado_calmo", "cruzado_fala", "cruzado_sorriso", "coracao", "comemora", "insignia", "insignia_rindo", "preocupado"].map(p => `eco_${p}.png`),
   ...["frente", "telefone", "disparo", "confere", "cruzado", "pensativo", "aponta", "holograma", "comemora"].map(p => `contraprova_${p}.png`),
   ...["telefone", "cracha", "caixas", "reverencia", "ofendido", "derrotado", "contrariado", "sem_cor", "boca1", "boca2"].map(p => `camaleao_${p}.png`),
-  ...["charmoso", "malicioso", "ofendido", "bravo", "derrotado", "piscando"].map(c => `camaleao_cara_${c}.png`)];
+  ...["charmoso", "malicioso", "ofendido", "bravo", "derrotado", "piscando"].map(c => `camaleao_cara_${c}.png`));
 
 /* ===================== Conquistas ===================== */
 ICONES.ondas = `<path d="M12 5v14M8 8v8M16 8v8M4 10.5v3M20 10.5v3"/>`;
@@ -156,7 +148,7 @@ Object.assign(SCREENS, {
   }
 });
 
-/* ===================== Desafio: os sinais na conversa (type: "pistas") ===================== */
+/* ===================== Desafio: os sinais na conversa (type: "pistas4") ===================== */
 /* Como o desafio do e-mail da Missão 1, mas sobre uma conversa de WhatsApp. msgs: [hora, [texto | [chave do sinal, texto]]] */
 const CHAT4 = {
   numero: "+55 11 97733-1029", perfil: "foto de perfil: Carlos Mendes, Diretor",
@@ -222,7 +214,7 @@ function renderPistas4(sc) {
 }
 /* O motor (player.js) carrega depois deste arquivo: o tipo de trecho e as vozes novas entram quando a página termina de carregar */
 document.addEventListener("DOMContentLoaded", () => {
-  RENDER.pistas = renderPistas4;
+  RENDER.pistas4 = renderPistas4;
   Object.assign(VOZ_ARQ, { [E]: "eco", [CM]: "camaleao", [CP]: "contraprova" });
 });
 
@@ -284,7 +276,7 @@ Object.assign(SCENES, {
   ]},
 
   /* ---------- Trecho 4 · Desafio: ouvindo os sinais ---------- */
-  c4: { m: 4, cap: 4, type: "pistas", next: "c5", stage: { ...M4, bg: "central", heroi: "eco", heroiPose: "cruzado_calmo", cpPose: "cruzado" },
+  c4: { m: 4, cap: 4, type: "pistas4", next: "c5", sinais: CHAT4.sinais, stage: { ...M4, bg: "central", heroi: "eco", heroiPose: "cruzado_calmo", cpPose: "cruzado" },
     prompt: "Desafio: clique nos 4 sinais de golpe nesta conversa.", conq: "ouvido",
     fala: { nome: "Eco", a: "c4_01_eco.mp3", t: "Quatro sinais numa mensagem só. Diretor de verdade não pede cartão-presente por WhatsApp. Na dúvida, liga no número que você já tinha." } },
 
@@ -327,15 +319,14 @@ Object.assign(SCENES, {
     { who: N, t: "O Camaleão tenta mais um disfarce… mas ninguém mais aceita sem checar.", set: { vilaoPose: "ofendido" } },
     { who: CM, t: "Sem pressa? Sem segredo? Assim eu fico sem cor!", impacto: true, set: { vilaoPose: "sem_cor", caraVilao: "derrotado" } },
     { who: E, t: "Pressa e segredo? Hora de checar.", set: { heroi: "eco", heroiPose: "cruzado_sorriso", cpPose: "disparo", caraVilao: null } },
-    { who: E, t: "Quarta insígnia, recruta. Junte as quatro e você é um Sentinela completo.", set: { bg: "central", vilao: null, heroiPose: "insignia_rindo", cpPose: "comemora", fx: "badge" } },
-    { who: N, t: "O Esquadrão está reunido. E agora você faz parte dele.", set: { bg: "comando", fx: null, heroiPose: "comemora", cpPose: "frente", vilao: "time" } }
+    { who: E, t: "Quarta insígnia, recruta. Junte as quatro e você é um Sentinela completo.", set: { bg: "central", vilao: null, heroiPose: "insignia_rindo", cpPose: "comemora", fx: "badge" } }
   ]},
-  cquiz: { m: 4, cap: 8, type: "quiz", next: "cfim", stage: { ...M4, bg: "central", heroi: "eco", heroiPose: "cruzado_calmo", cpPose: "cruzado" } },
+  cquiz: { m: 4, cap: 8, type: "quiz", fim: "cfim", stage: { ...M4, bg: "central", heroi: "eco", heroiPose: "cruzado_calmo", cpPose: "cruzado" } },
   cfim: { m: 4, cap: 8, type: "end", stage: { ...M4, bg: "central", heroi: "eco", heroiPose: "insignia", cpPose: "comemora", fx: "badge" } }
 });
 
 /* ===================== Quiz e fecho ===================== */
-QUIZZES[4] = [
+QUIZES[4] = [
   { q: "Alguém liga dizendo ser do TI e pede o código que chegou no seu celular. O que fazer?",
     o: ["Passar, é do TI", "Não passar; desligar e ligar para o número oficial do TI", "Passar só metade do código"], c: 1,
     e: "Código de verificação é a chave da sua conta. O TI de verdade nunca pede." },
@@ -352,4 +343,3 @@ QUIZZES[4] = [
     o: ["Ficar quieto para não se complicar", "Avisar o TI imediatamente e trocar a senha", "Esperar para ver se algo acontece"], c: 1,
     e: "O golpista conta com a vergonha. Avisar rápido corta o golpe pela raiz." }
 ];
-FINAIS[4] = { insignia: "eco", gabarito: "gabarito4", ganhou: "Insígnia do Eco conquistada. Pressa e segredo? Agora você checa por outro canal.", dica: "as explicações do Eco ajudam." };

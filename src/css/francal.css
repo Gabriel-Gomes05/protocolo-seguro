@@ -1,0 +1,63 @@
+/* Identidade visual Francal (francal.com.br): Montserrat, azul #0056A7 / #1863DC, cinza #D0D5D2, cantos arredondados.
+   Só a interface do player (botões, painéis, Central, avisos); cenas e personagens não mudam.
+   White label: o azul vem de CONFIG.corMarca quando o cliente define --brand; para outro cliente, troque aqui ou apague este arquivo. */
+:root {
+  --night: #071a33;
+  --panel: #0c2547;
+  --panel-2: #12335f;
+  --line: #2a4d7f;
+  --ink: #f4f7fc;
+  --muted: #b4c4de;
+  --brand: #1863dc;
+  --brand-2: #0056a7;
+  --f-display: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --f-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --r: 16px;
+}
+body { font-weight: 500; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--brand); }
+
+/* Botões: azul Francal, pílula, alvo de toque grande */
+.primary { background: var(--brand); color: #fff; min-height: 48px; padding: 12px 26px; font-weight: 700; letter-spacing: .01em; box-shadow: 0 6px 18px rgba(24,99,220,.4); transition: transform .15s, background .15s, box-shadow .15s; }
+.primary:hover { background: #2a74ee; filter: none; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(24,99,220,.55); }
+.primary:active { transform: translateY(0); }
+.secondary, .ghost { min-height: 44px; border: 2px solid rgba(255,255,255,.35); color: #fff; font-weight: 600; transition: background .15s, border-color .15s; }
+.secondary:hover, .ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+/* Painéis e opções de decisão: legíveis, com letra grande e destaque azul no foco */
+.panel, .drawer { border-radius: var(--r); border-color: var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.drawer { border-color: var(--brand); }
+.prompt { font-weight: 800; letter-spacing: -.01em; }
+.opt { min-height: 56px; border-radius: 14px; border-width: 2px; font-weight: 600; transition: transform .12s, border-color .12s, background .12s; }
+.opt:hover:not(:disabled), .opt:focus-visible { border-color: #6aa3ff; background: #17407a; transform: translateX(3px); }
+.opt .k { background: var(--brand); color: #fff; border-radius: 10px; }
+.who { background: rgba(24,99,220,.28); color: #cfe0ff; }
+.eyebrow { color: #8fb4f5; font-weight: 700; }
+.chapters li.now .bar { background: #6aa3ff; }
+.chapters li.done .bar { background: var(--brand); }
+.countdown i { background: #ff6b6b; }
+
+/* Topo, XP e marca */
+.brand-chip { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+.xp { background: rgba(7,26,51,.88); border-color: rgba(106,163,255,.6); }
+
+/* Central de Missões */
+.missao { border-radius: 18px; border-width: 2px; background: var(--panel); transition: transform .2s, box-shadow .2s; }
+.missao.aberta { border-color: #6aa3ff; box-shadow: 0 0 0 2px var(--brand), 0 10px 28px rgba(24,99,220,.45); }
+.missao.aberta:hover { transform: translateY(-4px); }
+.missao.aberta .m-ic { color: #6aa3ff; }
+.m-acao button { min-height: 44px; font-weight: 700; }
+.hub-fim, .pat-nome { color: #8fb4f5; }
+.xpbar i { background: linear-gradient(90deg, var(--brand), #6aa3ff); }
+.conqs li { border-radius: 12px; }
+
+/* Quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .primary, .opt, .missao { transition: none; }
+  .opt:hover:not(:disabled), .missao.aberta:hover, .primary:hover { transform: none; }
+}
+/* Celular: botões e opções ocupam a largura toda, fáceis de tocar */
+@media (max-width: 640px) {
+  .primary, .secondary { width: 100%; justify-content: center; }
+  .opt { min-height: 60px; font-size: 16px; }
+}

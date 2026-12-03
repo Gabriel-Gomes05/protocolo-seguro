@@ -7,7 +7,7 @@
 /* o: ponto para onde a câmera se aproxima (% do quadro); z: zoom mínimo e máximo; T: segundos de um ciclo (aproxima e volta);
    mao: balanço de câmera na mão (celular). Zoom sempre ≥ 1 em torno da origem: nunca aparece borda preta. */
 const CAMERAS = {
-  title:   { o: [46, 42], z: [1, 1.06], T: 26 },
+  title:   { o: [50, 50], z: [1, 1.015], T: 26 },   // abertura: quase parada, para ninguém ser cortado
   cena01:  { o: [16, 30], z: [1, 1.07], T: 24 },   // aproxima da Isca pescando, lá fora
   office:  { o: [52, 46], z: [1, 1.05], T: 26 },   // entre a Lupa e o monitor
   roof:    { o: [30, 58], z: [1, 1.06], T: 22 },   // Isca no telhado
@@ -26,8 +26,6 @@ const CAMERAS = {
   m0_O9:   { o: [55, 38], z: [1.01, 1.06], T: 7 },  // alarme
   bg_comando: { o: [50, 45], z: [1, 1.05], T: 30 }  // salão vazio: fundo da Central de Missões
 };
-/* Câmeras dos cenários próprios de uma missão (CAMERAS_MISSAO = { bg_sala_m2: {…} }, definido em missaoN.js, junto com FUNDOS) */
-const CAMERAS_PROPRIAS = typeof CAMERAS_MISSAO === "object" ? CAMERAS_MISSAO : {};
 /* Entradas em corte seco (o susto do Camaleão e o alarme): sem transição, com tremor */
 const CORTE_SECO = new Set(["m0_O5", "m0_O9"]);
 /* Quadros: cada imagem ganha um ponto de aproximação diferente (fixo pelo nome), para a câmera não repetir sempre o mesmo movimento */
@@ -50,7 +48,7 @@ function camTransform(c, agora) {
   return tr;
 }
 function cameraLoop(agora) {
-  /* pausa: congela a câmera (continuar() compensa o tempo parado). typeof: o primeiro quadro pode vir antes de player.js definir S */
+  /* pausa: congela a câmera (continuar() em player.js compensa o tempo parado). typeof: o primeiro quadro pode vir antes de player.js definir S */
   if (typeof S === "undefined" || S.pausado) return requestAnimationFrame(cameraLoop);
   let ultima = null;
   for (const sh of $("art").children) if (sh._cam) { ultima = sh._cam; sh.firstElementChild.style.transform = camTransform(ultima, agora); }
@@ -63,12 +61,15 @@ function cameraLoop(agora) {
 }
 
 /* ===================== Planos e transições ===================== */
-const TRANSICAO_MS = { fade: 750, wipe: 700, dip: 1350, cut: 0, glitch: 520 };
-/* Uma missão pode trocar a transição entre dois cenários (TRANSICOES_MISSAO = { "office>dark": "glitch" }, definido em missaoN.js) */
+const TRANSICAO_MS = { fade: 750, wipe: 700, dip: 1350, cut: 0, glitch: 520, gosma: 1150 };
+/* Uma missão pode trocar a transição entre dois cenários (TRANSICOES_MISSAO = { "office>dark": "glitch" }, definido em missao2.js) */
 const TRANSICOES_PAR = typeof TRANSICOES_MISSAO === "object" ? TRANSICOES_MISSAO : {};
-function tipoTransicao(de, para) {
-  if (!de) return "fade";                                                       // abertura: entra direto
+/* Câmeras dos cenários próprios de uma missão (CAMERAS_MISSAO = { bg_sala_m2: {…} }, definido em missao2.js, junto com FUNDOS) */
+const CAMERAS_PROPRIAS = typeof CAMERAS_MISSAO === "object" ? CAMERAS_MISSAO : {};
+function tipoTransicao(de, para, deBg, paraBg) {
+  if (typeof transicaoM3 === "function") { const t = transicaoM3(de, para, deBg, paraBg); if (t) return t; }   // Missão 3: a gosma segue o duto entre ambientes (missao3.js)
   if (TRANSICOES_PAR[de + ">" + para]) return TRANSICOES_PAR[de + ">" + para];   // transição própria da missão
+  if (!de) return "fade";                                                       // abertura: entra direto
   if (de === "title" || de === "dark" || para === "dark") return "dip";       // pelo preto
   if (de === "roof" || para === "roof") return "wipe";                          // corte para o covil da Isca
   return "fade";
@@ -80,7 +81,6 @@ function montarCena(p) {
   const art = $("art");
   const tpl = document.createElement("template");
   tpl.innerHTML = p.layers;
-  $("stage").dataset.fundo = p.bg.replace(/\.jpg$/, "");   // telas fora da câmera (monitor) se ajustam ao cenário
   const atual = art.lastElementChild && art.lastElementChild._cam ? art.lastElementChild : null;
   if (atual && atual.dataset.bg === p.bg) trocarCamadas(atual.firstElementChild, tpl.content);
   else novoPlano(art, atual, p, tpl.content);
@@ -91,7 +91,8 @@ function novoPlano(art, antigo, p, camadas) {
   shot.className = "shot";
   shot.dataset.bg = p.bg;
   shot.dataset.palco = p.palco;
-  const cfg = CAMERAS[p.cam] || CAMERAS_PROPRIAS[p.cam] || (p.palco === "quadro" ? camQuadro(p.cam) : CAMERAS[p.palco] || CAMERAS.office);
+  $("stage").dataset.fundo = p.bg.replace(/\.jpg$/, "");   // telas fora da câmera (monitor) se ajustam ao cenário
+  const cfg = CAMERAS[p.cam] || CAMERAS_PROPRIAS[p.cam] || (p.palco === "quadro" || p.palco === "m3" ? camQuadro(p.cam) : CAMERAS[p.palco] || CAMERAS.office);
   /* mesma câmera (ex.: cena02 → cena03): continua o movimento de onde estava, sem salto */
   const t0 = antigo && antigo._camKey === p.cam ? antigo._cam.t0 : performance.now();
   shot._cam = { ...cfg, t0 }; shot._camKey = p.cam;
@@ -108,14 +109,21 @@ function novoPlano(art, antigo, p, camadas) {
   if (reduced) { art.replaceChildren(shot); return; }
   cam.style.transform = camTransform(shot._cam, performance.now());
   [...art.children].forEach(c => { if (c !== antigo) c.remove(); });   // trocas rápidas: só o plano anterior fica
-  const tipo = CORTE_SECO.has(p.cam) ? "cut" : tipoTransicao(antigo && antigo.dataset.palco, p.palco);
+  const tipo = CORTE_SECO.has(p.cam) ? "cut" : tipoTransicao(antigo && antigo.dataset.palco, p.palco, antigo && antigo.dataset.bg, p.bg);
   shot.classList.add("pending");
   art.appendChild(shot);
   /* só começa a transição com o fundo carregado: evita um quadro preto no meio do crossfade */
   const iniciar = () => {
     if (!shot.isConnected) return;
-    shot.classList.replace("pending", "enter-" + tipo);
     if (tipo === "glitch") bip("glitch");
+    shot.classList.replace("pending", "enter-" + tipo);
+    if (tipo === "gosma") {                     // a cortina de gosma desce na frente da sala nova
+      const c = document.createElement("div");
+      c.className = "cortina-gosma";
+      c.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i>";
+      art.appendChild(c);
+      setTimeout(() => c.remove(), TRANSICAO_MS.gosma + 200);
+    }
     if (antigo && antigo.isConnected) {
       antigo.classList.add("leave-" + tipo);
       setTimeout(() => antigo.remove(), TRANSICAO_MS[tipo]);
@@ -129,9 +137,24 @@ function novoPlano(art, antigo, p, camadas) {
 /* Pré-carrega fundos e recortes para as trocas de cena não esperarem a rede */
 function preCarregarImagens() {
   const nomes = ["cena01.jpg", "cena02.jpg", "cena03.jpg", "bg_escritorio.jpg", "bg_telhado.jpg", "bg_central.jpg", "bg_celular.jpg", "bg_sala.jpg",
-    "lupa_frente.png", "lupa_tresquartos.png", ...Object.keys(ISCA_POSE).map(p => `isca_${p}.png`), ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `m0_O${n}.jpg`), "bg_comando.jpg",
-    ...(typeof IMAGENS_MISSAO === "object" ? IMAGENS_MISSAO : [])];   // recortes e fundos da missão desta página (missaoN.js)
-  preCarregarImagens.cache = nomes.map(n => { const i = new Image(); i.src = IMG(n); return i; });
+    "bg_abertura.jpg", "lupa_frente.png", "lupa_tresquartos.png", ...Object.keys(ISCA_POSE).map(p => `isca_${p}.png`), ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `m0_O${n}.jpg`), "bg_comando.jpg",
+    ...(typeof IMAGENS_MISSAO === "object" ? IMAGENS_MISSAO : [])];   // recortes e fundos da Missão 2 (missao2.js)
+  /* A voz tem prioridade: as imagens entram numa fila de duas por vez e esperam enquanto o áudio atual ainda está carregando.
+     (Antes, as ~11 MB de imagens disputavam a banda e, numa intranet lenta, a primeira voz chegava 10 s depois da legenda.) */
+  const fila = [...nomes], vozCarregando = () => typeof VOZ !== "undefined" && !!VOZ.src && !VOZ.error && !VOZ.ended && VOZ.readyState < 3;
+  let ativos = 0, timer = null;
+  preCarregarImagens.cache = [];
+  const bombear = () => {
+    timer = null;
+    while (fila.length && ativos < 2 && !vozCarregando()) {
+      const img = new Image(); ativos++;
+      img.onload = img.onerror = () => { ativos--; if (!timer) bombear(); };
+      img.src = IMG(fila.shift());
+      preCarregarImagens.cache.push(img);
+    }
+    if (fila.length && !timer) timer = setTimeout(bombear, 150);
+  };
+  bombear();
 }
 
 function trocarCamadas(cam, camadas) {
