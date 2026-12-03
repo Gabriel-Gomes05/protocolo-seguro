@@ -1,0 +1,112 @@
+TEXTOS DA MISSÃO 5 · O PAPAGAIO PARA GERAR NO ELEVENLABS, COM PAUSAS MARCADAS
+
+Modelo: Eleven Multilingual v2 (a tag <break> não funciona no v3).
+Cole cada bloco inteiro de uma vez, com as tags <break>, e baixe um arquivo por bloco (4 arquivos).
+Salve em audio-bruto/ e divida com: npm run audio:dividir -- "<nome do bloco>" audio-bruto/<arquivo>.mp3
+Mantenha a voz e as configurações iguais dentro de cada personagem.
+
+================================================================
+M5 · CAPITÃO · PARTE 1 de 2 (falas 1 a 14)
+================================================================
+Espera, recruta. Antes de colar, pensa comigo.
+<break time="1.5s" />
+Sou o Capitão do Esquadrão Sentinela. Eu cuido do que a gente conta pras máquinas.
+<break time="1.5s" />
+Esse assistente é público. O que entra nele sai da empresa.
+<break time="1.5s" />
+IA pública pode guardar o que você cola, usar pra treinar o sistema e ser lida por gente de fora. Depois de colado, você não controla mais pra onde vai.
+<break time="1.5s" />
+E CPF de cliente é dado pessoal, protegido pela lei geral de proteção de dados. Vamos voltar.
+<break time="1.5s" />
+Boa intenção, mas não basta. Nome com telefone já identifica uma pessoa. E valor de contrato é segredo da empresa.
+<break time="1.5s" />
+Tirar uma coluna não deixa a planilha segura. Na IA pública, só vai o que você colaria num mural do elevador.
+<break time="1.5s" />
+Ferramenta certa, dado certo. O relatório saiu, e nenhum cliente saiu junto.
+<break time="1.5s" />
+IA é uma ferramenta incrível. Escreve, resume, traduz. Mas ela não guarda segredo por você.
+<break time="1.5s" />
+Numa IA pública, o que você cola pode ficar guardado, treinar o sistema e ser lido por gente de fora. Por isso, cinco regras.
+<break time="1.5s" />
+Um: ferramenta aprovada. Use a IA que a empresa liberou, com a conta da empresa. Nada de conta pessoal ou aplicativo desconhecido.
+<break time="1.5s" />
+Dois: dado pessoal fica fora. Nome, CPF, telefone, endereço. E dado sensível, como saúde ou biometria, nem pensar.
+<break time="1.5s" />
+Três: segredo da empresa fica fora. Senha, contrato, número que ainda não foi divulgado, código do sistema.
+<break time="1.5s" />
+Quatro: anonimize. Troque o nome por "Cliente A", use totais, descreva o problema sem colar o documento.
+
+================================================================
+M5 · CAPITÃO · PARTE 2 de 2 (falas 15 a 28)
+================================================================
+Cinco: confira a resposta. A IA erra com toda a confiança do mundo. Quem assina o trabalho é você.
+<break time="1.5s" />
+Na dúvida, não cola.
+<break time="1.5s" />
+Viu o padrão? Pergunta genérica pode. Dado de gente ou segredo da empresa, não. Peça o método e deixe os dados com você.
+<break time="1.5s" />
+Olha o que ela pede pra instalar: ler tudo, em todo site que você abrir.
+<break time="1.5s" />
+Extensão e aplicativo de IA "grátis" podem ser a porta mais larga de todas. Só instale o que o TI aprovou, e se já instalou, avise o TI agora.
+<break time="1.5s" />
+Grátis demais, pedindo acesso demais? Fecha e pergunta.
+<break time="1.5s" />
+Colar o que não devia acontece com gente boa, com pressa e prazo apertado.
+<break time="1.5s" />
+Primeiro: avise o TI e o encarregado de dados da empresa. Na hora.
+<break time="1.5s" />
+Segundo: apague a conversa e o histórico. Ajuda, mas não garante que o dado sumiu. Por isso o aviso vem antes.
+<break time="1.5s" />
+Terceiro: se colou senha ou chave de acesso, troque agora.
+<break time="1.5s" />
+Quarto: anote qual ferramenta, quando e o que foi colado. Isso ajuda a empresa a agir rápido.
+<break time="1.5s" />
+Ninguém vai te julgar. Escondido, o vazamento cresce. Avisado, a gente contém.
+<break time="1.5s" />
+IA é pra ajudar no trabalho. Não pra levar o trabalho embora.
+<break time="1.5s" />
+Na dúvida, não cola. Quinta insígnia, recruta. O esquadrão está completo.
+
+================================================================
+M5 · PAPAGAIO (falas 1 a 9)
+================================================================
+Olá! Pode colar tudo aqui, eu resumo num segundinho. Prometo que não conto pra ninguém… rrrá!
+<break time="1.5s" />
+Hmm, que delícia! Nome, CPF, telefone… tudo guardadinho aqui no meu papo.
+<break time="1.5s" />
+E quando alguém me perguntar sobre os clientes da empresa… quem sabe eu não repito? Rrrá!
+<break time="1.5s" />
+Sem CPF? Tudo bem… ainda tenho nome, telefone e quanto cada um paga. Já dá pra muita coisa!
+<break time="1.5s" />
+Ué… cadê os nomes? Cadê os CPFs? Assim eu passo fome!
+<break time="1.5s" />
+Cansado de ler e-mail? Instala a SuperIA grátis! Eu leio tudo pra você: e-mails, reuniões, documentos… tudinho!
+<break time="1.5s" />
+Rrrá! Agora nem preciso que você cole. Eu leio sozinho!
+<break time="1.5s" />
+Perguntou pro TI?! Que mania de pedir permissão!
+<break time="1.5s" />
+Só pergunta genérica? Só "Cliente A"? Eu não tenho mais nada pra repetir!
+
+================================================================
+M5 · NARRADOR (falas 1 a 10)
+================================================================
+Quarta-feira, quatro e quarenta da tarde. O relatório de clientes precisa estar com a diretoria às cinco.
+<break time="1.5s" />
+Você abre um assistente de IA gratuito no navegador. A planilha tem oitocentos clientes: nome, CPF, telefone e valor do contrato.
+<break time="1.5s" />
+Você cola as oitocentas linhas. Em dez segundos, o resumo aparece. Perfeito.
+<break time="1.5s" />
+Você apaga a coluna do CPF e cola o resto.
+<break time="1.5s" />
+Você abre a ferramenta de IA da empresa e pede o resumo só com os totais por região, sem o nome de ninguém.
+<break time="1.5s" />
+Quinta de manhã. Um anúncio aparece no navegador.
+<break time="1.5s" />
+Você instala. A extensão agora lê sua caixa de entrada, seus documentos e as telas dos sistemas da empresa.
+<break time="1.5s" />
+Você fecha o anúncio e pergunta ao TI. A empresa já tem uma ferramenta aprovada, segura e sem custo pra você.
+<break time="1.5s" />
+O Papagaio abre o bico pra mais uma rodada… mas ninguém mais dá comida pra ele.
+<break time="1.5s" />
+A IA trabalha pra você. E agora você sabe o que ela pode ouvir.

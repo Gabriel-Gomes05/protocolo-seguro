@@ -1,0 +1,148 @@
+/* Esquadrão Sentinela · missao5.css
+   Telas e atuação da Missão 5 (O Papagaio): planilha e assistente de IA, anúncio da extensão, telão das lições, alerta,
+   close do Papagaio com o bico mexendo e atuação das poses. Carregado só por missao5.html. */
+
+.who--capitao { background: rgba(111,155,224,.18); color: #b9d0ff; }
+
+/* ===================== Cenários próprios (FUNDOS.m5 em missao5.js) ===================== */
+.shot[data-bg="bg_escritorio_m5.jpg"] .steam { display: none; }
+.shot[data-bg="bg_central_m2.jpg"] .central-amb .scan { left: 4.5%; top: 12.4%; width: 58.5%; height: 56.6%; }
+.shot[data-bg="bg_central_m2.jpg"] .shield-glow { display: none; }
+.shot[data-bg="bg_central_m2.jpg"] .strip { display: none; }
+
+/* ===================== Planilha e assistente de IA ===================== */
+/* As telas "ia" e "anuncio" ficam DENTRO da tela do monitor: plano fechado (bg_mesa_m5) e plano geral (bg_escritorio_m5) */
+.screen .m5-mon { position: absolute; overflow: hidden; border-radius: .25cqw; background: #e9edf5; animation: monon .35s ease-out; }
+.stage[data-fundo="bg_mesa_m5"] .screen .m5-mon { left: 29.1%; top: 29.6%; width: 41.8%; height: 40.8%; font-size: 1.08cqw; }
+.stage[data-fundo="bg_escritorio_m5"] .screen .m5-mon { left: 41.6%; top: 35.8%; width: 16.8%; height: 16.5%; font-size: .43cqw; }
+.screen.still .m5-mon { animation: none; }
+.m5-mon .m5-win { height: 100%; box-sizing: border-box; border-radius: 0; box-shadow: none; }
+.m5-mon .m5-pl, .m5-mon .m5-chat { min-height: 0; overflow: hidden; }
+.m5-mon .m5-ext { height: 100%; box-sizing: border-box; padding: .7em; background: #f3f5f9; align-content: start; }
+.m5-win { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; padding: .8em; border-radius: .7em; background: #e9edf5; box-shadow: 0 .8em 2.4em rgba(0,0,0,.35); color: #1b2233; }
+.m5-win.so { grid-template-columns: 1fr; }
+.m5-win:has(.m5-chat.oficial) { grid-template-columns: 1fr; }
+.m5-pl { background: #fff; border-radius: .5em; padding: .6em; }
+.m5-pl-top { display: flex; justify-content: space-between; margin: 0 0 .5em; font-size: .9em; }
+.m5-pl-top b { color: #1d6b3c; }
+.m5-pl-top span { color: #7b8494; }
+.m5-pl table { width: 100%; border-collapse: collapse; font-size: .85em; }
+.m5-pl th { text-align: left; padding: .3em; background: #dfe7d8; color: #2a4a2a; }
+.m5-pl td { padding: .35em .3em; border-bottom: 1px solid #edf0f4; }
+.m5-b { display: inline-block; height: .7em; max-width: 100%; border-radius: .3em; background: #b9c2d0; filter: blur(.08em); vertical-align: middle; }
+.m5-pl .fora { opacity: .25; text-decoration: line-through; }
+.m5-win:not(.so) .m5-pl table { table-layout: fixed; font-size: .74em; }
+.m5-win:not(.so) .m5-pl th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m5-pl th.fora { background: #f3d6d6; color: #8a2a2a; }
+.m5-chat { display: grid; grid-template-rows: auto 1fr auto; background: #fff; border-radius: .5em; overflow: hidden; }
+.m5-chat-top { display: flex; justify-content: space-between; align-items: center; gap: .5em; margin: 0; padding: .5em .7em; background: #6c4bd8; color: #fff; }
+.m5-chat.oficial .m5-chat-top { background: #1f6f4a; }
+.m5-tag { font-size: .72em; padding: .15em .5em; border-radius: 999px; background: rgba(255,255,255,.2); white-space: nowrap; }
+.m5-chat-body { display: grid; gap: .45em; padding: .6em; align-content: start; min-height: 8em; }
+.m5-msg { max-width: 92%; margin: 0; padding: .45em .65em; border-radius: .7em; font-size: .9em; line-height: 1.35; animation: m5Msg .4s cubic-bezier(.2,.9,.3,1) both; }
+.m5-msg.ia { justify-self: start; background: #efeaff; }
+.m5-chat.oficial .m5-msg.ia { background: #e3f4ea; }
+.m5-msg.eu { justify-self: end; background: #dfe9ff; }
+.m5-msg:nth-child(2) { animation-delay: .35s; } .m5-msg:nth-child(3) { animation-delay: .9s; }
+@keyframes m5Msg { from { opacity: 0; translate: 0 .4em; } }
+.m5-anexo { font-weight: 700; }
+.m5-anexo::before { content: "▦ "; color: #1d6b3c; }
+.m5-tot { display: grid; grid-template-columns: auto auto; gap: .15em 1em; }
+.m5-campo { margin: 0; padding: .5em .7em; border-top: 1px solid #e3e6ee; color: #9aa3b2; font-size: .85em; }
+
+/* ===================== Anúncio e permissão da extensão ===================== */
+.m5-ext { display: grid; gap: .7em; }
+.m5-banner { display: grid; gap: .2em; padding: .9em 1.1em; border-radius: .7em; background: linear-gradient(120deg, #7b4bff, #ff4bb4); color: #fff; box-shadow: 0 .8em 2.4em rgba(0,0,0,.35); }
+.m5-banner b { font-family: var(--f-display); font-size: 1.6em; }
+.m5-gratis { justify-self: start; padding: .1em .6em; border-radius: 999px; background: #ffe14b; color: #3a2a00; font-weight: 800; text-transform: uppercase; font-size: .8em; animation: m5Pisca 1s ease-in-out infinite; }
+@keyframes m5Pisca { 50% { scale: 1.08; } }
+.m5-perm { padding: .8em 1em; border-radius: .6em; background: #fff; color: #1b2233; box-shadow: 0 .8em 2.4em rgba(0,0,0,.35); animation: m5Msg .45s .4s cubic-bezier(.2,.9,.3,1) both; }
+.m5-perm p { margin: 0 0 .35em; }
+.m5-perigo { padding: .35em .6em; border-radius: .4em; background: #fde3e3; color: #8a1f1f; font-weight: 700; }
+.m5-perm-bts { display: flex; justify-content: flex-end; gap: .5em; margin: .4em 0 0 !important; }
+.m5-perm-bts span { padding: .35em .8em; border-radius: .4em; background: #e8ebf1; font-size: .9em; }
+.m5-perm-bts .sim { background: #2b6be0; color: #fff; }
+.m5-ext-top { margin: 0; padding: .8em 1em; border-radius: .6em; background: #1b2233; color: #fff; }
+.m5-lendo { margin: 0; padding: 0; list-style: none; display: grid; gap: .4em; }
+.m5-lendo li { padding: .5em .8em; border-radius: .5em; background: rgba(216,74,74,.92); color: #fff; font-weight: 700; animation: m5Msg .4s cubic-bezier(.2,.9,.3,1) both; }
+.m5-lendo li:nth-child(2) { animation-delay: .5s; } .m5-lendo li:nth-child(3) { animation-delay: 1s; }
+.dec-tela .m5-win, .dec-tela .m5-ext { font-size: 13px; }
+
+/* ===================== Central: alerta verde e telão das lições ===================== */
+.m5-alerta { left: 9%; top: 26%; width: 48%; }
+.m5-alerta-card { display: grid; gap: .35em; padding: 1.2em 1.4em; border-radius: .7em; background: #eafaf1; color: #12382a; border-left: .5em solid #2fa86a; box-shadow: 0 .8em 2.4em rgba(0,0,0,.35); }
+.m5-alerta-card .k { font-size: .78em; letter-spacing: .1em; text-transform: uppercase; color: #3e7a60; }
+.m5-alerta-card b { font-family: var(--f-display); font-size: 1.5em; }
+.m5-telao { position: absolute; left: 5.5%; width: 56.5%; top: 13.5%; font-size: 1.28cqw; animation: pop .35s ease-out; }
+.still .m5-telao { animation: none; }
+.m5-telao-card { background: #f8fbff; color: #16213a; border-radius: .8cqw; padding: 1em 1.3em; box-shadow: 0 .8em 2.4em rgba(0,0,0,.35); }
+.m5-telao-card .rg-k { margin: 0; font-size: .7em; letter-spacing: .12em; text-transform: uppercase; color: #5f7090; }
+.m5-telao-card h3 { margin: .1em 0 .5em; font-family: var(--f-display); font-size: 1.3em; }
+.m5-telao-card ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .35em; }
+.m5-telao-card li { display: grid; grid-template-columns: 1.7em 1fr; gap: .6em; align-items: start; padding: .4em .6em; border-radius: .5em; opacity: .28; transition: opacity .5s ease, background .5s ease, box-shadow .5s ease; }
+.m5-telao-card li.on { opacity: 1; }
+.m5-telao-card li.now { background: #e6efff; box-shadow: 0 0 0 .14em #6f9be0; animation: acende5 .45s cubic-bezier(.3,1.4,.5,1) both; }
+.m5-telao-card li small { font-size: .86em; color: #44506a; }
+.m5-telao-card .n { width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: #6f9be0; color: #0f1c38; font-weight: 800; }
+.m5-faixa { margin: .7em 0 0; padding: .5em .8em; border-radius: .45em; background: #14213d; color: #dce7ff; font-size: 1.05em; }
+.m5-faixa b { color: #8fb5ff; }
+@keyframes acende5 { from { translate: -2% 0; opacity: .4; } }
+.dock .m5-telao { position: static; width: 100%; font-size: 14px; animation: none; }
+
+/* ===================== O Papagaio: close de quadrinho com o bico mexendo ===================== */
+.pp-close { position: absolute; left: 22.5%; top: 10%; width: 9cqw; padding: .3cqw .3cqw .2cqw; background: #1c1236; border: .22cqw solid #b48cff; border-radius: .4cqw; box-shadow: 0 0 1.6cqw rgba(180,140,255,.45), .4cqw .5cqw 0 rgba(0,0,0,.5); rotate: -2.5deg; opacity: 0; scale: .7; transition: opacity .2s, scale .3s cubic-bezier(.3,1.6,.5,1); pointer-events: none; }
+.stage[data-voz="papagaio"] .pp-close { opacity: 1; scale: 1; }
+.pp-rosto { position: relative; display: block; aspect-ratio: 529 / 659; overflow: hidden; border-radius: .2cqw; background: radial-gradient(circle at 50% 40%, #4a3a86, #150d2a 75%); }
+.pp-rosto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.pp-rosto .b { opacity: 0; }
+.stage[data-voz="papagaio"] .pp-rosto .b { animation: ppBico .3s steps(1) infinite; }
+@keyframes ppBico { 0% { opacity: 1; } 50% { opacity: 0; } }
+.pp-close b { display: block; margin-top: .2cqw; font-family: var(--f-display); font-size: .85cqw; letter-spacing: .05em; text-align: center; color: #d9c6ff; }
+/* No ninho ele está no centro: o close vai para a esquerda */
+.shot[data-bg="bg_ninho_m5.jpg"] .pp-close { left: 4%; top: 10%; }
+
+/* ===================== Atuação das poses ===================== */
+@keyframes m5Pop { from { transform: translateY(.6%) scale(.99); } }
+.char .act[class*="act-capitao-"], .char .act[class*="act-papagaio-"] { animation: m5Pop .7s cubic-bezier(.25,.8,.3,1) both; }
+.char .act.act-capitao-comemora { animation: m5Pop .4s cubic-bezier(.3,1.6,.5,1) both, m5Pula 1.1s cubic-bezier(.3,0,.4,1) .4s infinite; }
+.char .act.act-capitao-acena { transform-origin: 50% 100%; animation: m5Pop .4s ease-out both, m5Acena 1.6s ease-in-out .4s 2; }
+@keyframes m5Acena { 50% { rotate: 1.2deg; } }
+.char .act.act-capitao-pensa { animation: m5Pop .4s ease-out both, m5Balanca 4.4s ease-in-out .4s infinite; }
+@keyframes m5Pula { 0%, 55%, 100% { transform: none; } 25% { transform: translateY(-3.5%) scaleY(1.02); } 45% { transform: translateY(0) scaleY(.98); } }
+.char .act.act-papagaio-convida { animation: m5Pop .4s ease-out both, m5Balanca 2.4s ease-in-out .4s infinite; }
+.char .act.act-papagaio-engole { transform-origin: 50% 100%; animation: m5Pop .3s ease-out both, m5Engole .9s ease-in-out .3s infinite; }
+@keyframes m5Engole { 50% { transform: scaleY(1.025) scaleX(.985); } }
+.char .act.act-papagaio-fofoca { animation: m5Pop .4s ease-out both, m5Balanca 1.8s ease-in-out .4s infinite; }
+.char .act.act-papagaio-pro { animation: m5Pop .4s cubic-bezier(.3,1.6,.5,1) both, m5Pula 1.4s cubic-bezier(.3,0,.4,1) .4s infinite; }
+.char .act.act-papagaio-indignado { animation: m5Pop .25s ease-out both, m5Treme .12s linear .25s 8; }
+@keyframes m5Treme { 25% { translate: -.8% 0; } 75% { translate: .8% 0; } }
+.char .act.act-papagaio-derrotado { animation: m5Desbota 1.2s ease-in both; }
+@keyframes m5Desbota { from { filter: saturate(1.6) brightness(1.15); } }
+@keyframes m5Balanca { 25% { rotate: -1.2deg; } 75% { rotate: 1.2deg; } }
+
+/* ===================== Fluidez ===================== */
+.char.in-swap { animation: m5SwapIn .45s cubic-bezier(.25,.8,.3,1) both; }
+.char.out-swap { animation: m5SwapOut .3s ease both; }
+@keyframes m5SwapIn { from { opacity: 0; filter: blur(.25cqw); } }
+@keyframes m5SwapOut { to { opacity: 0; filter: blur(.25cqw); } }
+.char.in-walk { animation-duration: 1.1s; animation-timing-function: cubic-bezier(.16,.84,.24,1); }
+.char .ctr { animation: m5Balanco 6s ease-in-out infinite; transform-origin: 50% 100%; }
+.char[data-k^="heroi-papagaio"] .ctr { animation-duration: 4.6s; animation-delay: -1s; }
+.char.time .ctr { animation-duration: 6.6s; }
+@keyframes m5Balanco { 0%, 100% { rotate: 0deg; } 30% { rotate: .5deg; } 70% { rotate: -.45deg; } }
+.m5-alerta, .m5-telao, .closeup { animation: m5Tela .5s cubic-bezier(.2,.85,.3,1) both; }
+.still .m5-alerta, .still .m5-telao, .still .closeup { animation: none; }
+@keyframes m5Tela { from { opacity: 0; translate: 0 1.2%; scale: .985; } }
+.char.falando img { animation: breathe 3.2s ease-in-out infinite, m5Fala 1.8s ease-in-out infinite; }
+@keyframes m5Fala { 0%, 100% { translate: 0 0; } 25% { translate: 0 -.35%; } 50% { translate: 0 -.1%; } 75% { translate: 0 -.4%; } }
+.art.impacto { animation: impacto5 .6s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes impacto5 { 0% { scale: 1; translate: 0 0; } 18% { scale: 1.06; translate: .4% -.3%; } 32% { translate: -.35% .25%; } 46% { translate: .2% -.1%; } 100% { scale: 1; translate: 0 0; } }
+.subs.entra { animation: legendaEntra5 .32s ease-out both; }
+@keyframes legendaEntra5 { from { opacity: 0; translate: 0 .35em; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .m5-msg, .m5-gratis, .m5-perm, .m5-lendo li, .m5-telao, .m5-telao-card li.now, .stage[data-voz="papagaio"] .pp-rosto .b,
+  .char .act[class*="act-capitao-"], .char .act[class*="act-papagaio-"], .char.falando img, .art.impacto, .subs.entra,
+  .char .ctr, .char.in-swap, .char.out-swap, .m5-mon, .m5-alerta, .closeup { animation: none !important; }
+  .pp-close { transition: none; }
+}
